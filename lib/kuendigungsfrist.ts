@@ -25,15 +25,29 @@
  *   auch ohne Bindung an den 15./Monatsende-Termin.
  * - Befristete Verträge sind grundsätzlich NICHT ordentlich kündbar, es sei denn,
  *   die ordentliche Kündigung wurde im Vertrag ausdrücklich vereinbart.
+ * - § 626 BGB (fristlose/außerordentliche Kündigung, beide Seiten): möglich aus
+ *   wichtigem Grund, wirksam sofort mit Zugang. § 626 Abs. 2 BGB: MUSS innerhalb
+ *   von 2 Wochen ab Kenntnis der maßgeblichen Tatsachen erklärt werden
+ *   (Ausschlussfrist) — danach ist nur noch eine ordentliche Kündigung möglich.
+ * - § 20, § 22 BBiG (Ausbildungsverhältnisse): eigenes Regime, nicht § 622 BGB.
+ *   Probezeit (1–4 Monate): jederzeit fristlos und ohne Angabe von Gründen
+ *   kündbar. Nach der Probezeit: der Ausbildende kann nur noch außerordentlich
+ *   (§ 22 Abs. 2 Nr. 1 BBiG) kündigen; der Azubi kann zusätzlich mit 4 Wochen
+ *   Frist kündigen, aber NUR wenn er die Ausbildung aufgeben oder eine andere
+ *   Berufsausbildung beginnen will (§ 22 Abs. 2 Nr. 2 BBiG) — keine Bindung an
+ *   den 15. oder das Monatsende.
  */
 
-export type Vertragsart = "unbefristet" | "befristet";
+export type Vertragsart = "unbefristet" | "befristet" | "ausbildung";
+export type Kuendigungsart = "ordentlich" | "fristlos";
 
 export interface KuendigungsfristInput {
   /** Datum, an dem das Beschäftigungsverhältnis begonnen hat. */
   beschaeftigungsbeginn: Date;
-  /** Unbefristeter oder befristeter Arbeitsvertrag. */
+  /** Unbefristeter, befristeter Vertrag, oder Ausbildungsverhältnis (eigenes Regime). */
   vertragsart: Vertragsart;
+  /** Ordentliche oder fristlose (außerordentliche) Kündigung. */
+  kuendigungsart: Kuendigungsart;
   /** Gilt aktuell noch eine vereinbarte Probezeit? */
   inProbezeit: boolean;
   /** Unterliegt das Arbeitsverhältnis einem Tarifvertrag? */
@@ -43,6 +57,12 @@ export interface KuendigungsfristInput {
    * nicht das Datum, an dem der Brief geschrieben wird). Default: heute.
    */
   kuendigungsDatum?: Date;
+  /**
+   * Nur bei kuendigungsart "fristlos": wann wurde von dem wichtigen Grund
+   * Kenntnis erlangt? Nötig, um die 2-Wochen-Ausschlussfrist (§ 626 Abs. 2
+   * BGB) zu prüfen.
+   */
+  kenntnisDatum?: Date;
 }
 
 export interface KuendigungsfristResult {
@@ -103,6 +123,64 @@ export function berechneKuendigungsfrist(
 ): KuendigungsfristResult {
   const heute = input.kuendigungsDatum ?? new Date();
   heute.setHours(0, 0, 0, 0);
+
+  // Fristlose Kündigung gilt unabhängig von der Vertragsart (§ 626 BGB) und
+  // wird daher zuerst geprüft.
+  if (input.kuendigungsart === "fristlos") {
+    let ausschlussfristAbgelaufen = false;
+    if (input.kenntnisDatum) {
+      const ausschlussfrist = addDays(input.kenntnisDatum, 14);
+      if (heute > ausschlussfrist) {
+        ausschlussfristAbgelaufen = true;
+      }
+    }
+
+    if (ausschlussfristAbgelaufen) {
+      return {
+        berechenbar: false,
+        fristText:
+          "Die gesetzliche 2-Wochen-Frist zur Erklärung der fristlosen Kündigung ist nach Ihren Angaben bereits abgelaufen.",
+        rechtsgrundlage: "§ 626 Abs. 2 BGB",
+        hinweis:
+          "Eine fristlose Kündigung ist nur innerhalb von 2 Wochen ab Kenntnis der maßgeblichen Tatsachen möglich. Ist diese Frist verstrichen, bleibt nur noch die ordentliche Kündigung mit der regulären Frist — oder ein neuer, aktuellerer wichtiger Grund.",
+      };
+    }
+
+    return {
+      berechenbar: true,
+      fruehesterTermin: heute,
+      fristText:
+        "Eine fristlose Kündigung wird sofort mit Zugang beim Empfänger wirksam — vorausgesetzt, es liegt tatsächlich ein wichtiger Grund vor.",
+      rechtsgrundlage: "§ 626 BGB",
+      hinweis:
+        "Wichtig: Die Kündigung muss innerhalb von 2 Wochen erfolgen, nachdem Sie von dem wichtigen Grund Kenntnis erlangt haben (§ 626 Abs. 2 BGB). Ob im Einzelfall wirklich ein wichtiger Grund vorliegt, ist eine Rechtsfrage mit erheblichem Risiko — hält der Grund im Streitfall nicht stand, kann dies als vertragswidriges Verhalten gewertet werden. Lassen Sie sich vor einer fristlosen Kündigung anwaltlich beraten.",
+    };
+  }
+
+  // Ausbildungsverhältnisse folgen dem BBiG, nicht § 622 BGB — eigener Zweig,
+  // vor der allgemeinen befristet/unbefristet-Prüfung.
+  if (input.vertragsart === "ausbildung") {
+    if (input.inProbezeit) {
+      return {
+        berechenbar: true,
+        fruehesterTermin: heute,
+        fristText:
+          "Während der Probezeit im Ausbildungsverhältnis kann jederzeit fristlos und ohne Angabe von Gründen gekündigt werden.",
+        rechtsgrundlage: "§ 20, § 22 Abs. 1 BBiG",
+      };
+    }
+
+    const fruehesterTermin = addDays(heute, 28);
+    return {
+      berechenbar: true,
+      fruehesterTermin,
+      fristText:
+        "Nach der Probezeit können Auszubildende nur noch mit 4 Wochen Frist kündigen — und auch das nur, wenn sie die Berufsausbildung aufgeben oder eine andere Berufsausbildung beginnen wollen. Keine Bindung an den 15. oder das Monatsende.",
+      rechtsgrundlage: "§ 22 Abs. 2 Nr. 2 BBiG",
+      hinweis:
+        "Für jeden anderen Grund ist nach der Probezeit nur noch eine fristlose Kündigung aus wichtigem Grund oder ein Aufhebungsvertrag möglich — eine ordentliche Kündigung des Ausbildungsverhältnisses aus sonstigen Gründen sieht das Gesetz nicht vor. Die Kündigung muss außerdem schriftlich erfolgen.",
+    };
+  }
 
   if (input.vertragsart === "befristet") {
     return {

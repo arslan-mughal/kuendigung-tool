@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/kuendigungsfristrechner",
     "/kuendigungsschreiben-generator",
+    "/aufhebungsvertrag-generator",
     "/impressum",
     "/datenschutz",
   ];

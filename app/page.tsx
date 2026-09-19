@@ -20,7 +20,8 @@ export default function HomePage() {
             1. Kündigungsfrist berechnen
           </p>
           <p className="text-sm text-slate-600">
-            Finden Sie in Sekunden Ihren frühestmöglichen Kündigungstermin.
+            Ordentlich, fristlos oder als Azubi — finden Sie Ihren
+            frühestmöglichen Termin.
           </p>
         </Link>
         <Link
@@ -32,6 +33,18 @@ export default function HomePage() {
           </p>
           <p className="text-sm text-slate-600">
             Formal korrektes PDF zum Herunterladen und Ausdrucken.
+          </p>
+        </Link>
+        <Link
+          href="/aufhebungsvertrag-generator"
+          className="rounded-xl border border-slate-200 bg-white p-6 text-left hover:border-blue-400 hover:shadow-md transition sm:col-span-2"
+        >
+          <p className="font-semibold text-slate-900 mb-1">
+            Alternative: Aufhebungsvertrag
+          </p>
+          <p className="text-sm text-slate-600">
+            Einvernehmliche Beendigung statt einseitiger Kündigung — inklusive
+            Hinweis auf das Sperrzeit-Risiko.
           </p>
         </Link>
       </div>

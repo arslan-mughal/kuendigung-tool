@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PDFDownloadLink } from "@react-pdf/renderer";
+import type { Kuendigungsart } from "@/lib/kuendigungsfrist";
 import KuendigungsschreibenDocument, {
   type LetterData,
 } from "@/lib/pdf/KuendigungsschreibenDocument";
@@ -14,6 +15,8 @@ function todayISO(): string {
 export default function LetterGeneratorForm() {
   const searchParams = useSearchParams();
   const kuendigungstermin = searchParams.get("kuendigungstermin") ?? "";
+  const kuendigungsartParam =
+    (searchParams.get("kuendigungsart") as Kuendigungsart | null) ?? "ordentlich";
 
   const [form, setForm] = useState({
     absenderName: "",
@@ -25,12 +28,18 @@ export default function LetterGeneratorForm() {
     ort: "",
     datum: todayISO(),
     kuendigungstermin,
+    kuendigungsart: kuendigungsartParam,
+    grundFristlos: "",
     bestaetigungGewuenscht: true,
     zeugnisGewuenscht: true,
   });
 
-  const update = (field: keyof typeof form, value: string | boolean) =>
-    setForm((f) => ({ ...f, [field]: value }));
+  const update = (
+    field: keyof typeof form,
+    value: string | boolean | Kuendigungsart
+  ) => setForm((f) => ({ ...f, [field]: value }));
+
+  const istFristlos = form.kuendigungsart === "fristlos";
 
   const requiredFilled =
     form.absenderName &&
@@ -52,6 +61,8 @@ export default function LetterGeneratorForm() {
     datum: new Date(form.datum),
     kuendigungstermin: form.kuendigungstermin ? new Date(form.kuendigungstermin) : null,
     freitextTermin: "",
+    kuendigungsart: form.kuendigungsart,
+    grundFristlos: form.grundFristlos,
     bestaetigungGewuenscht: form.bestaetigungGewuenscht,
     zeugnisGewuenscht: form.zeugnisGewuenscht,
   };
@@ -111,6 +122,24 @@ export default function LetterGeneratorForm() {
           <legend className="text-sm font-semibold text-slate-900 mb-1">
             Brief-Details
           </legend>
+
+          <div>
+            <label className="block text-xs text-slate-600 mb-1">Art der Kündigung</label>
+            <div className="flex gap-4">
+              {(["ordentlich", "fristlos"] as const).map((art) => (
+                <label key={art} className="flex items-center gap-2 text-sm text-slate-700">
+                  <input
+                    type="radio"
+                    name="kuendigungsart-brief"
+                    checked={form.kuendigungsart === art}
+                    onChange={() => update("kuendigungsart", art)}
+                  />
+                  {art === "ordentlich" ? "Ordentlich" : "Fristlos"}
+                </label>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 gap-3">
             <input
               placeholder="Ort (für Datumszeile)"
@@ -125,25 +154,41 @@ export default function LetterGeneratorForm() {
               className="rounded-lg border border-slate-300 px-3 py-2"
             />
           </div>
-          <div>
-            <label className="block text-xs text-slate-600 mb-1">
-              Kündigungstermin
-            </label>
-            <input
-              type="date"
-              value={form.kuendigungstermin}
-              onChange={(e) => update("kuendigungstermin", e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2"
-            />
-            {!form.kuendigungstermin && (
-              <p className="mt-1 text-xs text-slate-500">
-                Noch nicht berechnet?{" "}
-                <a href="/kuendigungsfristrechner" className="text-blue-600 underline">
-                  Jetzt Frist berechnen
-                </a>
-              </p>
-            )}
-          </div>
+
+          {istFristlos ? (
+            <div>
+              <label className="block text-xs text-slate-600 mb-1">
+                Wichtiger Grund (optional, wird in Klammern ergänzt)
+              </label>
+              <input
+                placeholder="z. B. mehrfach ausbleibende Gehaltszahlung"
+                value={form.grundFristlos}
+                onChange={(e) => update("grundFristlos", e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-2"
+              />
+            </div>
+          ) : (
+            <div>
+              <label className="block text-xs text-slate-600 mb-1">
+                Kündigungstermin
+              </label>
+              <input
+                type="date"
+                value={form.kuendigungstermin}
+                onChange={(e) => update("kuendigungstermin", e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-2"
+              />
+              {!form.kuendigungstermin && (
+                <p className="mt-1 text-xs text-slate-500">
+                  Noch nicht berechnet?{" "}
+                  <a href="/kuendigungsfristrechner" className="text-blue-600 underline">
+                    Jetzt Frist berechnen
+                  </a>
+                </p>
+              )}
+            </div>
+          )}
+
           <label className="flex items-center gap-2 text-sm text-slate-700">
             <input
               type="checkbox"
@@ -175,15 +220,37 @@ export default function LetterGeneratorForm() {
             {letterData.ort || "Ort"}, den{" "}
             {letterData.datum.toLocaleDateString("de-DE")}
           </p>
-          <p className="italic">
-            &bdquo;Hiermit kündige ich mein Arbeitsverhältnis ordentlich und
-            fristgerecht zum{" "}
-            {letterData.kuendigungstermin
-              ? letterData.kuendigungstermin.toLocaleDateString("de-DE")
-              : "[Termin]"}
-            .&ldquo;
-          </p>
+          {istFristlos ? (
+            <p className="italic">
+              &bdquo;Hiermit kündige ich mein Arbeitsverhältnis außerordentlich
+              und fristlos aus wichtigem Grund
+              {form.grundFristlos ? ` (${form.grundFristlos})` : ""} mit
+              sofortiger Wirkung.&ldquo;
+            </p>
+          ) : (
+            <p className="italic">
+              &bdquo;Hiermit kündige ich mein Arbeitsverhältnis ordentlich und
+              fristgerecht zum{" "}
+              {letterData.kuendigungstermin
+                ? letterData.kuendigungstermin.toLocaleDateString("de-DE")
+                : "[Termin]"}
+              .&ldquo;
+            </p>
+          )}
         </div>
+
+        {istFristlos && (
+          <p className="text-xs text-amber-800 bg-amber-100 rounded-lg p-3">
+            Eine fristlose Kündigung ist rechtlich riskant, wenn der wichtige
+            Grund im Streitfall nicht anerkannt wird, und muss innerhalb von 2
+            Wochen ab Kenntnis des Grundes erklärt werden (§ 626 Abs. 2 BGB).
+            Nutzen Sie bei Unsicherheit den{" "}
+            <a href="/kuendigungsfristrechner" className="underline">
+              Fristrechner
+            </a>{" "}
+            und lassen Sie sich anwaltlich beraten.
+          </p>
+        )}
 
         {requiredFilled ? (
           <PDFDownloadLink

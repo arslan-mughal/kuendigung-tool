@@ -1,5 +1,5 @@
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import { formatDateDE } from "@/lib/kuendigungsfrist";
+import { formatDateDE, type Kuendigungsart } from "@/lib/kuendigungsfrist";
 
 export interface LetterData {
   absenderName: string;
@@ -12,6 +12,8 @@ export interface LetterData {
   datum: Date;
   kuendigungstermin: Date | null;
   freitextTermin: string;
+  kuendigungsart: Kuendigungsart;
+  grundFristlos: string;
   bestaetigungGewuenscht: boolean;
   zeugnisGewuenscht: boolean;
 }
@@ -38,6 +40,8 @@ export default function KuendigungsschreibenDocument({ data }: { data: LetterDat
     ? formatDateDE(data.kuendigungstermin)
     : data.freitextTermin || "zum nächstmöglichen Zeitpunkt";
 
+  const istFristlos = data.kuendigungsart === "fristlos";
+
   return (
     <Document>
       <Page size="A4" style={styles.page}>
@@ -58,15 +62,26 @@ export default function KuendigungsschreibenDocument({ data }: { data: LetterDat
         </Text>
 
         <Text style={styles.betreff}>
-          Kündigung meines Arbeitsverhältnisses zum {terminText}
+          {istFristlos
+            ? "Fristlose Kündigung meines Arbeitsverhältnisses"
+            : `Kündigung meines Arbeitsverhältnisses zum ${terminText}`}
         </Text>
 
         <Text style={styles.paragraph}>Sehr geehrte Damen und Herren,</Text>
 
-        <Text style={styles.paragraph}>
-          hiermit kündige ich mein Arbeitsverhältnis ordentlich und
-          fristgerecht zum {terminText}.
-        </Text>
+        {istFristlos ? (
+          <Text style={styles.paragraph}>
+            hiermit kündige ich mein Arbeitsverhältnis außerordentlich und
+            fristlos aus wichtigem Grund
+            {data.grundFristlos ? ` (${data.grundFristlos})` : ""}
+            {" "}mit sofortiger Wirkung.
+          </Text>
+        ) : (
+          <Text style={styles.paragraph}>
+            hiermit kündige ich mein Arbeitsverhältnis ordentlich und
+            fristgerecht zum {terminText}.
+          </Text>
+        )}
 
         {data.bestaetigungGewuenscht && (
           <Text style={styles.paragraph}>

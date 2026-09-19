@@ -60,7 +60,27 @@ TypeScript pass is catching real errors in the meantime; worth revisiting
 once you pull this into your own environment (may already be resolved by a
 newer patch release by the time you read this).
 
-## Not built yet (Phase 2+, see build plan)
-Fristlose Kündigung, Probezeit-specific letter wording, Kündigung
-Minijob/Ausbildung, Aufhebungsvertrag generator, Arbeitgeberseitige
-Kündigung, programmatic SEO landing pages, blog/admin (Prisma), monetization.
+## Not built yet (Phase 3+, see build plan)
+Kündigung Minijob/Ausbildung landing pages (the calculation already handles
+Ausbildung — this is now a content/SEO task, not a code task), programmatic
+SEO landing pages generally, blog/admin (Prisma — this is where the Neon
+database gets wired in), monetization. Arbeitgeberseitige Kündigung is
+deliberately still out of scope (Kündigungsschutzgesetz territory).
+
+## Phase 2 additions (this update)
+- **Fristlose Kündigung** (§ 626 BGB) — both the Fristrechner and the letter
+  generator now support it. The calculator checks the 2-week Erklärungsfrist
+  (§ 626 Abs. 2 BGB) if you provide a "Kenntnisdatum" and flags it as
+  `berechenbar: false` if that window has passed — this is the detail most
+  competitor tools skip.
+- **Ausbildungsverhältnis** as a Vertragsart — this follows BBiG (§ 20, § 22),
+  not § 622 BGB: probation allows immediate termination without cause, and
+  after probation an Azubi can only resign with 4 weeks' notice if giving up
+  training entirely or switching trades (no 15th/month-end binding, unlike
+  regular employment).
+- **Aufhebungsvertrag-Generator** (`/aufhebungsvertrag-generator`) — a new
+  document type, not just a variant of the resignation letter. Framed
+  explicitly as a negotiation draft, not a signature-ready contract. Leads
+  with the two things people get wrong most: the Sperrzeit risk (§ 159 SGB
+  III, up to 12 weeks) and the fact that there's no automatic 14-day
+  withdrawal right once both parties sign (unlike consumer contracts).

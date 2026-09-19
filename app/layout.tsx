@@ -31,6 +31,9 @@ export default function RootLayout({
                 <a href="/kuendigungsschreiben-generator" className="hover:text-blue-600">
                   Kündigungsschreiben
                 </a>
+                <a href="/aufhebungsvertrag-generator" className="hover:text-blue-600">
+                  Aufhebungsvertrag
+                </a>
               </nav>
             </div>
           </header>

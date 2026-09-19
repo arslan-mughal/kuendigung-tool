@@ -5,6 +5,7 @@ import {
   berechneKuendigungsfrist,
   formatDateDE,
   type KuendigungsfristResult,
+  type Kuendigungsart,
   type Vertragsart,
 } from "@/lib/kuendigungsfrist";
 
@@ -15,9 +16,11 @@ function todayISO(): string {
 export interface FristRechnerValues {
   beschaeftigungsbeginn: string;
   vertragsart: Vertragsart;
+  kuendigungsart: Kuendigungsart;
   inProbezeit: boolean;
   tarifvertrag: boolean;
   kuendigungsDatum: string;
+  kenntnisDatum: string;
 }
 
 interface Props {
@@ -27,24 +30,39 @@ interface Props {
   hideCallToAction?: boolean;
 }
 
+const vertragsartLabels: Record<Vertragsart, string> = {
+  unbefristet: "Unbefristet",
+  befristet: "Befristet",
+  ausbildung: "Ausbildungsverhältnis",
+};
+
 export default function FristRechnerForm({ onResult, hideCallToAction }: Props) {
   const [values, setValues] = useState<FristRechnerValues>({
     beschaeftigungsbeginn: "",
     vertragsart: "unbefristet",
+    kuendigungsart: "ordentlich",
     inProbezeit: false,
     tarifvertrag: false,
     kuendigungsDatum: todayISO(),
+    kenntnisDatum: "",
   });
   const [submitted, setSubmitted] = useState(false);
 
+  const istFristlos = values.kuendigungsart === "fristlos";
+
   const result = useMemo(() => {
-    if (!submitted || !values.beschaeftigungsbeginn) return null;
+    if (!submitted) return null;
+    if (!istFristlos && !values.beschaeftigungsbeginn) return null;
     const r = berechneKuendigungsfrist({
-      beschaeftigungsbeginn: new Date(values.beschaeftigungsbeginn),
+      beschaeftigungsbeginn: values.beschaeftigungsbeginn
+        ? new Date(values.beschaeftigungsbeginn)
+        : new Date(),
       vertragsart: values.vertragsart,
+      kuendigungsart: values.kuendigungsart,
       inProbezeit: values.inProbezeit,
       tarifvertrag: values.tarifvertrag,
       kuendigungsDatum: new Date(values.kuendigungsDatum),
+      kenntnisDatum: values.kenntnisDatum ? new Date(values.kenntnisDatum) : undefined,
     });
     onResult?.(r, values);
     return r;
@@ -62,63 +80,110 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
       >
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">
-            Beschäftigt seit
-          </label>
-          <input
-            type="date"
-            required
-            value={values.beschaeftigungsbeginn}
-            onChange={(e) =>
-              setValues((v) => ({ ...v, beschaeftigungsbeginn: e.target.value }))
-            }
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
-            Vertragsart
+            Art der Kündigung
           </label>
           <div className="flex gap-4">
-            {(["unbefristet", "befristet"] as const).map((art) => (
+            {(["ordentlich", "fristlos"] as const).map((art) => (
               <label key={art} className="flex items-center gap-2 text-sm text-slate-700">
                 <input
                   type="radio"
-                  name="vertragsart"
-                  checked={values.vertragsart === art}
-                  onChange={() => setValues((v) => ({ ...v, vertragsart: art }))}
+                  name="kuendigungsart"
+                  checked={values.kuendigungsart === art}
+                  onChange={() => setValues((v) => ({ ...v, kuendigungsart: art }))}
                 />
-                {art === "unbefristet" ? "Unbefristet" : "Befristet"}
+                {art === "ordentlich" ? "Ordentlich (regulär)" : "Fristlos (aus wichtigem Grund)"}
               </label>
             ))}
           </div>
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-slate-700">
-          <input
-            type="checkbox"
-            checked={values.inProbezeit}
-            onChange={(e) =>
-              setValues((v) => ({ ...v, inProbezeit: e.target.checked }))
-            }
-          />
-          Ich befinde mich noch in der vereinbarten Probezeit
-        </label>
+        {!istFristlos && (
+          <>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Beschäftigt seit
+              </label>
+              <input
+                type="date"
+                required
+                value={values.beschaeftigungsbeginn}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, beschaeftigungsbeginn: e.target.value }))
+                }
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
+              />
+            </div>
 
-        <label className="flex items-center gap-2 text-sm text-slate-700">
-          <input
-            type="checkbox"
-            checked={values.tarifvertrag}
-            onChange={(e) =>
-              setValues((v) => ({ ...v, tarifvertrag: e.target.checked }))
-            }
-          />
-          Für mein Arbeitsverhältnis gilt ein Tarifvertrag
-        </label>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Vertragsart
+              </label>
+              <div className="flex flex-wrap gap-4">
+                {(Object.keys(vertragsartLabels) as Vertragsart[]).map((art) => (
+                  <label key={art} className="flex items-center gap-2 text-sm text-slate-700">
+                    <input
+                      type="radio"
+                      name="vertragsart"
+                      checked={values.vertragsart === art}
+                      onChange={() => setValues((v) => ({ ...v, vertragsart: art }))}
+                    />
+                    {vertragsartLabels[art]}
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <label className="flex items-center gap-2 text-sm text-slate-700">
+              <input
+                type="checkbox"
+                checked={values.inProbezeit}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, inProbezeit: e.target.checked }))
+                }
+              />
+              {values.vertragsart === "ausbildung"
+                ? "Ich befinde mich noch in der Probezeit der Ausbildung"
+                : "Ich befinde mich noch in der vereinbarten Probezeit"}
+            </label>
+
+            {values.vertragsart !== "ausbildung" && (
+              <label className="flex items-center gap-2 text-sm text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={values.tarifvertrag}
+                  onChange={(e) =>
+                    setValues((v) => ({ ...v, tarifvertrag: e.target.checked }))
+                  }
+                />
+                Für mein Arbeitsverhältnis gilt ein Tarifvertrag
+              </label>
+            )}
+          </>
+        )}
+
+        {istFristlos && (
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              Wann haben Sie vom wichtigen Grund erfahren? (optional)
+            </label>
+            <input
+              type="date"
+              value={values.kenntnisDatum}
+              onChange={(e) =>
+                setValues((v) => ({ ...v, kenntnisDatum: e.target.value }))
+              }
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
+            />
+            <p className="mt-1 text-xs text-slate-500">
+              Wichtig für die 2-Wochen-Frist nach § 626 Abs. 2 BGB. Leer lassen,
+              wenn nicht relevant.
+            </p>
+          </div>
+        )}
 
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">
-            Geplantes Kündigungsdatum (Zugang beim Arbeitgeber)
+            {istFristlos ? "Datum der Kündigung" : "Geplantes Kündigungsdatum (Zugang beim Arbeitgeber)"}
           </label>
           <input
             type="date"
@@ -129,10 +194,12 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
             }
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
           />
-          <p className="mt-1 text-xs text-slate-500">
-            Gemeint ist das Datum, an dem der Arbeitgeber die Kündigung erhält
-            — nicht das Datum, an dem Sie sie schreiben oder abschicken.
-          </p>
+          {!istFristlos && (
+            <p className="mt-1 text-xs text-slate-500">
+              Gemeint ist das Datum, an dem der Arbeitgeber die Kündigung erhält
+              — nicht das Datum, an dem Sie sie schreiben oder abschicken.
+            </p>
+          )}
         </div>
 
         <button
@@ -147,7 +214,9 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
         <div className="rounded-xl border border-blue-200 bg-blue-50 p-6 space-y-3">
           {result.berechenbar ? (
             <>
-              <p className="text-sm text-slate-600">Frühestmöglicher Termin</p>
+              <p className="text-sm text-slate-600">
+                {istFristlos ? "Wirksam ab" : "Frühestmöglicher Termin"}
+              </p>
               <p className="text-3xl font-semibold text-blue-900">
                 {formatDateDE(result.fruehesterTermin!)}
               </p>
@@ -168,7 +237,7 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
           )}
           {result.berechenbar && !hideCallToAction && (
             <a
-              href={`/kuendigungsschreiben-generator?beschaeftigungsbeginn=${values.beschaeftigungsbeginn}&kuendigungstermin=${result.fruehesterTermin!.toISOString().slice(0, 10)}`}
+              href={`/kuendigungsschreiben-generator?beschaeftigungsbeginn=${values.beschaeftigungsbeginn}&kuendigungstermin=${result.fruehesterTermin!.toISOString().slice(0, 10)}&kuendigungsart=${values.kuendigungsart}`}
               className="inline-block mt-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
             >
               Weiter zum Kündigungsschreiben →
