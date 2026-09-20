@@ -48,6 +48,37 @@ export default function HomePage() {
           </p>
         </Link>
       </div>
+
+      <div className="mt-16 text-left">
+        <h2 className="text-lg font-semibold text-slate-900 mb-4">Ratgeber</h2>
+        <ul className="space-y-2 text-sm">
+          <li>
+            <Link href="/kuendigungsschreiben-muster" className="text-blue-600 hover:underline">
+              Kündigungsschreiben Muster — was wirklich rein muss
+            </Link>
+          </li>
+          <li>
+            <Link href="/kuendigung-probezeit" className="text-blue-600 hover:underline">
+              Kündigung in der Probezeit
+            </Link>
+          </li>
+          <li>
+            <Link href="/kuendigung-minijob" className="text-blue-600 hover:underline">
+              Kündigungsfrist beim Minijob
+            </Link>
+          </li>
+          <li>
+            <Link href="/fristlose-kuendigung" className="text-blue-600 hover:underline">
+              Fristlose Kündigung als Arbeitnehmer
+            </Link>
+          </li>
+          <li>
+            <Link href="/aufhebungsvertrag-muster" className="text-blue-600 hover:underline">
+              Aufhebungsvertrag: Worauf Sie achten sollten
+            </Link>
+          </li>
+        </ul>
+      </div>
     </div>
   );
 }

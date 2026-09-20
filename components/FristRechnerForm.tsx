@@ -82,7 +82,7 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
           <label className="block text-sm font-medium text-slate-700 mb-1">
             Art der Kündigung
           </label>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             {(["ordentlich", "fristlos"] as const).map((art) => (
               <label key={art} className="flex items-center gap-2 text-sm text-slate-700">
                 <input

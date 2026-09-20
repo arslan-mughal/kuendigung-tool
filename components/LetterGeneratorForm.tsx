@@ -1,12 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { PDFDownloadLink } from "@react-pdf/renderer";
 import type { Kuendigungsart } from "@/lib/kuendigungsfrist";
-import KuendigungsschreibenDocument, {
-  type LetterData,
-} from "@/lib/pdf/KuendigungsschreibenDocument";
+import type { LetterData } from "@/lib/pdf/KuendigungsschreibenDocument";
+
+const KuendigungsschreibenPdfButton = dynamic(
+  () => import("@/components/pdf/KuendigungsschreibenPdfButton"),
+  {
+    ssr: false,
+    loading: () => (
+      <p className="text-center text-sm text-slate-500 py-3">
+        PDF-Modul wird geladen…
+      </p>
+    ),
+  }
+);
 
 function todayISO(): string {
   return new Date().toISOString().slice(0, 10);
@@ -140,7 +150,7 @@ export default function LetterGeneratorForm() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input
               placeholder="Ort (für Datumszeile)"
               value={form.ort}
@@ -253,15 +263,7 @@ export default function LetterGeneratorForm() {
         )}
 
         {requiredFilled ? (
-          <PDFDownloadLink
-            document={<KuendigungsschreibenDocument data={letterData} />}
-            fileName="kuendigungsschreiben.pdf"
-            className="block w-full text-center rounded-lg bg-blue-600 px-4 py-3 font-medium text-white hover:bg-blue-700"
-          >
-            {({ loading }) =>
-              loading ? "PDF wird erstellt…" : "Kündigungsschreiben als PDF herunterladen"
-            }
-          </PDFDownloadLink>
+          <KuendigungsschreibenPdfButton data={letterData} />
         ) : (
           <p className="text-center text-sm text-slate-500">
             Bitte füllen Sie alle Pflichtfelder aus, um das PDF herunterzuladen.

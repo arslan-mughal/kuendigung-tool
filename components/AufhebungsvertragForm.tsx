@@ -1,10 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { PDFDownloadLink } from "@react-pdf/renderer";
-import AufhebungsvertragDocument, {
-  type AufhebungsvertragData,
-} from "@/lib/pdf/AufhebungsvertragDocument";
+import dynamic from "next/dynamic";
+import type { AufhebungsvertragData } from "@/lib/pdf/AufhebungsvertragDocument";
+
+const AufhebungsvertragPdfButton = dynamic(
+  () => import("@/components/pdf/AufhebungsvertragPdfButton"),
+  {
+    ssr: false,
+    loading: () => (
+      <p className="text-center text-sm text-slate-500 py-3">
+        PDF-Modul wird geladen…
+      </p>
+    ),
+  }
+);
 
 function todayISO(): string {
   return new Date().toISOString().slice(0, 10);
@@ -122,7 +132,7 @@ export default function AufhebungsvertragForm() {
                 className="w-full rounded-lg border border-slate-300 px-3 py-2"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input
                 placeholder="Ort (für Unterschrift)"
                 value={form.ort}
@@ -185,15 +195,7 @@ export default function AufhebungsvertragForm() {
           </div>
 
           {requiredFilled ? (
-            <PDFDownloadLink
-              document={<AufhebungsvertragDocument data={data} />}
-              fileName="aufhebungsvertrag-entwurf.pdf"
-              className="block w-full text-center rounded-lg bg-blue-600 px-4 py-3 font-medium text-white hover:bg-blue-700"
-            >
-              {({ loading }) =>
-                loading ? "PDF wird erstellt…" : "Entwurf als PDF herunterladen"
-              }
-            </PDFDownloadLink>
+            <AufhebungsvertragPdfButton data={data} />
           ) : (
             <p className="text-center text-sm text-slate-500">
               Bitte füllen Sie alle Pflichtfelder aus, um das PDF

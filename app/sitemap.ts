@@ -1,20 +1,57 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
+import { prisma } from "@/lib/prisma";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     "",
     "/kuendigungsfristrechner",
     "/kuendigungsschreiben-generator",
     "/aufhebungsvertrag-generator",
+    "/kuendigungsschreiben-muster",
+    "/kuendigung-probezeit",
+    "/kuendigung-minijob",
+    "/fristlose-kuendigung",
+    "/aufhebungsvertrag-muster",
+    "/blog",
+    "/kontakt",
     "/impressum",
     "/datenschutz",
   ];
 
-  return routes.map((route) => ({
-    url: `${siteConfig.url}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route.includes("impressum") || route.includes("datenschutz") ? 0.2 : 0.9,
+  const toolRoutes = new Set([
+    "/kuendigungsfristrechner",
+    "/kuendigungsschreiben-generator",
+    "/aufhebungsvertrag-generator",
+  ]);
+  const legalRoutes = new Set(["/impressum", "/datenschutz"]);
+
+  const staticEntries: MetadataRoute.Sitemap = routes.map((route) => {
+    let priority = 0.7; // content/Ratgeber pages
+    if (route === "") priority = 1;
+    else if (toolRoutes.has(route)) priority = 0.9;
+    else if (legalRoutes.has(route)) priority = 0.2;
+    else if (route === "/kontakt") priority = 0.3;
+
+    return {
+      url: `${siteConfig.url}${route}`,
+      lastModified: new Date(),
+      changeFrequency: route === "" ? "weekly" : "monthly",
+      priority,
+    };
+  });
+
+  const posts = await prisma.blogPost.findMany({
+    where: { published: true },
+    select: { slug: true, updatedAt: true },
+  });
+
+  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${siteConfig.url}/blog/${post.slug}`,
+    lastModified: post.updatedAt,
+    changeFrequency: "monthly",
+    priority: 0.6,
   }));
+
+  return [...staticEntries, ...postEntries];
 }
