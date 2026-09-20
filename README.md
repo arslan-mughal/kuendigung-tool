@@ -1,58 +1,88 @@
-# MeinKündigungsschreiben.de — through Phase 4
+# MeinKündigungsschreiben.de — through Phase 4 (corrected)
 
 Kündigungsfristrechner + Kündigungsschreiben-Generator + Aufhebungsvertrag-
-Generator + Ratgeber content + blog/admin for the German market. Domain:
-meinkuendigungsschreiben.de. Domain string lives in one place:
-`lib/site-config.ts`.
+Generator + Ratgeber content + blog/admin for the German market, on Neon
+Postgres. Domain: meinkuendigungsschreiben.de. Domain string lives in one
+place: `lib/site-config.ts`.
 
 ## ⚠️ Required before this runs anywhere (read this first)
-I could not run `npx prisma generate` in my sandbox — it needs to download
-a binary from `binaries.prisma.sh`, which isn't reachable from my container's
-network allowlist. This means **the Prisma-dependent code in this zip is
-unverified by an actual build**, unlike everything else in this project,
-which I rebuilt and tested after every change. `npm run build` here fails
-with `Module "@prisma/client" has no exported member 'PrismaClient'` and a
-few downstream `implicit any` errors on Prisma query results — both are
-exactly what you'd expect from a missing generated client, and both should
-disappear the moment generation succeeds in an environment with normal
-network access (your machine, or Vercel's build step).
 
-**Do this first, locally:**
+**Prisma 7 correction:** the first pass of this schema was written for
+Prisma 6-style config (`provider = "prisma-client-js"` +
+`previewFeatures`). Prisma 7 changed this significantly: the generator is
+now `provider = "prisma-client"` with a required `output` path, the
+connection URL moved out of `schema.prisma` into a new `prisma.config.ts`,
+and the project needs `"type": "module"` in package.json. All of that is
+fixed in this version — `prisma/schema.prisma`, `prisma.config.ts`,
+`package.json`, and `lib/prisma.ts` (which now imports the client from the
+generated `../generated/prisma` path, not the bare `@prisma/client`
+specifier) are all updated to match.
+
+**Neon only, no SQLite:** `lib/prisma.ts` uses `@prisma/adapter-neon`
+exclusively now. There's no local-database fallback — you need a real
+`DATABASE_URL` (from Neon) to run this at all, including locally.
+
+**I still could not run `npx prisma generate` in my sandbox** — every
+attempt gets to the schema-parsing step successfully (confirming the v7
+config above is syntactically correct) and then fails trying to download
+a binary from `binaries.prisma.sh`, which isn't on my container's network
+allowlist. This is the same limitation as before, just confirmed against
+the corrected config. `npm run build` here fails with `Module has no
+exported member 'PrismaClient'` — expected from a missing generated
+client, and it should resolve the moment generation runs somewhere with
+normal network access.
+
+**Setup, in order:**
 ```bash
-npm install              # runs `prisma generate` automatically via postinstall
-npm run db:push           # creates prisma/dev.db (SQLite) from the schema
-npm run hash-password -- "your-chosen-admin-password"
+# 1. Add your Neon connection string to .env as DATABASE_URL first —
+#    postinstall tries to generate immediately and needs it set.
+npm install                 # runs `prisma generate` via postinstall
+npm run db:push             # creates the tables in your Neon database
+npm run seed-admin          # creates the admin login (see below)
+npm run dev
 ```
-Copy the hash it prints into `.env` as `ADMIN_PASSWORD_HASH`, and put a
-random value (`openssl rand -hex 32`) in `SESSION_SECRET`. Then `npm run dev`
-and confirm `npm run build` passes clean — if it doesn't, send me the exact
-error and I'll fix it in the next pass.
+Confirm `npm run build` passes clean once generation succeeds — if it
+doesn't, send me the exact error.
 
-**For Vercel + Neon:** add `DATABASE_URL` (your Neon connection string),
-`ADMIN_PASSWORD_HASH`, and `SESSION_SECRET` as Vercel environment variables,
-change `prisma/schema.prisma`'s datasource provider to `"postgresql"`, and
-swap the adapter in `lib/prisma.ts` per the comment at the top of that file
-(`@prisma/adapter-neon` instead of `@prisma/adapter-better-sqlite3` — install
-`@prisma/adapter-neon @neondatabase/serverless` first). This is the standard
-modern Prisma+Neon+Vercel setup, not a workaround for my sandbox limitation —
-it avoids Rust-engine cold-start overhead in serverless either way.
+**Admin login:** `.env` already has `ADMIN_EMAIL` and `ADMIN_SEED_PASSWORD`
+set —
+```
+ADMIN_EMAIL="arslanbaashir737@gmail.com"
+ADMIN_SEED_PASSWORD="i&MwP@LcDBj3&kEeV7@RYu#s"
+```
+`npm run seed-admin` reads these, hashes the password (scrypt, same as
+everywhere else in the app), and upserts an `AdminUser` row — it never
+stores the plaintext. **Save that password somewhere safe now and then
+remove `ADMIN_SEED_PASSWORD` from `.env`** — nothing else reads it, and
+there's no reason to leave a plaintext password sitting in a file. Log in
+at `/admin/login` with that email/password. To rotate it later, just set
+`ADMIN_SEED_PASSWORD` to a new value and re-run `npm run seed-admin` — it's
+an upsert, safe to run again.
+
+**For Vercel:** add `DATABASE_URL` and `SESSION_SECRET` as environment
+variables (`ADMIN_EMAIL`/`ADMIN_SEED_PASSWORD` only need to exist
+temporarily, wherever you run `npm run seed-admin` from — your machine
+against the same Neon database works fine, it doesn't have to run on
+Vercel itself).
 
 ## Stack
 - Next.js 16.3.5 (App Router, Turbopack)
 - React 19.3.0
-- TypeScript (strict mode)
+- TypeScript (strict mode, ES2023 target — required by Prisma 7)
 - Tailwind CSS 4.3.3 + `@tailwindcss/typography` (blog/legal page prose)
-- @react-pdf/renderer 4.9.0 — lazy-loaded via `next/dynamic` (see Phase 4
-  performance notes below), not part of the initial page bundle
-- Prisma 7.10 with `queryCompiler` + `driverAdapters` (no Rust engine binary
-  shipped — SQLite locally via `@prisma/adapter-better-sqlite3`, Neon in
-  production via `@prisma/adapter-neon`)
+- @react-pdf/renderer 4.9.0 — lazy-loaded via `next/dynamic`, not part of
+  the initial page bundle
+- Prisma 7.10, `prisma-client` generator (Rust-free query compiler, no
+  engine binary shipped), Neon via `@prisma/adapter-neon` — no local DB
+  fallback
 - `marked` for server-side Markdown → HTML (blog posts)
 
 ## Getting started
 ```bash
+# set DATABASE_URL in .env to your Neon connection string first
 npm install
 npm run db:push
+npm run seed-admin
 npm run dev
 ```
 Then open:
@@ -121,10 +151,14 @@ it now only loads once the form is actually filled in and the button
 mounts.
 
 **Blog CMS + admin panel** (this is where Prisma/Neon actually gets used):
-- `prisma/schema.prisma` — `BlogPost` and `ContactMessage` models
+- `prisma/schema.prisma` — `AdminUser`, `BlogPost`, and `ContactMessage`
+  models (Neon Postgres, `prisma-client` generator — see the top of this
+  file for the v7 setup)
 - `lib/auth.ts` — password hashing (scrypt) and signed session cookies
   (HMAC-SHA256), both via Node's built-in `crypto` only — no extra auth
-  dependency, no additional native-binary risk
+  dependency, no additional native-binary risk. Login checks email +
+  password against the `AdminUser` table (seeded via `npm run seed-admin`),
+  not an env-var password like the first draft of this phase used
 - Single-admin login at `/admin/login` → `/admin` dashboard → `/admin/blog`
   (create/edit/publish-toggle/delete) and `/admin/contact` (inbox). Every
   server action re-checks the session itself (`assertAdmin()`), not just

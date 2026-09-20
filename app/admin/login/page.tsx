@@ -18,11 +18,18 @@ export default async function AdminLoginPage({
       <h1 className="text-xl font-bold text-slate-900 mb-6">Admin-Login</h1>
       <form action={loginAction} className="space-y-4">
         <input
+          type="email"
+          name="email"
+          placeholder="E-Mail"
+          required
+          autoFocus
+          className="w-full rounded-lg border border-slate-300 px-3 py-2"
+        />
+        <input
           type="password"
           name="password"
           placeholder="Passwort"
           required
-          autoFocus
           className="w-full rounded-lg border border-slate-300 px-3 py-2"
         />
         <button
@@ -32,7 +39,7 @@ export default async function AdminLoginPage({
           Anmelden
         </button>
         {params.error && (
-          <p className="text-sm text-red-600">Falsches Passwort.</p>
+          <p className="text-sm text-red-600">Falsche E-Mail oder falsches Passwort.</p>
         )}
       </form>
     </div>

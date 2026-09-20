@@ -2,13 +2,19 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
 import { verifyPassword, createSessionToken, SESSION_COOKIE } from "@/lib/auth";
 
 export async function loginAction(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = formData.get("password");
-  const hash = process.env.ADMIN_PASSWORD_HASH;
 
-  if (typeof password !== "string" || !hash || !verifyPassword(password, hash)) {
+  if (!email || typeof password !== "string") {
+    redirect("/admin/login?error=1");
+  }
+
+  const adminUser = await prisma.adminUser.findUnique({ where: { email } });
+  if (!adminUser || !verifyPassword(password, adminUser.passwordHash)) {
     redirect("/admin/login?error=1");
   }
 

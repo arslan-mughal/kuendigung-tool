@@ -1,18 +1,20 @@
-// Local development uses SQLite (zero setup, matches the MeraBaghicha
-// pattern). For production against Neon:
-//   1. Change provider below to "postgresql"
-//   2. Set DATABASE_URL in Vercel to your Neon connection string
-//   3. Run `npx prisma migrate deploy` (or `db push` for a first pass)
-// The schema itself is simple enough to need no other changes for the switch.
+// Prisma ORM 7 syntax. The connection URL lives in prisma.config.ts, not
+// here — this changed in v7 (see the note at the top of prisma.config.ts).
 
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["queryCompiler", "driverAdapters"]
+  provider = "prisma-client"
+  output   = "../generated/prisma"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider = "postgresql"
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
 }
 
 model BlogPost {

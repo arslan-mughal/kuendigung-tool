@@ -1,25 +1,19 @@
-import { PrismaClient } from "@prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaClient } from "../generated/prisma/client.js";
+import { PrismaNeon } from "@prisma/adapter-neon";
 
-// Uses the queryCompiler + driverAdapters preview feature (see schema.prisma)
-// so no Rust engine binary is downloaded or shipped — good for serverless
-// cold starts on Vercel regardless of environment.
-//
-// PRODUCTION SWITCH (Neon Postgres): once you move schema.prisma's
-// datasource provider to "postgresql", swap this file's adapter to:
-//
-//   import { PrismaNeon } from "@prisma/adapter-neon";
-//   const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL });
-//
-// (npm install @prisma/adapter-neon @neondatabase/serverless first). This is
-// the standard modern Prisma+Neon+Vercel setup, not a workaround.
+// Prisma 7 + Neon only (no local SQLite path) — the generated client now
+// lives at ../generated/prisma per schema.prisma's output setting, not in
+// node_modules, so it's imported by relative path rather than the bare
+// "@prisma/client" specifier.
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 function createClient() {
-  const adapter = new PrismaBetterSqlite3({
-    url: process.env.DATABASE_URL ?? "file:./dev.db",
-  });
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error("DATABASE_URL is not set — add your Neon connection string.");
+  }
+  const adapter = new PrismaNeon({ connectionString });
   return new PrismaClient({ adapter });
 }
 
