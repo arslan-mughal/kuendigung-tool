@@ -36,3 +36,19 @@ model ContactMessage {
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
 }
+
+/// Singleton row (id is always "singleton") — site-wide name, tagline, and
+/// SEO defaults, editable from /admin/settings instead of hardcoded in
+/// components. Falls back to sane defaults in code if this row doesn't
+/// exist yet (fresh database, before an admin has saved settings once).
+model SiteSettings {
+  id                  String   @id @default("singleton")
+  siteName            String   @default("MeinKündigungsschreiben")
+  tagline             String   @default("Kündigen, richtig und rechtzeitig.")
+  metaDescription     String   @default("Kündigungsfrist berechnen und kostenlos ein rechtssicher formatiertes Kündigungsschreiben als PDF erstellen.")
+  metaKeywords        String   @default("Kündigungsschreiben, Kündigungsfrist, Kündigung Arbeitsvertrag, Mietkündigung")
+  contactEmail        String   @default("")
+  googleAnalyticsId   String   @default("")
+  googleSiteVerification String @default("")
+  updatedAt           DateTime @updatedAt
+}

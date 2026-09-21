@@ -129,6 +129,147 @@ TypeScript pass is catching real errors in the meantime; worth revisiting
 once you pull this into your own environment (may already be resolved by a
 newer patch release by the time you read this).
 
+## Synced from local fixes (this update)
+Three fixes made locally are now the baseline here too:
+- `seed-admin`/`seed-blog` run via `tsx` (added as a proper devDependency,
+  not relying on a global install), not plain `node`
+- Generated-client imports dropped the explicit `.js` extension —
+  extensionless resolution works fine through both Next's bundler and
+  `tsx`, and matches how the rest of the codebase imports things
+- If you're pulling this into an existing local copy: **delete your old
+  `app/admin/blog`, `app/admin/contact`, and `app/admin/page.tsx`** before
+  copying these files in. They moved into `app/admin/(protected)/` in the
+  redesign update, and a zip extraction won't delete files that aren't in
+  the new zip, so stale copies at the old paths will fight the new
+  route-group ones. Wish I'd flagged this explicitly at the time.
+
+## Stundenlohn & Überstunden tools (this update — roadmap step 3)
+
+- `lib/stundenlohn.ts` — bidirectional Monatsgehalt ↔ Stundenlohn
+  conversion (52/12 ≈ 4.33 weeks/month, the standard convention in German
+  salary calculators) and Überstunden pay calculation. Round-trip tested
+  (convert to hourly and back, get the exact original value back).
+- Current statutory minimum wage (€13.90/hour since 1 Jan 2026, rising to
+  €14.60 on 1 Jan 2027) is a named constant with a comment flagging that it
+  needs manual review at the next Mindestlohnkommission update — didn't
+  want to bury a figure that goes stale on a schedule inside application
+  logic with no signpost.
+- Überstunden content is explicit that Germany has **no general statutory
+  overtime premium** — unlike Kündigungsfrist, this is a case where the
+  honest answer is "it depends entirely on your contract," including the
+  BAG rule that blanket "overtime included in salary" clauses are only
+  valid if they name a specific maximum hour count.
+- `/stundenlohnrechner` and `/ueberstunden-rechner`, both with content +
+  FAQ following the same pattern as every other tool page. New "Gehalt"
+  group in the header dropdown and homepage.
+- Verified the same way as the last two updates: stub client, full build,
+  zero errors across all 28 routes.
+
+## Design, SEO & admin overhaul (this update)
+
+**Visual redesign.** The site was running on totally default Tailwind
+colors (slate + blue) with no design system. Replaced with an actual
+palette — warm paper background, deep charcoal-green ink, forest-teal
+accent — defined once as named Tailwind v4 `@theme` tokens in
+`globals.css` and applied everywhere (`ink-*` replaces `slate-*`,
+`accent-*` replaces `blue-*`). Also removed the all-caps tracked section
+labels and the arrow-suffixed link text sitewide — both are recognizable
+template-default tells, not deliberate choices. Homepage now has an
+asymmetric hero with a custom inline SVG illustration instead of the
+generic centered-text-over-button-grid layout.
+
+**Site name is no longer hardcoded.** New `SiteSettings` model (singleton
+row) holds site name, tagline, meta description, meta keywords, GA ID, and
+Search Console verification code. `app/layout.tsx` fetches it via
+`lib/site-settings.ts` and passes it down to `SiteHeader`/`SiteFooter` and
+into `generateMetadata()` — change it once in `/admin/settings`, it updates
+header, footer, and every page's fallback metadata. `getSiteSettings()`
+degrades gracefully to hardcoded fallbacks if the database is ever
+unreachable, since this now runs on literally every page load.
+
+**Admin panel restructured.** Moved every authenticated page into an
+`app/admin/(protected)/` route group with its own layout (`AdminSidebar` +
+content area) — `/admin/login` stays outside it, unprotected, as it should.
+New `/admin/settings` page for everything above. This is also a cleaner
+foundation than the previous flat single-page-with-inline-logout-button
+version.
+
+**SEO content on every tool page.** Each of the 5 tool pages
+(Kündigungsfristrechner, Kündigungsschreiben-Generator,
+Aufhebungsvertrag-Generator, Mietkündigungsfristrechner,
+Mietkündigungsschreiben-Generator) previously had one sentence above the
+form and nothing else. Added a real explanatory section plus a `FaqSection`
+(visible FAQ + `FAQPage` JSON-LD) to each — written to complement, not
+duplicate, the existing Ratgeber pages (the tool pages explain *how this
+specific calculator/generator works*, and link out to the Ratgeber pages
+for the deeper scenario-specific explanations, to avoid keyword
+cannibalization between near-duplicate content).
+
+**Blog content, actually written.** `scripts/seed-blog.mjs` has three real,
+fact-checked posts targeting search terms that complement rather than
+duplicate the existing pages — topics almost everyone who's quitting a job
+also searches for, but that weren't covered anywhere on the site yet:
+Arbeitszeugnis-Anspruch and the "Zeugnissprache" code phrases, Resturlaub/
+Urlaubsabgeltung (including the EuGH/BAG rule that unused leave doesn't
+automatically expire unless the employer gave concrete notice — a genuinely
+underused fact), and Kündigungsfrist im Kleinbetrieb (which most searchers
+actually conflate with the separate, more consequential question of
+reduced Kündigungsschutz under 10 employees — the post explicitly
+untangles the two). Run `npm run seed-blog` once your database is live.
+
+**Migration note:** this update adds the `SiteSettings` model, so run
+`npm run db:push` again after pulling this in, even if you already ran it
+before.
+
+**Verification:** same approach as the Mietkündigung update — built a
+type-accurate stub of the generated client (SiteSettings model included
+this time), pointed a full build at it, zero TypeScript errors across all
+26 routes. Also re-confirmed the react-pdf lazy-loading still excludes the
+1.2MB chunk from all three PDF-generating pages after the redesign. Stub
+was deleted before packaging.
+
+## Mietkündigung tools (this update — roadmap step 2)
+
+New product line, same domain, same brand — "Kündigungsschreiben" covers
+rental termination too, so no brand mismatch here (unlike the France/Spain/
+Italy/Netherlands expansion, which does need a new brand per the domain
+strategy doc).
+
+- `lib/mietkuendigung.ts` — § 573c BGB tenant-side notice period. This one
+  is genuinely more complex than the employment calculator: the cutoff is
+  "the 3rd **Werktag** (working day) of the month," not a fixed calendar
+  count, and getting it right requires knowing which days are public
+  holidays. Implemented a proper Gauss's-algorithm Easter calculation so
+  the moving holidays (Karfreitag, Ostermontag, Christi Himmelfahrt,
+  Pfingstmontag) are computed correctly for any year, not hardcoded to one.
+  Only the 9 nationwide holidays are included — state-specific ones
+  (Reformationstag, Fronleichnam, etc.) aren't, which is disclosed in the
+  code comments and the tool's own hinweis text. Unit-tested against
+  hand-verified calendar dates including a holiday-adjacent edge case (Tag
+  der Arbeit shifting the cutoff).
+- `/mietkuendigungsfristrechner` and `/mietkuendigungsschreiben-generator`
+  — same architecture as the employment tools: lazy-loaded PDF button
+  (verified via build output that the chunk is excluded from initial load,
+  same as before), DIN 5008 letter format, disclaimers.
+- `/mietkuendigung-muster` — Ratgeber page, leads with § 568 BGB Schriftform
+  and the multi-tenant signature requirement (WGs/couples need everyone on
+  the lease to sign).
+- Scoped to the **tenant** side only, matching how the employment tools
+  scoped to the employee side — landlord-initiated termination needs a
+  valid Kündigungsgrund (Eigenbedarf, etc.) and staggered notice periods,
+  genuinely different complexity, deliberately out of scope here.
+- Nav restructured into a "Werkzeuge" dropdown (Arbeitsvertrag / Miete
+  groups) instead of a flat link list — six-plus flat links stopped being
+  workable, and this structure scales for the Stundenlohn tools and
+  country additions still to come.
+
+**Verification note:** I could still not run a real `npx prisma generate`
+(same sandbox limitation), but this time I built a type-accurate stub of
+the generated client locally, pointed the build at it, and got a full
+clean build — zero TypeScript errors, all 25 routes generated — confirming
+every file in this update (not just the ones that don't touch Prisma) is
+correct. The stub was deleted before packaging; it's not part of this zip.
+
 ## Phase 4 additions (this update)
 
 **Mobile responsiveness fixes:**

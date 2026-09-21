@@ -1,47 +1,56 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
+import { getSiteSettings } from "@/lib/site-settings";
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: "Kündigungsschreiben & Kündigungsfrist berechnen | Kostenlos",
-    template: "%s | " + siteConfig.name,
-  },
-  description: siteConfig.description,
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: {
+      default: `Kündigungsschreiben & Kündigungsfrist berechnen | Kostenlos`,
+      template: `%s | ${settings.siteName}`,
+    },
+    description: settings.metaDescription,
+    keywords: settings.metaKeywords
+      ? settings.metaKeywords.split(",").map((k) => k.trim())
+      : undefined,
+    alternates: { canonical: "/" },
+    verification: settings.googleSiteVerification
+      ? { google: settings.googleSiteVerification }
+      : undefined,
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const settings = await getSiteSettings();
+
   return (
     <html lang="de">
       <body>
+        {settings.googleAnalyticsId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${settings.googleAnalyticsId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${settings.googleAnalyticsId}');`}
+            </Script>
+          </>
+        )}
         <div className="min-h-screen flex flex-col">
-          <SiteHeader />
+          <SiteHeader siteName={settings.siteName} />
           <main className="flex-1">{children}</main>
-          <footer className="border-t border-slate-200 bg-white text-xs text-slate-500">
-            <div className="mx-auto max-w-3xl px-4 py-6 space-y-2">
-              <p>
-                Alle Angaben ohne Gewähr. Diese Seite bietet keine Rechtsberatung
-                und ersetzt keine anwaltliche Beratung im Einzelfall.
-              </p>
-              <div className="flex gap-4">
-                <a href="/kontakt" className="hover:text-blue-600 underline">
-                  Kontakt
-                </a>
-                <a href="/impressum" className="hover:text-blue-600 underline">
-                  Impressum
-                </a>
-                <a href="/datenschutz" className="hover:text-blue-600 underline">
-                  Datenschutz
-                </a>
-              </div>
-              <p>© {new Date().getFullYear()} {siteConfig.name}</p>
-            </div>
-          </footer>
+          <SiteFooter siteName={settings.siteName} contactEmail={settings.contactEmail} />
         </div>
       </body>
     </html>

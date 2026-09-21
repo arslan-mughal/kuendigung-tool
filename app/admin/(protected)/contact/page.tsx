@@ -19,11 +19,11 @@ export default async function AdminContactInboxPage() {
   });
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-xl font-bold text-slate-900 mb-6">Kontakt-Postfach</h1>
+    <div className="px-8 py-10 max-w-3xl">
+      <h1 className="text-xl font-bold text-ink-900 mb-6">Kontakt-Postfach</h1>
 
       {messages.length === 0 ? (
-        <p className="text-slate-500">Noch keine Nachrichten.</p>
+        <p className="text-ink-500">Noch keine Nachrichten.</p>
       ) : (
         <div className="space-y-3">
           {messages.map((msg) => (
@@ -31,16 +31,16 @@ export default async function AdminContactInboxPage() {
               key={msg.id}
               className={`rounded-xl border p-4 ${
                 msg.read
-                  ? "border-slate-200 bg-white"
-                  : "border-blue-300 bg-blue-50"
+                  ? "border-ink-200 bg-white"
+                  : "border-accent-300 bg-accent-50"
               }`}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-medium text-slate-900">
+                  <p className="font-medium text-ink-900">
                     {msg.name} — {msg.email}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-500">
                     {formatDateTimeDE(msg.createdAt)}
                   </p>
                 </div>
@@ -49,7 +49,7 @@ export default async function AdminContactInboxPage() {
                     <form action={markAsRead.bind(null, msg.id)}>
                       <button
                         type="submit"
-                        className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-white"
+                        className="rounded-lg border border-ink-300 px-3 py-1.5 text-sm text-ink-700 hover:bg-white"
                       >
                         Gelesen
                       </button>
@@ -65,7 +65,7 @@ export default async function AdminContactInboxPage() {
                   </form>
                 </div>
               </div>
-              <p className="mt-3 text-sm text-slate-700 whitespace-pre-wrap">
+              <p className="mt-3 text-sm text-ink-700 whitespace-pre-wrap">
                 {msg.message}
               </p>
             </div>

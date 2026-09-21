@@ -8,11 +8,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/kuendigungsfristrechner",
     "/kuendigungsschreiben-generator",
     "/aufhebungsvertrag-generator",
+    "/mietkuendigungsfristrechner",
+    "/mietkuendigungsschreiben-generator",
+    "/stundenlohnrechner",
+    "/ueberstunden-rechner",
     "/kuendigungsschreiben-muster",
     "/kuendigung-probezeit",
     "/kuendigung-minijob",
     "/fristlose-kuendigung",
     "/aufhebungsvertrag-muster",
+    "/mietkuendigung-muster",
     "/blog",
     "/kontakt",
     "/impressum",
@@ -23,6 +28,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/kuendigungsfristrechner",
     "/kuendigungsschreiben-generator",
     "/aufhebungsvertrag-generator",
+    "/mietkuendigungsfristrechner",
+    "/mietkuendigungsschreiben-generator",
+    "/stundenlohnrechner",
+    "/ueberstunden-rechner",
   ]);
   const legalRoutes = new Set(["/impressum", "/datenschutz"]);
 

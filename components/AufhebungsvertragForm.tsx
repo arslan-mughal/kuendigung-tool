@@ -9,7 +9,7 @@ const AufhebungsvertragPdfButton = dynamic(
   {
     ssr: false,
     loading: () => (
-      <p className="text-center text-sm text-slate-500 py-3">
+      <p className="text-center text-sm text-ink-500 py-3">
         PDF-Modul wird geladen…
       </p>
     ),
@@ -80,56 +80,56 @@ export default function AufhebungsvertragForm() {
       </div>
 
       <div className="grid gap-8 md:grid-cols-2">
-        <form className="space-y-4 bg-white rounded-xl border border-slate-200 p-6">
+        <form className="space-y-4 bg-white rounded-xl border border-ink-200 p-6">
           <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-slate-900 mb-1">
+            <legend className="text-sm font-semibold text-ink-900 mb-1">
               Arbeitgeber
             </legend>
             <input
               placeholder="Firmenname"
               value={form.arbeitgeberName}
               onChange={(e) => update("arbeitgeberName", e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2"
             />
             <input
               placeholder="Adresse"
               value={form.arbeitgeberAdresse}
               onChange={(e) => update("arbeitgeberAdresse", e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2"
             />
           </fieldset>
 
           <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-slate-900 mb-1">
+            <legend className="text-sm font-semibold text-ink-900 mb-1">
               Arbeitnehmer
             </legend>
             <input
               placeholder="Vor- und Nachname"
               value={form.arbeitnehmerName}
               onChange={(e) => update("arbeitnehmerName", e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2"
             />
             <input
               placeholder="Adresse"
               value={form.arbeitnehmerAdresse}
               onChange={(e) => update("arbeitnehmerAdresse", e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2"
             />
           </fieldset>
 
           <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-slate-900 mb-1">
+            <legend className="text-sm font-semibold text-ink-900 mb-1">
               Vertragsdetails
             </legend>
             <div>
-              <label className="block text-xs text-slate-600 mb-1">
+              <label className="block text-xs text-ink-600 mb-1">
                 Beendigungsdatum
               </label>
               <input
                 type="date"
                 value={form.beendigungsdatum}
                 onChange={(e) => update("beendigungsdatum", e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2"
+                className="w-full rounded-lg border border-ink-300 px-3 py-2"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -137,27 +137,27 @@ export default function AufhebungsvertragForm() {
                 placeholder="Ort (für Unterschrift)"
                 value={form.ort}
                 onChange={(e) => update("ort", e.target.value)}
-                className="rounded-lg border border-slate-300 px-3 py-2"
+                className="rounded-lg border border-ink-300 px-3 py-2"
               />
               <input
                 type="date"
                 value={form.datum}
                 onChange={(e) => update("datum", e.target.value)}
-                className="rounded-lg border border-slate-300 px-3 py-2"
+                className="rounded-lg border border-ink-300 px-3 py-2"
               />
             </div>
             <div>
-              <label className="block text-xs text-slate-600 mb-1">
+              <label className="block text-xs text-ink-600 mb-1">
                 Abfindung in EUR (optional)
               </label>
               <input
                 placeholder="z. B. 8.000"
                 value={form.abfindungBetrag}
                 onChange={(e) => update("abfindungBetrag", e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2"
+                className="w-full rounded-lg border border-ink-300 px-3 py-2"
               />
             </div>
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-ink-700">
               <input
                 type="checkbox"
                 checked={form.freistellung}
@@ -165,7 +165,7 @@ export default function AufhebungsvertragForm() {
               />
               Unwiderrufliche Freistellung bis Beendigungsdatum
             </label>
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-ink-700">
               <input
                 type="checkbox"
                 checked={form.zeugnisGewuenscht}
@@ -177,8 +177,8 @@ export default function AufhebungsvertragForm() {
         </form>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-600 min-h-[200px]">
-            <p className="font-medium text-slate-900 mb-2">Vorschau</p>
+          <div className="rounded-xl border border-ink-200 bg-white p-6 text-sm text-ink-600 min-h-[200px]">
+            <p className="font-medium text-ink-900 mb-2">Vorschau</p>
             <p>Aufhebungsvertrag zwischen</p>
             <p className="font-medium">{data.arbeitgeberName || "[Arbeitgeber]"}</p>
             <p className="mb-2">und</p>
@@ -197,13 +197,13 @@ export default function AufhebungsvertragForm() {
           {requiredFilled ? (
             <AufhebungsvertragPdfButton data={data} />
           ) : (
-            <p className="text-center text-sm text-slate-500">
+            <p className="text-center text-sm text-ink-500">
               Bitte füllen Sie alle Pflichtfelder aus, um das PDF
               herunterzuladen.
             </p>
           )}
 
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-500">
             Dieser Entwurf ist eine unverbindliche Verhandlungsgrundlage,
             keine Rechtsberatung und kein fertiger, geprüfter Vertrag. Lassen
             Sie den finalen Text vor Unterschrift prüfen.

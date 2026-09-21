@@ -76,15 +76,15 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
           e.preventDefault();
           setSubmitted(true);
         }}
-        className="space-y-4 bg-white rounded-xl border border-slate-200 p-6"
+        className="space-y-4 bg-white rounded-xl border border-ink-200 p-6"
       >
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
+          <label className="block text-sm font-medium text-ink-700 mb-1">
             Art der Kündigung
           </label>
           <div className="flex flex-wrap gap-4">
             {(["ordentlich", "fristlos"] as const).map((art) => (
-              <label key={art} className="flex items-center gap-2 text-sm text-slate-700">
+              <label key={art} className="flex items-center gap-2 text-sm text-ink-700">
                 <input
                   type="radio"
                   name="kuendigungsart"
@@ -100,7 +100,7 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
         {!istFristlos && (
           <>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-ink-700 mb-1">
                 Beschäftigt seit
               </label>
               <input
@@ -110,17 +110,17 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
                 onChange={(e) =>
                   setValues((v) => ({ ...v, beschaeftigungsbeginn: e.target.value }))
                 }
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
+                className="w-full rounded-lg border border-ink-300 px-3 py-2 text-ink-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-ink-700 mb-1">
                 Vertragsart
               </label>
               <div className="flex flex-wrap gap-4">
                 {(Object.keys(vertragsartLabels) as Vertragsart[]).map((art) => (
-                  <label key={art} className="flex items-center gap-2 text-sm text-slate-700">
+                  <label key={art} className="flex items-center gap-2 text-sm text-ink-700">
                     <input
                       type="radio"
                       name="vertragsart"
@@ -133,7 +133,7 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-ink-700">
               <input
                 type="checkbox"
                 checked={values.inProbezeit}
@@ -147,7 +147,7 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
             </label>
 
             {values.vertragsart !== "ausbildung" && (
-              <label className="flex items-center gap-2 text-sm text-slate-700">
+              <label className="flex items-center gap-2 text-sm text-ink-700">
                 <input
                   type="checkbox"
                   checked={values.tarifvertrag}
@@ -163,7 +163,7 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
 
         {istFristlos && (
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-ink-700 mb-1">
               Wann haben Sie vom wichtigen Grund erfahren? (optional)
             </label>
             <input
@@ -172,9 +172,9 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
               onChange={(e) =>
                 setValues((v) => ({ ...v, kenntnisDatum: e.target.value }))
               }
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
+              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-ink-900"
             />
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-ink-500">
               Wichtig für die 2-Wochen-Frist nach § 626 Abs. 2 BGB. Leer lassen,
               wenn nicht relevant.
             </p>
@@ -182,7 +182,7 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
         )}
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
+          <label className="block text-sm font-medium text-ink-700 mb-1">
             {istFristlos ? "Datum der Kündigung" : "Geplantes Kündigungsdatum (Zugang beim Arbeitgeber)"}
           </label>
           <input
@@ -192,10 +192,10 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
             onChange={(e) =>
               setValues((v) => ({ ...v, kuendigungsDatum: e.target.value }))
             }
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
+            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-ink-900"
           />
           {!istFristlos && (
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-ink-500">
               Gemeint ist das Datum, an dem der Arbeitgeber die Kündigung erhält
               — nicht das Datum, an dem Sie sie schreiben oder abschicken.
             </p>
@@ -204,20 +204,20 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
 
         <button
           type="submit"
-          className="w-full rounded-lg bg-blue-600 px-4 py-2.5 font-medium text-white hover:bg-blue-700"
+          className="w-full rounded-lg bg-accent-600 px-4 py-2.5 font-medium text-white hover:bg-accent-700"
         >
           Kündigungsfrist berechnen
         </button>
       </form>
 
       {result && (
-        <div className="rounded-xl border border-blue-200 bg-blue-50 p-6 space-y-3">
+        <div className="rounded-xl border border-accent-200 bg-accent-50 p-6 space-y-3">
           {result.berechenbar ? (
             <>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-ink-600">
                 {istFristlos ? "Wirksam ab" : "Frühestmöglicher Termin"}
               </p>
-              <p className="text-3xl font-semibold text-blue-900">
+              <p className="text-3xl font-semibold text-accent-900">
                 {formatDateDE(result.fruehesterTermin!)}
               </p>
             </>
@@ -226,8 +226,8 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
               Automatische Berechnung nicht möglich
             </p>
           )}
-          <p className="text-sm text-slate-700">{result.fristText}</p>
-          <p className="text-xs text-slate-500">
+          <p className="text-sm text-ink-700">{result.fristText}</p>
+          <p className="text-xs text-ink-500">
             Rechtsgrundlage: {result.rechtsgrundlage}
           </p>
           {result.hinweis && (
@@ -238,9 +238,9 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
           {result.berechenbar && !hideCallToAction && (
             <a
               href={`/kuendigungsschreiben-generator?beschaeftigungsbeginn=${values.beschaeftigungsbeginn}&kuendigungstermin=${result.fruehesterTermin!.toISOString().slice(0, 10)}&kuendigungsart=${values.kuendigungsart}`}
-              className="inline-block mt-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+              className="inline-block mt-2 rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
             >
-              Weiter zum Kündigungsschreiben →
+              Weiter zum Kündigungsschreiben
             </a>
           )}
         </div>

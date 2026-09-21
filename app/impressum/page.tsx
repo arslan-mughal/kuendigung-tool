@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function ImpressumPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 prose prose-slate">
-      <h1 className="text-2xl font-bold text-slate-900 mb-6">Impressum</h1>
+      <h1 className="text-2xl font-bold text-ink-900 mb-6">Impressum</h1>
 
       <p className="text-sm text-amber-800 bg-amber-100 rounded-lg p-4 mb-6">
         ⚠️ Platzhalter — vor dem Launch mit den echten Angaben ersetzen. Ein

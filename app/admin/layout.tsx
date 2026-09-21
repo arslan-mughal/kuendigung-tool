@@ -9,5 +9,5 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="bg-slate-50 min-h-screen">{children}</div>;
+  return <div className="bg-ink-50 min-h-screen">{children}</div>;
 }

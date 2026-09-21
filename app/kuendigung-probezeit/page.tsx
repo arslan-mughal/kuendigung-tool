@@ -34,20 +34,20 @@ const faq = [
 export default function KuendigungProbezeitPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="text-2xl font-bold text-slate-900 mb-4">
+      <h1 className="text-2xl font-bold text-ink-900 mb-4">
         Kündigung in der Probezeit
       </h1>
 
-      <p className="text-slate-700 mb-4">
+      <p className="text-ink-700 mb-4">
         Während einer vereinbarten Probezeit gilt eine deutlich kürzere
         Kündigungsfrist als danach — und eine wichtige Besonderheit beim
         Termin.
       </p>
 
-      <h2 className="text-lg font-semibold text-slate-900 mt-6 mb-2">
+      <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">
         2 Wochen, jeder Tag möglich
       </h2>
-      <p className="text-slate-700 mb-4">
+      <p className="text-ink-700 mb-4">
         Nach § 622 Abs. 3 BGB beträgt die Kündigungsfrist in der Probezeit nur
         2 Wochen. Anders als bei der regulären Kündigungsfrist ist sie nicht
         an den 15. oder das Monatsende gebunden — Sie können also an jedem
@@ -55,10 +55,10 @@ export default function KuendigungProbezeitPage() {
         wirksam.
       </p>
 
-      <h2 className="text-lg font-semibold text-slate-900 mt-6 mb-2">
+      <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">
         Wie lange darf die Probezeit sein?
       </h2>
-      <p className="text-slate-700 mb-4">
+      <p className="text-ink-700 mb-4">
         Bei regulären Arbeitsverhältnissen maximal 6 Monate. Danach gilt
         automatisch die reguläre gesetzliche Kündigungsfrist (4 Wochen zum
         15. oder Monatsende). Für Ausbildungsverhältnisse gelten eigene,

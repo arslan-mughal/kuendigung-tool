@@ -1,14 +1,53 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --accent: #2563eb;
+@theme {
+  /* Warm paper neutrals — replaces the default slate scale */
+  --color-ink-50: #f7f7f5;
+  --color-ink-100: #eeeeea;
+  --color-ink-200: #dedcd4;
+  --color-ink-300: #c2c0b5;
+  --color-ink-400: #98988a;
+  --color-ink-500: #6f7166;
+  --color-ink-600: #52564a;
+  --color-ink-700: #3d4137;
+  --color-ink-800: #262b23;
+  --color-ink-900: #171b15;
+
+  /* Deep forest-teal — replaces the default blue scale */
+  --color-accent-50: #eaf3ef;
+  --color-accent-100: #d1e6dd;
+  --color-accent-200: #a4cdbb;
+  --color-accent-300: #75b298;
+  --color-accent-400: #4a9579;
+  --color-accent-600: #1f6f5c;
+  --color-accent-700: #175447;
+  --color-accent-800: #113f37;
+  --color-accent-900: #0b2c26;
+
+  --color-paper: #f7f6f2;
+  --color-paper-dark: #efeee7;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-paper);
+  color: var(--color-ink-900);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere interactive */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent-600);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

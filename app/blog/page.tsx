@@ -20,24 +20,24 @@ export default async function BlogListPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="text-2xl font-bold text-slate-900 mb-6">Ratgeber-Blog</h1>
+      <h1 className="text-2xl font-bold text-ink-900 mb-6">Ratgeber-Blog</h1>
 
       {posts.length === 0 ? (
-        <p className="text-slate-500">Noch keine Beiträge.</p>
+        <p className="text-ink-500">Noch keine Beiträge.</p>
       ) : (
         <div className="space-y-4">
           {posts.map((post) => (
             <Link
               key={post.id}
               href={`/blog/${post.slug}`}
-              className="block rounded-xl border border-slate-200 bg-white p-5 hover:border-blue-400 transition"
+              className="block rounded-xl border border-ink-200 bg-white p-5 hover:border-accent-400 transition"
             >
-              <p className="font-semibold text-slate-900">{post.title}</p>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="font-semibold text-ink-900">{post.title}</p>
+              <p className="text-xs text-ink-500 mt-1">
                 {formatDateDE(post.createdAt)}
               </p>
               {post.metaDescription && (
-                <p className="text-sm text-slate-600 mt-2">
+                <p className="text-sm text-ink-600 mt-2">
                   {post.metaDescription}
                 </p>
               )}

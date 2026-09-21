@@ -56,10 +56,10 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <p className="text-xs text-slate-500 mb-2">{formatDateDE(post.createdAt)}</p>
-      <h1 className="text-2xl font-bold text-slate-900 mb-6">{post.title}</h1>
+      <p className="text-xs text-ink-500 mb-2">{formatDateDE(post.createdAt)}</p>
+      <h1 className="text-2xl font-bold text-ink-900 mb-6">{post.title}</h1>
       <div
-        className="prose prose-slate max-w-none prose-a:text-blue-600"
+        className="prose prose-slate max-w-none prose-a:text-accent-600"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </div>

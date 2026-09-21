@@ -35,20 +35,20 @@ const faq = [
 export default function FristloseKuendigungPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="text-2xl font-bold text-slate-900 mb-4">
+      <h1 className="text-2xl font-bold text-ink-900 mb-4">
         Fristlose Kündigung als Arbeitnehmer
       </h1>
 
-      <p className="text-slate-700 mb-4">
+      <p className="text-ink-700 mb-4">
         Eine fristlose Kündigung beendet das Arbeitsverhältnis sofort — ohne
         Wartezeit. Das macht sie attraktiv in akuten Situationen, aber auch
         rechtlich riskant, wenn der Grund im Nachhinein nicht standhält.
       </p>
 
-      <h2 className="text-lg font-semibold text-slate-900 mt-6 mb-2">
+      <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">
         Die 2-Wochen-Frist wird oft übersehen
       </h2>
-      <p className="text-slate-700 mb-4">
+      <p className="text-ink-700 mb-4">
         § 626 Abs. 2 BGB verlangt, dass die fristlose Kündigung innerhalb von
         2 Wochen erklärt wird, nachdem Sie von dem wichtigen Grund erfahren
         haben. Warten Sie länger, verfällt das Recht zur fristlosen
@@ -56,10 +56,10 @@ export default function FristloseKuendigungPage() {
         ordentliche Kündigung mit der regulären Frist.
       </p>
 
-      <h2 className="text-lg font-semibold text-slate-900 mt-6 mb-2">
+      <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">
         Das Risiko: Was, wenn der Grund nicht anerkannt wird?
       </h2>
-      <p className="text-slate-700 mb-4">
+      <p className="text-ink-700 mb-4">
         Ob ein "wichtiger Grund" tatsächlich vorliegt, entscheidet im
         Zweifel ein Arbeitsgericht — nicht Sie selbst. Hält der Grund nicht
         stand, kann Ihr sofortiges Fernbleiben von der Arbeit als
