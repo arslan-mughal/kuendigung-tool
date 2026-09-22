@@ -50,7 +50,7 @@ export default async function RootLayout({
         <div className="min-h-screen flex flex-col">
           <SiteHeader siteName={settings.siteName} />
           <main className="flex-1">{children}</main>
-          <SiteFooter siteName={settings.siteName} contactEmail={settings.contactEmail} />
+          <SiteFooter siteName={settings.siteName} tagline={settings.tagline} contactEmail={settings.contactEmail} />
         </div>
       </body>
     </html>

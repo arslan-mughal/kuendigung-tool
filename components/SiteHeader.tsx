@@ -1,10 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import {
+  DocumentIcon,
+  KeyIcon,
+  CoinIcon,
+  BlogIcon,
+  GlobeIcon,
+  ChevronDownIcon,
+} from "@/components/icons";
 
-const toolGroups = [
+const categories = [
   {
+    key: "arbeitsvertrag",
     label: "Arbeitsvertrag",
+    icon: DocumentIcon,
     links: [
       { href: "/kuendigungsfristrechner", label: "Kündigungsfristrechner" },
       { href: "/kuendigungsschreiben-generator", label: "Kündigungsschreiben" },
@@ -12,14 +22,18 @@ const toolGroups = [
     ],
   },
   {
+    key: "miete",
     label: "Miete",
+    icon: KeyIcon,
     links: [
       { href: "/mietkuendigungsfristrechner", label: "Mietkündigungsfristrechner" },
       { href: "/mietkuendigungsschreiben-generator", label: "Mietkündigung" },
     ],
   },
   {
+    key: "gehalt",
     label: "Gehalt",
+    icon: CoinIcon,
     links: [
       { href: "/stundenlohnrechner", label: "Stundenlohnrechner" },
       { href: "/ueberstunden-rechner", label: "Überstundenrechner" },
@@ -27,9 +41,14 @@ const toolGroups = [
   },
 ];
 
+// Only Deutsch is live today — structured so adding AT/CH (same language,
+// different rules) or a future locale later is a data change, not a
+// rebuild of this component.
+const languages = [{ code: "de", label: "Deutsch" }];
+
 export default function SiteHeader({ siteName }: { siteName: string }) {
   const [open, setOpen] = useState(false);
-  const [toolsOpen, setToolsOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   return (
     <header className="border-b border-ink-200 bg-white relative">
@@ -39,49 +58,84 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-6 text-sm text-ink-600">
-          <div
-            className="relative"
-            onMouseEnter={() => setToolsOpen(true)}
-            onMouseLeave={() => setToolsOpen(false)}
-          >
-            <button
-              type="button"
-              className="hover:text-accent-600 flex items-center gap-1"
-              onClick={() => setToolsOpen((o) => !o)}
-              aria-expanded={toolsOpen}
-            >
-              Werkzeuge
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            {toolsOpen && (
-              <div className="absolute left-0 top-full pt-2 w-64 z-10">
-                <div className="rounded-xl border border-ink-200 bg-white shadow-lg p-2">
-                  {toolGroups.map((group) => (
-                    <div key={group.label} className="py-1">
-                      <p className="px-3 py-1 text-xs font-semibold text-accent-700 font-medium">
-                        {group.label}
-                      </p>
-                      {group.links.map((link) => (
+        <nav className="hidden md:flex items-center gap-1 text-sm text-ink-600">
+          {categories.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <div
+                key={cat.key}
+                className="relative"
+                onMouseEnter={() => setOpenDropdown(cat.key)}
+                onMouseLeave={() => setOpenDropdown(null)}
+              >
+                <button
+                  type="button"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-ink-50 hover:text-accent-700"
+                  onClick={() => setOpenDropdown((k) => (k === cat.key ? null : cat.key))}
+                  aria-expanded={openDropdown === cat.key}
+                >
+                  <Icon size={16} className="text-accent-600" />
+                  {cat.label}
+                  <ChevronDownIcon />
+                </button>
+                {openDropdown === cat.key && (
+                  <div className="absolute left-0 top-full pt-1 w-60 z-10">
+                    <div className="rounded-xl border border-ink-200 bg-white shadow-lg p-2">
+                      {cat.links.map((link) => (
                         <a
                           key={link.href}
                           href={link.href}
-                          className="block px-3 py-2 rounded-lg text-ink-700 hover:bg-ink-50 hover:text-accent-600"
+                          className="block px-3 py-2 rounded-lg text-ink-700 hover:bg-ink-50 hover:text-accent-700"
                         >
                           {link.label}
                         </a>
                       ))}
                     </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          <a href="/blog" className="flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-ink-50 hover:text-accent-700">
+            <BlogIcon size={16} className="text-accent-600" />
+            Blog
+          </a>
+
+          {/* Language switcher */}
+          <div
+            className="relative ml-1"
+            onMouseEnter={() => setOpenDropdown("lang")}
+            onMouseLeave={() => setOpenDropdown(null)}
+          >
+            <button
+              type="button"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-ink-200 hover:bg-ink-50"
+              onClick={() => setOpenDropdown((k) => (k === "lang" ? null : "lang"))}
+              aria-expanded={openDropdown === "lang"}
+            >
+              <GlobeIcon />
+              DE
+              <ChevronDownIcon />
+            </button>
+            {openDropdown === "lang" && (
+              <div className="absolute right-0 top-full pt-1 w-40 z-10">
+                <div className="rounded-xl border border-ink-200 bg-white shadow-lg p-2">
+                  {languages.map((lang) => (
+                    <span
+                      key={lang.code}
+                      className="block px-3 py-2 rounded-lg text-ink-900 font-medium bg-accent-50"
+                    >
+                      {lang.label}
+                    </span>
                   ))}
+                  <p className="px-3 pt-2 text-xs text-ink-400">
+                    Weitere Länder folgen
+                  </p>
                 </div>
               </div>
             )}
           </div>
-          <a href="/blog" className="hover:text-accent-600">
-            Blog
-          </a>
         </nav>
 
         {/* Mobile hamburger */}
@@ -108,30 +162,39 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
       {open && (
         <nav className="md:hidden border-t border-ink-200 bg-white">
           <div className="mx-auto max-w-5xl px-4 py-2 flex flex-col">
-            {toolGroups.map((group) => (
-              <div key={group.label} className="py-2">
-                <p className="text-xs font-semibold text-accent-700 font-medium">
-                  {group.label}
-                </p>
-                {group.links.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="block py-3 text-ink-700 border-b border-ink-100 last:border-0 min-h-11"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            ))}
+            {categories.map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <div key={cat.key} className="py-2">
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-accent-700">
+                    <Icon size={14} className="text-accent-600" />
+                    {cat.label}
+                  </p>
+                  {cat.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="block py-3 pl-1 text-ink-700 border-b border-ink-100 last:border-0 min-h-11"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              );
+            })}
             <a
               href="/blog"
               onClick={() => setOpen(false)}
-              className="py-3 text-ink-700 min-h-11"
+              className="flex items-center gap-1.5 py-3 text-ink-700 min-h-11"
             >
+              <BlogIcon size={16} className="text-accent-600" />
               Blog
             </a>
+            <div className="py-3 flex items-center gap-1.5 text-ink-500 text-sm border-t border-ink-100">
+              <GlobeIcon size={16} />
+              Deutsch — weitere Länder folgen
+            </div>
           </div>
         </nav>
       )}

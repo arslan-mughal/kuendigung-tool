@@ -129,6 +129,39 @@ TypeScript pass is catching real errors in the meantime; worth revisiting
 once you pull this into your own environment (may already be resolved by a
 newer patch release by the time you read this).
 
+## Header/footer redesign, language switcher, www domain (this update)
+
+- **Canonical domain changed to `https://www.meinkuendigungsschreiben.de`**
+  in `lib/site-config.ts` (was the bare apex). This flows through
+  automatically everywhere else (sitemap, canonical tags, metadataBase) —
+  but on the hosting side, make sure `www` is added as a domain in Vercel
+  and the apex 301-redirects to it (or vice versa) so you don't end up
+  with both versions serving identical content with no canonical
+  relationship between them — that's a real duplicate-content risk.
+- **Header restructured**: each category (Arbeitsvertrag, Miete, Gehalt) is
+  now its own top-level dropdown with an icon, instead of everything
+  nested inside one "Werkzeuge" menu. Added a language switcher
+  (globe icon, "DE") — only Deutsch is wired up today, but the
+  `languages` array in `SiteHeader.tsx` is where AT/CH or a future locale
+  gets added later without touching the component structure.
+- **Icons extracted to `components/icons.tsx`** — were previously defined
+  inline in the homepage only; now shared between the homepage, header,
+  and footer, each category using the same icon everywhere for
+  consistency (document = Arbeitsvertrag, key = Miete, coin = Gehalt).
+- **Footer redesigned** with per-category tool columns instead of one flat
+  list, plus the site tagline from settings.
+- Verified with the same stub-client build approach as every prior
+  update — zero errors, all 28 routes.
+
+### Competitor found during this update
+[klarform.eu](https://klarform.space-z.ai) is a live, neutral-branded
+competitor already covering all 7 countries from the expansion strategy
+doc (95+ tools) — including two categories we haven't built yet
+(Verwaltung, Steuern) and two tools we're missing even in the categories
+we do have (Abfindungsrechner, a standalone Urlaubstage-Rechner — we only
+cover Urlaub as a blog post). Worth factoring into what gets prioritized
+next; see the chat response for the fuller breakdown.
+
 ## Synced from local fixes (this update)
 Three fixes made locally are now the baseline here too:
 - `seed-admin`/`seed-blog` run via `tsx` (added as a proper devDependency,

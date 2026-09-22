@@ -1,32 +1,5 @@
 import Link from "next/link";
-
-function DocumentIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-accent-600">
-      <path d="M6 2h9l5 5v15a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M14 2v5h5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M8 12h8M8 15.5h8M8 8.5h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function KeyIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-accent-600">
-      <circle cx="8" cy="15" r="4.5" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M11.5 11.5L20 3M17 6l2.5 2.5M14.5 8.5L16 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function CoinIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-accent-600">
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M12 7v10M9.5 9.5c0-1.1 1.1-2 2.5-2s2.5.7 2.5 1.8-1.1 1.7-2.5 1.7-2.5.6-2.5 1.7S10.6 15 12 15s2.5-.9 2.5-2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
+import { DocumentIcon, KeyIcon, CoinIcon } from "@/components/icons";
 
 const arbeitsvertragTools = [
   {

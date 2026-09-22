@@ -1,31 +1,60 @@
+import { DocumentIcon, KeyIcon, CoinIcon } from "@/components/icons";
+
 interface Props {
   siteName: string;
+  tagline: string;
   contactEmail: string;
 }
 
-export default function SiteFooter({ siteName, contactEmail }: Props) {
+export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
   return (
-    <footer className="border-t border-ink-200 bg-white text-xs text-ink-500">
-      <div className="mx-auto max-w-5xl px-4 py-8 grid gap-6 sm:grid-cols-3">
-        <div>
-          <p className="font-semibold text-ink-800 mb-1">{siteName}</p>
+    <footer className="border-t border-ink-200 bg-paper-dark text-xs text-ink-500">
+      <div className="mx-auto max-w-5xl px-4 py-10 grid gap-8 sm:grid-cols-4">
+        <div className="sm:col-span-1">
+          <p className="font-semibold text-ink-900 mb-1">{siteName}</p>
+          <p className="text-ink-600 mb-3">{tagline}</p>
           <p>
             Alle Angaben ohne Gewähr. Diese Seite bietet keine
             Rechtsberatung und ersetzt keine anwaltliche Beratung im
             Einzelfall.
           </p>
         </div>
+
         <div>
-          <p className="font-semibold text-ink-800 mb-2">Werkzeuge</p>
+          <p className="flex items-center gap-1.5 font-semibold text-ink-800 mb-2">
+            <DocumentIcon size={14} />
+            Arbeitsvertrag
+          </p>
           <ul className="space-y-1">
             <li><a href="/kuendigungsfristrechner" className="hover:text-accent-700">Kündigungsfristrechner</a></li>
-            <li><a href="/mietkuendigungsfristrechner" className="hover:text-accent-700">Mietkündigungsfristrechner</a></li>
-            <li><a href="/blog" className="hover:text-accent-700">Blog</a></li>
+            <li><a href="/kuendigungsschreiben-generator" className="hover:text-accent-700">Kündigungsschreiben</a></li>
+            <li><a href="/aufhebungsvertrag-generator" className="hover:text-accent-700">Aufhebungsvertrag</a></li>
           </ul>
         </div>
+
+        <div>
+          <p className="flex items-center gap-1.5 font-semibold text-ink-800 mb-2">
+            <KeyIcon size={14} />
+            Miete
+          </p>
+          <ul className="space-y-1 mb-4">
+            <li><a href="/mietkuendigungsfristrechner" className="hover:text-accent-700">Mietkündigungsfristrechner</a></li>
+            <li><a href="/mietkuendigungsschreiben-generator" className="hover:text-accent-700">Mietkündigung</a></li>
+          </ul>
+          <p className="flex items-center gap-1.5 font-semibold text-ink-800 mb-2">
+            <CoinIcon size={14} />
+            Gehalt
+          </p>
+          <ul className="space-y-1">
+            <li><a href="/stundenlohnrechner" className="hover:text-accent-700">Stundenlohnrechner</a></li>
+            <li><a href="/ueberstunden-rechner" className="hover:text-accent-700">Überstundenrechner</a></li>
+          </ul>
+        </div>
+
         <div>
           <p className="font-semibold text-ink-800 mb-2">Rechtliches</p>
           <ul className="space-y-1">
+            <li><a href="/blog" className="hover:text-accent-700">Blog</a></li>
             <li><a href="/kontakt" className="hover:text-accent-700">Kontakt</a></li>
             <li><a href="/impressum" className="hover:text-accent-700">Impressum</a></li>
             <li><a href="/datenschutz" className="hover:text-accent-700">Datenschutz</a></li>
@@ -33,9 +62,10 @@ export default function SiteFooter({ siteName, contactEmail }: Props) {
           {contactEmail && <p className="mt-2">{contactEmail}</p>}
         </div>
       </div>
-      <div className="border-t border-ink-100">
-        <div className="mx-auto max-w-5xl px-4 py-3">
+      <div className="border-t border-ink-200">
+        <div className="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
           <p>© {new Date().getFullYear()} {siteName}</p>
+          <p>Gemacht in Deutschland</p>
         </div>
       </div>
     </footer>
