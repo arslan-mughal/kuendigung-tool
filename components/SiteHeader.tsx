@@ -29,6 +29,7 @@ const categoriesDe = [
     links: [
       { href: "/mietkuendigungsfristrechner", label: "Mietkündigungsfristrechner" },
       { href: "/mietkuendigungsschreiben-generator", label: "Mietkündigung" },
+      { href: "/gewerbemietkuendigungsfrist-rechner", label: "Gewerbemiete-Rechner" },
     ],
   },
   {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MietfristRechnerForm from "@/components/MietfristRechnerForm";
 import FaqSection from "@/components/FaqSection";
+import ToolCta from "@/components/ToolCta";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -74,6 +75,14 @@ export default function MietkuendigungsfristrechnerPage() {
           </Link>
           .
         </p>
+      </div>
+
+      <div className="mt-8">
+        <ToolCta
+          href="/gewerbemietkuendigungsfrist-rechner"
+          title="Gewerbliche Räume gemietet?"
+          description="Für Geschäftsräume gilt eine andere gesetzliche Frist zum Quartalsende (§ 580a BGB) — zum Gewerbemiete-Rechner."
+        />
       </div>
 
       <FaqSection items={faq} />

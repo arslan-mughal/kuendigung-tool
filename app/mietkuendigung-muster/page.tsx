@@ -75,6 +75,11 @@ export default function MietkuendigungMusterPage() {
           title="Mietkündigung direkt erstellen"
           description="Formular ausfüllen, PDF im richtigen Format herunterladen."
         />
+        <ToolCta
+          href="/gewerbemietkuendigungsfrist-rechner"
+          title="Gewerberäume statt Wohnung gekündigt?"
+          description="Für Gewerbemietverträge gilt eine andere Frist zum Quartalsende (§ 580a BGB) — zum Gewerbemiete-Rechner."
+        />
       </div>
 
       <FaqSection items={faq} />

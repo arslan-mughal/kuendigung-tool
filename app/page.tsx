@@ -148,6 +148,17 @@ export default function HomePage() {
                 <p className="text-sm text-ink-600">{tool.description}</p>
               </Link>
             ))}
+            <Link
+              href="/gewerbemietkuendigungsfrist-rechner"
+              className="rounded-xl border border-ink-200 bg-white p-6 hover:border-accent-300 transition-colors sm:col-span-2"
+            >
+              <div className="mb-3"><KeyIcon /></div>
+              <p className="font-semibold text-ink-900 mb-1">Gewerberaum: Kündigungsfrist berechnen</p>
+              <p className="text-sm text-ink-600">
+                Geschäftsräume statt Wohnung gemietet? Die Quartalsfrist
+                nach § 580a Abs. 2 BGB, mit eigenem Rechner.
+              </p>
+            </Link>
           </div>
         </div>
 
