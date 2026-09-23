@@ -1,5 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { DocumentIcon, KeyIcon, CoinIcon } from "@/components/icons";
+import { siteConfig } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    languages: {
+      de: `${siteConfig.url}/`,
+      en: `${siteConfig.url}/en`,
+    },
+  },
+};
 
 const arbeitsvertragTools = [
   {

@@ -41,6 +41,23 @@
 export type Vertragsart = "unbefristet" | "befristet" | "ausbildung";
 export type Kuendigungsart = "ordentlich" | "fristlos";
 
+/**
+ * Stable, language-independent identifier for which branch of the logic
+ * produced a result. Added so non-German UIs (see app/en/) can render
+ * their own translated text from structured data instead of depending on
+ * the German fristText/hinweis strings below, without needing to touch
+ * this calculation logic itself.
+ */
+export type KuendigungsfristReasonCode =
+  | "fristlos_abgelaufen"
+  | "fristlos_ok"
+  | "ausbildung_probezeit"
+  | "ausbildung_regulaer"
+  | "befristet"
+  | "tarifvertrag"
+  | "probezeit"
+  | "grundfrist";
+
 export interface KuendigungsfristInput {
   /** Datum, an dem das Beschäftigungsverhältnis begonnen hat. */
   beschaeftigungsbeginn: Date;
@@ -76,6 +93,8 @@ export interface KuendigungsfristResult {
   rechtsgrundlage: string;
   /** Zusätzlicher Hinweis/Warnung, falls die automatische Berechnung nicht greift. */
   hinweis?: string;
+  /** Stabiler Code für sprachunabhängige UIs — siehe KuendigungsfristReasonCode. */
+  reasonCode: KuendigungsfristReasonCode;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -143,6 +162,7 @@ export function berechneKuendigungsfrist(
         rechtsgrundlage: "§ 626 Abs. 2 BGB",
         hinweis:
           "Eine fristlose Kündigung ist nur innerhalb von 2 Wochen ab Kenntnis der maßgeblichen Tatsachen möglich. Ist diese Frist verstrichen, bleibt nur noch die ordentliche Kündigung mit der regulären Frist — oder ein neuer, aktuellerer wichtiger Grund.",
+        reasonCode: "fristlos_abgelaufen",
       };
     }
 
@@ -154,6 +174,7 @@ export function berechneKuendigungsfrist(
       rechtsgrundlage: "§ 626 BGB",
       hinweis:
         "Wichtig: Die Kündigung muss innerhalb von 2 Wochen erfolgen, nachdem Sie von dem wichtigen Grund Kenntnis erlangt haben (§ 626 Abs. 2 BGB). Ob im Einzelfall wirklich ein wichtiger Grund vorliegt, ist eine Rechtsfrage mit erheblichem Risiko — hält der Grund im Streitfall nicht stand, kann dies als vertragswidriges Verhalten gewertet werden. Lassen Sie sich vor einer fristlosen Kündigung anwaltlich beraten.",
+      reasonCode: "fristlos_ok",
     };
   }
 
@@ -167,6 +188,7 @@ export function berechneKuendigungsfrist(
         fristText:
           "Während der Probezeit im Ausbildungsverhältnis kann jederzeit fristlos und ohne Angabe von Gründen gekündigt werden.",
         rechtsgrundlage: "§ 20, § 22 Abs. 1 BBiG",
+        reasonCode: "ausbildung_probezeit",
       };
     }
 
@@ -179,6 +201,7 @@ export function berechneKuendigungsfrist(
       rechtsgrundlage: "§ 22 Abs. 2 Nr. 2 BBiG",
       hinweis:
         "Für jeden anderen Grund ist nach der Probezeit nur noch eine fristlose Kündigung aus wichtigem Grund oder ein Aufhebungsvertrag möglich — eine ordentliche Kündigung des Ausbildungsverhältnisses aus sonstigen Gründen sieht das Gesetz nicht vor. Die Kündigung muss außerdem schriftlich erfolgen.",
+      reasonCode: "ausbildung_regulaer",
     };
   }
 
@@ -190,6 +213,7 @@ export function berechneKuendigungsfrist(
       rechtsgrundlage: "§ 15 Abs. 3 TzBfG",
       hinweis:
         "Eine ordentliche Kündigung ist bei befristeten Verträgen nur möglich, wenn dies im Arbeitsvertrag ausdrücklich vereinbart wurde. Prüfen Sie Ihren Vertrag auf eine entsprechende Klausel — ist keine vorhanden, ist eine vorzeitige Beendigung nur einvernehmlich (Aufhebungsvertrag) oder außerordentlich (fristlos, aus wichtigem Grund) möglich.",
+      reasonCode: "befristet",
     };
   }
 
@@ -201,6 +225,7 @@ export function berechneKuendigungsfrist(
       rechtsgrundlage: "§ 622 Abs. 4 BGB",
       hinweis:
         "Tarifverträge können sowohl kürzere als auch längere Fristen als das Gesetz vorsehen, auch ohne Bindung an den 15. oder das Monatsende. Bitte prüfen Sie den für Sie geltenden Tarifvertrag oder fragen Sie beim Betriebs-/Personalrat nach.",
+      reasonCode: "tarifvertrag",
     };
   }
 
@@ -212,6 +237,7 @@ export function berechneKuendigungsfrist(
       fristText:
         "In der Probezeit gilt eine verkürzte Frist von 2 Wochen — kündbar zu jedem beliebigen Kalendertag, nicht nur zum 15. oder Monatsende.",
       rechtsgrundlage: "§ 622 Abs. 3 BGB",
+      reasonCode: "probezeit",
     };
   }
 
@@ -229,6 +255,7 @@ export function berechneKuendigungsfrist(
     rechtsgrundlage: "§ 622 Abs. 1 BGB",
     hinweis:
       "Diese Frist gilt für Arbeitnehmer unabhängig von der Beschäftigungsdauer. Enthält Ihr Arbeitsvertrag eine Klausel, wonach für Sie dieselben verlängerten Fristen wie für den Arbeitgeber gelten (§ 622 Abs. 6 BGB), kann sich Ihre Frist verlängern — prüfen Sie Ihren Arbeitsvertrag.",
+    reasonCode: "grundfrist",
   };
 }
 

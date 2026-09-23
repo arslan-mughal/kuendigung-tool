@@ -8,7 +8,13 @@ export const metadata: Metadata = {
   title: "Kündigungsfrist berechnen (§ 622 BGB) — kostenlos",
   description:
     "Kostenloser Kündigungsfristrechner für Arbeitnehmer: Ermitteln Sie in Sekunden Ihren frühestmöglichen Kündigungstermin nach § 622 BGB — auch für Probezeit, Ausbildung und fristlose Kündigung.",
-  alternates: { canonical: "/kuendigungsfristrechner" },
+  alternates: {
+    canonical: "/kuendigungsfristrechner",
+    languages: {
+      de: `${siteConfig.url}/kuendigungsfristrechner`,
+      en: `${siteConfig.url}/en/notice-period-calculator`,
+    },
+  },
 };
 
 const jsonLd = {

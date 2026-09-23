@@ -18,6 +18,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/fristlose-kuendigung",
     "/aufhebungsvertrag-muster",
     "/mietkuendigung-muster",
+    "/en",
+    "/en/notice-period-calculator",
+    "/en/resignation-letter-generator",
     "/blog",
     "/kontakt",
     "/impressum",
@@ -32,12 +35,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/mietkuendigungsschreiben-generator",
     "/stundenlohnrechner",
     "/ueberstunden-rechner",
+    "/en/notice-period-calculator",
+    "/en/resignation-letter-generator",
   ]);
   const legalRoutes = new Set(["/impressum", "/datenschutz"]);
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => {
     let priority = 0.7; // content/Ratgeber pages
     if (route === "") priority = 1;
+    else if (route === "/en") priority = 0.9;
     else if (toolRoutes.has(route)) priority = 0.9;
     else if (legalRoutes.has(route)) priority = 0.2;
     else if (route === "/kontakt") priority = 0.3;

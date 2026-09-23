@@ -9,7 +9,13 @@ export const metadata: Metadata = {
   title: "Kündigungsschreiben erstellen — kostenlose Vorlage als PDF",
   description:
     "Erstellen Sie kostenlos Ihr Kündigungsschreiben als PDF — DIN 5008-Format, inklusive automatisch berechnetem Kündigungstermin. Für Arbeitnehmer, auch fristlos.",
-  alternates: { canonical: "/kuendigungsschreiben-generator" },
+  alternates: {
+    canonical: "/kuendigungsschreiben-generator",
+    languages: {
+      de: `${siteConfig.url}/kuendigungsschreiben-generator`,
+      en: `${siteConfig.url}/en/resignation-letter-generator`,
+    },
+  },
 };
 
 const jsonLd = {

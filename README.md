@@ -162,6 +162,52 @@ we do have (Abfindungsrechner, a standalone Urlaubstage-Rechner — we only
 cover Urlaub as a blog post). Worth factoring into what gets prioritized
 next; see the chat response for the fuller breakdown.
 
+## Dropdown/switcher fixes + real English support (this update)
+
+**Dropdown interaction was genuinely broken**, not just unstyled: buttons
+had both `onMouseEnter`/`onMouseLeave` *and* an `onClick` toggle on the
+same element, which fight each other — a click could close a menu the
+hover state immediately reopened, or vice versa. Replaced with a single
+click-to-toggle model plus a click-outside listener, added transition/
+fade on open, chevron rotation, and consistent shadow/spacing.
+
+**English is now real, not decorative.** This is the "extract reusable
+architecture" work landing as something concrete rather than an abstract
+refactor with nothing to show for it:
+- `lib/kuendigungsfrist.ts` got an additive `reasonCode` field on every
+  branch of the result (e.g. `"grundfrist"`, `"probezeit"`,
+  `"fristlos_abgelaufen"`) — the German `fristText`/`hinweis` strings are
+  untouched, so nothing existing changed behavior; this was verified with
+  a regression test against the original Phase 1 test case, byte-for-byte
+  identical result. `lib/i18n/en-kuendigungsfrist.ts` maps those codes to
+  English text, so an English UI renders its own copy from the same
+  calculation logic instead of needing a parallel calculator.
+- `/en`, `/en/notice-period-calculator`, `/en/resignation-letter-generator`
+  — full English pages, not stubs: real content, FAQ, JSON-LD, hreflang
+  alternates pointing at their German counterparts (and vice versa — the
+  three German pages that now have an English twin got the reverse
+  `alternates.languages` entries too).
+- **The generated PDF stays in German on the English letter generator.**
+  That's intentional, not a bug — it's a real document going to a German
+  employer, and § 623 BGB's written-signature requirement doesn't care
+  what language the website was in. The page says this explicitly rather
+  than leaving it to guesswork.
+- Header/footer are now locale-aware (`usePathname` inside each) — English
+  pages get an English nav scoped to what's *actually* translated (just
+  Employment for now), not a full nav with untranslated links mixed in.
+  Language switcher links to the real translated equivalent of the
+  current page where one exists, falls back to that language's homepage
+  otherwise.
+- Scope, deliberately: only the flagship employment pair + homepage are
+  translated. Aufhebungsvertrag, both Miete tools, both Gehalt tools, the
+  Ratgeber pages, and the blog are still German-only. The architecture
+  (reasonCode pattern, hreflang setup, locale-aware header/footer) is now
+  in place to extend that incrementally rather than needing to solve it
+  again per page.
+- Verified the same way as every prior update: stub client, full build,
+  zero errors, 31 routes. Also re-confirmed react-pdf lazy-loading holds
+  on the new English generator page.
+
 ## Synced from local fixes (this update)
 Three fixes made locally are now the baseline here too:
 - `seed-admin`/`seed-blog` run via `tsx` (added as a proper devDependency,
