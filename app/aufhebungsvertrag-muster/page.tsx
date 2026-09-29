@@ -70,7 +70,7 @@ export default function AufhebungsvertragMusterPage() {
 
       <div className="my-8">
         <ToolCta
-          href="/aufhebungsvertrag-generator"
+          href="/arbeitsrecht/aufhebungsvertrag-generator"
           title="Aufhebungsvertrag-Entwurf erstellen"
           description="Verhandlungsgrundlage als PDF — inklusive aller wichtigen Hinweise."
         />

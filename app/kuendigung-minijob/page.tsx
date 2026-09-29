@@ -61,12 +61,12 @@ export default function KuendigungMinijobPage() {
 
       <div className="space-y-4 my-8">
         <ToolCta
-          href="/kuendigungsfristrechner"
+          href="/arbeitsrecht/kuendigungsfrist-rechner"
           title="Kündigungsfrist berechnen"
           description="Ermitteln Sie Ihren konkreten Kündigungstermin."
         />
         <ToolCta
-          href="/kuendigungsschreiben-generator"
+          href="/arbeitsrecht/kuendigungsschreiben-generator"
           title="Kündigungsschreiben erstellen"
           description="Formal korrektes PDF für Ihren Minijob-Vertrag."
         />

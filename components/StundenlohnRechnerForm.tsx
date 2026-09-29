@@ -115,7 +115,7 @@ export default function StundenlohnRechnerForm() {
           </p>
         )}
         <a
-          href="/ueberstunden-rechner"
+          href="/arbeitsrecht/ueberstunden-rechner"
           className="inline-block mt-2 rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
         >
           Weiter zum Überstundenrechner

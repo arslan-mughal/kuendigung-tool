@@ -30,9 +30,22 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const settings = await getSiteSettings();
 
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: settings.siteName,
+    url: siteConfig.url,
+    description: settings.metaDescription,
+    inLanguage: ["de-DE", "en"],
+  };
+
   return (
     <html lang="de">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
         {settings.googleAnalyticsId && (
           <>
             <Script

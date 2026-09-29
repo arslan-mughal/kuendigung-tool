@@ -37,7 +37,7 @@ export default function UeberstundenRechnerForm() {
           />
           <p className="mt-1 text-xs text-ink-500">
             Noch nicht bekannt?{" "}
-            <a href="/stundenlohnrechner" className="text-accent-700 underline">
+            <a href="/arbeitsrecht/stundenlohn-rechner" className="text-accent-700 underline">
               Jetzt aus Monatsgehalt berechnen
             </a>
           </p>

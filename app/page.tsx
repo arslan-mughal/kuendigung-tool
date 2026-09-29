@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocumentIcon, KeyIcon, CoinIcon } from "@/components/icons";
 import { siteConfig } from "@/lib/site-config";
+import FaqSection from "@/components/FaqSection";
 
 export const metadata: Metadata = {
   alternates: {
@@ -15,12 +16,12 @@ export const metadata: Metadata = {
 
 const arbeitsvertragTools = [
   {
-    href: "/kuendigungsfristrechner",
+    href: "/arbeitsrecht/kuendigungsfrist-rechner",
     title: "Kündigungsfrist berechnen",
     description: "Ordentlich, fristlos oder als Azubi — finden Sie Ihren frühestmöglichen Termin.",
   },
   {
-    href: "/kuendigungsschreiben-generator",
+    href: "/arbeitsrecht/kuendigungsschreiben-generator",
     title: "Kündigungsschreiben erstellen",
     description: "Formal korrektes PDF zum Herunterladen und Ausdrucken.",
   },
@@ -28,12 +29,12 @@ const arbeitsvertragTools = [
 
 const mieteTools = [
   {
-    href: "/mietkuendigungsfristrechner",
+    href: "/wohnen/mietkuendigung-rechner",
     title: "Mietkündigungsfrist berechnen",
     description: "Die 3-Werktage-Regel nach § 573c BGB korrekt angewendet.",
   },
   {
-    href: "/mietkuendigungsschreiben-generator",
+    href: "/wohnen/mietkuendigung-generator",
     title: "Mietkündigung erstellen",
     description: "Formal korrektes PDF für Ihre Wohnungskündigung.",
   },
@@ -41,24 +42,42 @@ const mieteTools = [
 
 const gehaltTools = [
   {
-    href: "/stundenlohnrechner",
+    href: "/arbeitsrecht/stundenlohn-rechner",
     title: "Stundenlohn berechnen",
     description: "Monatsgehalt in Stundenlohn umrechnen — inklusive Mindestlohn-Vergleich.",
   },
   {
-    href: "/ueberstunden-rechner",
+    href: "/arbeitsrecht/ueberstunden-rechner",
     title: "Überstunden berechnen",
     description: "Vergütung für geleistete Überstunden ermitteln.",
   },
 ];
 
 const ratgeberLinks = [
-  { href: "/kuendigungsschreiben-muster", label: "Kündigungsschreiben Muster — was wirklich rein muss" },
+  { href: "/arbeitsrecht/kuendigungsschreiben-muster", label: "Kündigungsschreiben Muster — was wirklich rein muss" },
   { href: "/kuendigung-probezeit", label: "Kündigung in der Probezeit" },
   { href: "/kuendigung-minijob", label: "Kündigungsfrist beim Minijob" },
   { href: "/fristlose-kuendigung", label: "Fristlose Kündigung als Arbeitnehmer" },
   { href: "/aufhebungsvertrag-muster", label: "Aufhebungsvertrag: Worauf Sie achten sollten" },
-  { href: "/mietkuendigung-muster", label: "Mietkündigung Muster — was wirklich rein muss" },
+  { href: "/wohnen/mietkuendigung-muster", label: "Mietkündigung Muster — was wirklich rein muss" },
+];
+
+const homeFaq = [
+  {
+    frage: "Sind die Rechner und Generatoren wirklich kostenlos?",
+    antwort:
+      "Ja, vollständig und ohne Registrierung. Alle Berechnungen laufen direkt in Ihrem Browser.",
+  },
+  {
+    frage: "Ersetzen die Ergebnisse eine anwaltliche Beratung?",
+    antwort:
+      "Nein. Die Rechner bilden die gesetzliche Regel für den Standardfall ab und nennen die jeweilige Rechtsgrundlage — bei komplexeren Situationen oder Streitfällen empfiehlt sich zusätzlich anwaltlicher Rat.",
+  },
+  {
+    frage: "Werden meine eingegebenen Daten gespeichert?",
+    antwort:
+      "Nein. Die Berechnung und PDF-Erstellung erfolgt clientseitig in Ihrem Browser — Ihre Angaben wie Name und Adresse werden nicht an einen Server übertragen.",
+  },
 ];
 
 export default function HomePage() {
@@ -78,13 +97,13 @@ export default function HomePage() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/kuendigungsfristrechner"
+                href="/arbeitsrecht/kuendigungsfrist-rechner"
                 className="rounded-lg bg-ink-900 px-5 py-3 font-medium text-white hover:bg-ink-800"
               >
                 Kündigungsfrist berechnen
               </Link>
               <Link
-                href="/mietkuendigungsfristrechner"
+                href="/wohnen/mietkuendigung-rechner"
                 className="rounded-lg border border-ink-300 bg-white px-5 py-3 font-medium text-ink-800 hover:border-ink-400"
               >
                 Mietkündigung berechnen
@@ -106,6 +125,29 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-5xl px-4 py-14">
+        <div className="max-w-3xl mb-14">
+          <p className="text-ink-700 leading-relaxed mb-4">
+            Eine Kündigung oder ein Auszug ist selten der einfache Teil —
+            die eigentliche Unsicherheit liegt meist bei der Frist und der
+            korrekten Form. Diese Seite bietet kostenlose Rechner und
+            Generatoren für die häufigsten Situationen: die Kündigung
+            eines Arbeitsvertrags, die Kündigung einer Mietwohnung, und
+            die Berechnung von Stundenlohn und Überstunden — jeweils mit
+            der zugrunde liegenden gesetzlichen Regelung genannt, nicht
+            nur mit einem fertigen Ergebnis.
+          </p>
+          <p className="text-ink-700 leading-relaxed">
+            Für Arbeitnehmer gilt in der Regel eine gesetzliche
+            Kündigungsfrist von vier Wochen zum 15. oder zum Ende eines
+            Kalendermonats (§ 622 Abs. 1 BGB), unabhängig von der
+            Beschäftigungsdauer. Für Mieter gilt eine Frist von drei
+            Monaten, konkret bemessen an einem Stichtag — dem dritten
+            Werktag des Monats (§ 573c BGB). Beide Fristen berechnet diese
+            Seite automatisch und korrekt, inklusive Sonderfällen wie
+            Probezeit, Ausbildungsverhältnis oder fristloser Kündigung.
+          </p>
+        </div>
+
         <div className="mb-12">
           <h2 className="text-sm font-medium text-accent-700 mb-4">Arbeitsvertrag</h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -121,7 +163,7 @@ export default function HomePage() {
               </Link>
             ))}
             <Link
-              href="/aufhebungsvertrag-generator"
+              href="/arbeitsrecht/aufhebungsvertrag-generator"
               className="rounded-xl border border-ink-200 bg-white p-6 hover:border-accent-300 transition-colors sm:col-span-2"
             >
               <div className="mb-3"><DocumentIcon /></div>
@@ -149,7 +191,7 @@ export default function HomePage() {
               </Link>
             ))}
             <Link
-              href="/gewerbemietkuendigungsfrist-rechner"
+              href="/wohnen/gewerbemietvertrag-kuendigen"
               className="rounded-xl border border-ink-200 bg-white p-6 hover:border-accent-300 transition-colors sm:col-span-2"
             >
               <div className="mb-3"><KeyIcon /></div>
@@ -179,7 +221,49 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div>
+        <div className="mb-14 grid gap-8 sm:grid-cols-3">
+          <div>
+            <p className="text-2xl font-semibold text-accent-700 mb-2">1</p>
+            <p className="font-semibold text-ink-900 mb-1">Frist berechnen</p>
+            <p className="text-sm text-ink-600">
+              Angaben zu Ihrem Vertrag eingeben, frühestmöglichen Termin
+              in Sekunden erhalten.
+            </p>
+          </div>
+          <div>
+            <p className="text-2xl font-semibold text-accent-700 mb-2">2</p>
+            <p className="font-semibold text-ink-900 mb-1">Dokument erstellen</p>
+            <p className="text-sm text-ink-600">
+              Der berechnete Termin fließt direkt in den passenden
+              Generator ein.
+            </p>
+          </div>
+          <div>
+            <p className="text-2xl font-semibold text-accent-700 mb-2">3</p>
+            <p className="font-semibold text-ink-900 mb-1">Ausdrucken &amp; unterschreiben</p>
+            <p className="text-sm text-ink-600">
+              PDF herunterladen, von Hand unterschreiben — Schriftform ist
+              gesetzlich vorgeschrieben (§ 623 BGB bzw. § 568 BGB).
+            </p>
+          </div>
+        </div>
+
+        <div className="mb-14 max-w-3xl">
+          <h2 className="text-lg font-semibold text-ink-900 mb-4">
+            Warum diese Seite
+          </h2>
+          <ul className="space-y-2 text-sm text-ink-700 list-disc list-inside">
+            <li>Kostenlos und ohne Registrierung nutzbar</li>
+            <li>Jedes Ergebnis nennt die konkrete Rechtsgrundlage (§-Angabe)</li>
+            <li>Berechnung und PDF-Erstellung laufen im Browser — keine Übertragung Ihrer Daten an einen Server</li>
+            <li>Dokumente im DIN 5008-Format, direkt druckfertig</li>
+            <li>Deckt auch Sonderfälle ab: Probezeit, Ausbildung, fristlose Kündigung</li>
+          </ul>
+        </div>
+
+        <FaqSection items={homeFaq} />
+
+        <div className="mt-14">
           <h2 className="text-lg font-semibold text-ink-900 mb-4">Ratgeber</h2>
           <ul className="space-y-2 text-sm">
             {ratgeberLinks.map((link) => (

@@ -155,7 +155,7 @@ export default function MietkuendigungsschreibenForm() {
             {!form.kuendigungstermin && (
               <p className="mt-1 text-xs text-ink-500">
                 Noch nicht berechnet?{" "}
-                <a href="/mietkuendigungsfristrechner" className="text-accent-600 underline">
+                <a href="/wohnen/mietkuendigung-rechner" className="text-accent-600 underline">
                   Jetzt Frist berechnen
                 </a>
               </p>

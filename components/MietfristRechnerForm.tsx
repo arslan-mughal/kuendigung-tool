@@ -77,7 +77,7 @@ export default function MietfristRechnerForm({ onResult, hideCallToAction }: Pro
           </p>
           {!hideCallToAction && (
             <a
-              href={`/mietkuendigungsschreiben-generator?kuendigungstermin=${result.fruehesterTermin.toISOString().slice(0, 10)}`}
+              href={`/wohnen/mietkuendigung-generator?kuendigungstermin=${result.fruehesterTermin.toISOString().slice(0, 10)}`}
               className="inline-block mt-2 rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
             >
               Weiter zum Kündigungsschreiben

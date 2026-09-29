@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/en/resignation-letter-generator",
     languages: {
-      de: `${siteConfig.url}/kuendigungsschreiben-generator`,
+      de: `${siteConfig.url}/arbeitsrecht/kuendigungsschreiben-generator`,
       en: `${siteConfig.url}/en/resignation-letter-generator`,
     },
   },

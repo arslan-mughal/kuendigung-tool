@@ -67,12 +67,12 @@ export default function KuendigungProbezeitPage() {
 
       <div className="space-y-4 my-8">
         <ToolCta
-          href="/kuendigungsfristrechner"
+          href="/arbeitsrecht/kuendigungsfrist-rechner"
           title="Kündigungstermin berechnen"
           description="Direkt Ihren konkreten Kündigungstermin ermitteln."
         />
         <ToolCta
-          href="/kuendigungsschreiben-generator"
+          href="/arbeitsrecht/kuendigungsschreiben-generator"
           title="Kündigungsschreiben erstellen"
           description="Das berechnete Datum direkt in den Brief übernehmen."
         />

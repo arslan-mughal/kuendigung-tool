@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/en/notice-period-calculator",
     languages: {
-      de: `${siteConfig.url}/kuendigungsfristrechner`,
+      de: `${siteConfig.url}/arbeitsrecht/kuendigungsfrist-rechner`,
       en: `${siteConfig.url}/en/notice-period-calculator`,
     },
   },

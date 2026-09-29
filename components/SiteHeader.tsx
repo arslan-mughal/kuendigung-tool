@@ -17,9 +17,9 @@ const categoriesDe = [
     label: "Arbeitsvertrag",
     icon: DocumentIcon,
     links: [
-      { href: "/kuendigungsfristrechner", label: "Kündigungsfristrechner" },
-      { href: "/kuendigungsschreiben-generator", label: "Kündigungsschreiben" },
-      { href: "/aufhebungsvertrag-generator", label: "Aufhebungsvertrag" },
+      { href: "/arbeitsrecht/kuendigungsfrist-rechner", label: "Kündigungsfristrechner" },
+      { href: "/arbeitsrecht/kuendigungsschreiben-generator", label: "Kündigungsschreiben" },
+      { href: "/arbeitsrecht/aufhebungsvertrag-generator", label: "Aufhebungsvertrag" },
     ],
   },
   {
@@ -27,9 +27,9 @@ const categoriesDe = [
     label: "Miete",
     icon: KeyIcon,
     links: [
-      { href: "/mietkuendigungsfristrechner", label: "Mietkündigungsfristrechner" },
-      { href: "/mietkuendigungsschreiben-generator", label: "Mietkündigung" },
-      { href: "/gewerbemietkuendigungsfrist-rechner", label: "Gewerbemiete-Rechner" },
+      { href: "/wohnen/mietkuendigung-rechner", label: "Mietkündigungsfristrechner" },
+      { href: "/wohnen/mietkuendigung-generator", label: "Mietkündigung" },
+      { href: "/wohnen/gewerbemietvertrag-kuendigen", label: "Gewerbemiete-Rechner" },
     ],
   },
   {
@@ -37,8 +37,8 @@ const categoriesDe = [
     label: "Gehalt",
     icon: CoinIcon,
     links: [
-      { href: "/stundenlohnrechner", label: "Stundenlohnrechner" },
-      { href: "/ueberstunden-rechner", label: "Überstundenrechner" },
+      { href: "/arbeitsrecht/stundenlohn-rechner", label: "Stundenlohnrechner" },
+      { href: "/arbeitsrecht/ueberstunden-rechner", label: "Überstundenrechner" },
     ],
   },
 ];
@@ -63,13 +63,13 @@ const categoriesEn = [
 // link — extend this as more pages get translated.
 const deToEn: Record<string, string> = {
   "/": "/en",
-  "/kuendigungsfristrechner": "/en/notice-period-calculator",
-  "/kuendigungsschreiben-generator": "/en/resignation-letter-generator",
+  "/arbeitsrecht/kuendigungsfrist-rechner": "/en/notice-period-calculator",
+  "/arbeitsrecht/kuendigungsschreiben-generator": "/en/resignation-letter-generator",
 };
 const enToDe: Record<string, string> = {
   "/en": "/",
-  "/en/notice-period-calculator": "/kuendigungsfristrechner",
-  "/en/resignation-letter-generator": "/kuendigungsschreiben-generator",
+  "/en/notice-period-calculator": "/arbeitsrecht/kuendigungsfrist-rechner",
+  "/en/resignation-letter-generator": "/arbeitsrecht/kuendigungsschreiben-generator",
 };
 
 export default function SiteHeader({ siteName }: { siteName: string }) {

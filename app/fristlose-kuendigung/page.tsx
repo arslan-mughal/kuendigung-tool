@@ -69,12 +69,12 @@ export default function FristloseKuendigungPage() {
 
       <div className="space-y-4 my-8">
         <ToolCta
-          href="/kuendigungsfristrechner"
+          href="/arbeitsrecht/kuendigungsfrist-rechner"
           title="Fristlose Kündigung prüfen"
           description="Erfassen Sie das Datum Ihrer Kenntnis und prüfen Sie die 2-Wochen-Frist."
         />
         <ToolCta
-          href="/kuendigungsschreiben-generator"
+          href="/arbeitsrecht/kuendigungsschreiben-generator"
           title="Kündigungsschreiben erstellen"
           description="Auch für die fristlose Kündigung als Vorlage verfügbar."
         />

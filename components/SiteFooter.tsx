@@ -77,19 +77,20 @@ export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
             Arbeitsvertrag
           </p>
           <ul className="space-y-1">
-            <li><a href="/kuendigungsfristrechner" className="hover:text-accent-700">Kündigungsfristrechner</a></li>
-            <li><a href="/kuendigungsschreiben-generator" className="hover:text-accent-700">Kündigungsschreiben</a></li>
-            <li><a href="/aufhebungsvertrag-generator" className="hover:text-accent-700">Aufhebungsvertrag</a></li>
+            <li><a href="/arbeitsrecht/kuendigungsfrist-rechner" className="hover:text-accent-700">Kündigungsfristrechner</a></li>
+            <li><a href="/arbeitsrecht/kuendigungsschreiben-generator" className="hover:text-accent-700">Kündigungsschreiben</a></li>
+            <li><a href="/arbeitsrecht/aufhebungsvertrag-generator" className="hover:text-accent-700">Aufhebungsvertrag</a></li>
           </ul>
         </div>
 
         <div>
           <p className="font-semibold text-ink-800 mb-2">Miete &amp; Gehalt</p>
           <ul className="space-y-1">
-            <li><a href="/mietkuendigungsfristrechner" className="hover:text-accent-700">Mietkündigungsfristrechner</a></li>
-            <li><a href="/mietkuendigungsschreiben-generator" className="hover:text-accent-700">Mietkündigung</a></li>
-            <li><a href="/stundenlohnrechner" className="hover:text-accent-700">Stundenlohnrechner</a></li>
-            <li><a href="/ueberstunden-rechner" className="hover:text-accent-700">Überstundenrechner</a></li>
+            <li><a href="/wohnen/mietkuendigung-rechner" className="hover:text-accent-700">Mietkündigungsfristrechner</a></li>
+            <li><a href="/wohnen/mietkuendigung-generator" className="hover:text-accent-700">Mietkündigung</a></li>
+            <li><a href="/wohnen/gewerbemietvertrag-kuendigen" className="hover:text-accent-700">Gewerbemiete-Rechner</a></li>
+            <li><a href="/arbeitsrecht/stundenlohn-rechner" className="hover:text-accent-700">Stundenlohnrechner</a></li>
+            <li><a href="/arbeitsrecht/ueberstunden-rechner" className="hover:text-accent-700">Überstundenrechner</a></li>
           </ul>
         </div>
 

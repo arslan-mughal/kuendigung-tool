@@ -1,3 +1,54 @@
+## SEO silo restructuring + 301 redirects (this update)
+
+**Moved 10 pages** into `app/arbeitsrecht/` and `app/wohnen/` and added
+matching 301s in `next.config.ts`. Two judgment calls worth flagging:
+
+1. **Added `kuendigungsschreiben-generator` and
+   `mietkuendigungsschreiben-generator` to the move**, even though they
+   weren't in the original 8-item list — leaving the letter generators
+   flat while their paired calculators moved into a silo would've left
+   the two tools that link directly into each other (the "Weiter zum
+   Kündigungsschreiben" flow) pointing across silos, which defeats the
+   point of siloing. They're now `arbeitsrecht/kuendigungsschreiben-generator`
+   and `wohnen/mietkuendigung-generator`, both redirected and verified.
+2. **Left `kuendigung-probezeit`, `kuendigung-minijob`,
+   `fristlose-kuendigung`, and `aufhebungsvertrag-muster` at their flat
+   paths** — they're topically Arbeitsrecht too, but weren't in your list
+   and I didn't want to silently expand scope further on my own call.
+   Worth a follow-up decision: move them into `arbeitsrecht/` for full
+   topical clustering, or leave the Ratgeber content flat while only
+   tools/generators get siloed?
+
+**What moved where** (full mapping is the `siloRedirects` table at the
+top of `next.config.ts`, single source of truth for the redirects):
+- `arbeitsrecht/`: kuendigungsfrist-rechner, kuendigungsschreiben-generator,
+  stundenlohn-rechner, ueberstunden-rechner, kuendigungsschreiben-muster,
+  aufhebungsvertrag-generator
+- `wohnen/`: mietkuendigung-rechner, mietkuendigung-generator,
+  gewerbemietvertrag-kuendigen, mietkuendigung-muster
+
+**No import changes were needed** in any moved page — every file in this
+project already used `@/...` absolute imports exclusively, which resolve
+identically regardless of the importing file's depth. Confirmed this by
+running `tsc --noEmit` against your real generated Prisma client (from
+your upload) rather than a stub this time, since you'd already run
+`prisma generate` locally — zero errors.
+
+**Verified at the actual HTTP level**, not just build output — started
+the production server and curled every URL:
+- All 10 old URLs → clean `301` with the exact correct `Location`
+- All 10 new URLs → `200` directly, no redirect chain
+- Query strings survive the redirect (`?kuendigungstermin=...&kuendigungsart=...`
+  intact — this matters, the Fristrechner → Generator handoff depends on it)
+- `/en/*`, the un-moved Ratgeber pages, homepage, sitemap.xml, and
+  robots.txt all unaffected
+- `sitemap.xml` lists only the new URLs; old flat paths confirmed absent
+- Canonical tag on a moved page correctly points to its new URL
+
+Also swept the whole codebase (header, footer, homepage, both PDF-form
+cross-links, sitemap.ts, and the DE⇄EN hreflang mapping in
+`SiteHeader.tsx`) for stale references to the old paths — zero remain.
+
 # MeinKündigungsschreiben.de — through Phase 4 (corrected)
 
 Kündigungsfristrechner + Kündigungsschreiben-Generator + Aufhebungsvertrag-
@@ -128,6 +179,92 @@ eslint-config-next friction, not specific to this code. `next build`'s own
 TypeScript pass is catching real errors in the meantime; worth revisiting
 once you pull this into your own environment (may already be resolved by a
 newer patch release by the time you read this).
+
+## SEO/GEO deep dive (this update)
+
+**Homepage was too thin to establish topical authority** — one hero
+sentence plus a grid of one-line tool cards gives Google very little to
+work with. Added: a real intro (two paragraphs with the actual legal
+citations — § 622 BGB, § 573c BGB — stated as self-contained facts), a
+3-step "So funktioniert's" section, a "Warum diese Seite" trust list, and
+a homepage FAQ (visible + `FAQPage` JSON-LD). One thing worth flagging
+about myself: my first draft of the trust list claimed Mieterhöhung
+(rent-increase special termination right) as a covered special case —
+it isn't, the Mietkündigung tool itself says so explicitly — caught and
+removed before this went out. Worth double-checking claims like that
+against what's actually implemented, not just what sounds complete.
+
+**GEO (Generative Engine Optimization)** — being findable and citable by
+AI answer engines (ChatGPT, Claude, Perplexity, Google AI Overviews), not
+just classic search:
+- `app/robots.ts` now explicitly names GPTBot, ChatGPT-User, ClaudeBot,
+  Claude-Web, anthropic-ai, PerplexityBot, Google-Extended, and CCBot as
+  allowed — previously only the wildcard `*` rule covered them, which
+  works but isn't an explicit, auditable signal. Also added `/admin/` to
+  the disallow list, which was missing (noindex already kept it out of
+  search results, but disallow stops the crawl itself — better crawl-
+  budget hygiene).
+- `public/llms.txt` — the emerging convention for giving AI systems a
+  curated, structured map of the site (name, description, and every tool/
+  guide page with a one-line summary), rather than making them infer
+  structure from crawled HTML.
+- Sitewide `WebSite` JSON-LD in the root layout (name, url, description,
+  inLanguage) — establishes the site as a distinct entity; this was
+  missing before (only per-tool `WebApplication` and per-page `FAQPage`
+  existed).
+- None of this is exclusive to GEO — explicit crawler permissions, richer
+  structured data, and genuinely well-organized content all help
+  classic SEO too. There's no real tradeoff between the two here.
+
+Verified the same way as every prior update: stub client, full build,
+zero errors, 31 routes — plus a direct check that the WebSite JSON-LD,
+the new homepage text, and the updated robots.txt/llms.txt all actually
+render in the built output, not just compile.
+
+## Gewerbemietvertrag Kündigungsfrist calculator (this update)
+
+Separate page rather than a section bolted onto the residential
+calculator — `/gewerbemietkuendigungsfrist-rechner` has its own H1,
+title, meta description, and `WebApplication` JSON-LD, because the legal
+basis and the content strategy around it are genuinely different from
+Wohnraum, not just a variant.
+
+- `lib/gewerbemietkuendigung.ts` — § 580a Abs. 2 BGB: notice by the 3rd
+  working day of a calendar quarter is effective at the end of the
+  **next** quarter; missing that cutoff pushes it a further quarter out.
+  Net effect is roughly 6–9 months to a quarter-end, not the "6 months to
+  that quarter" a first read of the brief suggested — checked the actual
+  statutory wording before implementing. Reuses the same Werktag/holiday
+  logic as `lib/mietkuendigung.ts` (Gauss's Easter algorithm, 9 nationwide
+  holidays), duplicated rather than extracted into a shared module,
+  matching this codebase's existing convention of self-contained domain
+  files (`formatDateDE` is already independently duplicated across
+  several files here, not centralized).
+- The page leads with the trust-signal caveat this brief specifically
+  asked for: § 580a is dispositive law, most Gewerbemietverträge override
+  it with their own term/notice clauses, and there's no statutory tenant
+  protection here the way there is for Wohnraum.
+- Cross-linked both directions — from `/mietkuendigungsfristrechner` and
+  `/mietkuendigung-muster` — as `ToolCta` boxes rather than arrow-suffixed
+  link text, since this repo's own history already flagged that pattern
+  as a template-default tell and removed it sitewide.
+- Wired into sitemap.ts, the header's Miete dropdown, and the homepage's
+  Miete section for full discoverability, not just the two requested
+  cross-links.
+- **Gap from this update, closed during the SEO/GEO merge below:**
+  `components/SiteFooter.tsx` was never given a link to this page, and
+  `public/llms.txt` (added afterward, by the SEO/GEO update above) didn't
+  list it either — both were missed the first time and only caught when
+  reconciling the two branches.
+
+**Verification note:** no network access in that sandbox, so no real
+`npx prisma generate` and no full `npm run build`. Verified instead with
+`tsc --noEmit` against every touched file (filtering only the expected
+missing-`node_modules` noise common to every file in that environment)
+and by running the date-boundary logic directly with Node's native TS
+support against hand-computed cases, including a real 2026 edge case
+where Karfreitag lands exactly on what would otherwise be the 3rd working
+day of Q2. Worth a real `npm run build` before deploy — not done here.
 
 ## Header/footer redesign, language switcher, www domain (this update)
 

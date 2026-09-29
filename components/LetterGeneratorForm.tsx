@@ -191,7 +191,7 @@ export default function LetterGeneratorForm() {
               {!form.kuendigungstermin && (
                 <p className="mt-1 text-xs text-ink-500">
                   Noch nicht berechnet?{" "}
-                  <a href="/kuendigungsfristrechner" className="text-accent-600 underline">
+                  <a href="/arbeitsrecht/kuendigungsfrist-rechner" className="text-accent-600 underline">
                     Jetzt Frist berechnen
                   </a>
                 </p>
@@ -255,7 +255,7 @@ export default function LetterGeneratorForm() {
             Grund im Streitfall nicht anerkannt wird, und muss innerhalb von 2
             Wochen ab Kenntnis des Grundes erklärt werden (§ 626 Abs. 2 BGB).
             Nutzen Sie bei Unsicherheit den{" "}
-            <a href="/kuendigungsfristrechner" className="underline">
+            <a href="/arbeitsrecht/kuendigungsfrist-rechner" className="underline">
               Fristrechner
             </a>{" "}
             und lassen Sie sich anwaltlich beraten.
