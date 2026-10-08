@@ -18,12 +18,12 @@ export default function FaqSection({ items }: { items: FaqItem[] }) {
   };
 
   return (
-    <section className="mt-10">
+    <section className="mt-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <h2 className="text-xl font-bold text-ink-900 mb-4">Häufige Fragen</h2>
+      <h2 className="font-serif text-2xl font-bold text-ink-900 mb-5">Häufige Fragen</h2>
       <div className="space-y-4">
         {items.map((item) => (
           <div
@@ -31,7 +31,7 @@ export default function FaqSection({ items }: { items: FaqItem[] }) {
             className="rounded-xl border border-ink-200 bg-white p-5"
           >
             <p className="font-semibold text-ink-900 mb-1">{item.frage}</p>
-            <p className="text-sm text-ink-600">{item.antwort}</p>
+            <p className="text-ink-600 leading-relaxed">{item.antwort}</p>
           </div>
         ))}
       </div>

@@ -1,0 +1,13 @@
+[
+  {
+    "slug": "beispiel-anbieter",
+    "name": "TODO Anbietername GmbH",
+    "category": "TODO z. B. Fitnessstudio / Versicherung / Mobilfunk / Streaming",
+    "addressLine1": "TODO Straße und Hausnummer der Kündigungsadresse",
+    "postalCode": "TODO",
+    "city": "TODO",
+    "cancellationButtonUrl": "https://TODO-nur-wenn-der-Anbieter-einen-Kuendigungsbutton-hat.example",
+    "noticePeriod": "TODO z. B. 1 Monat zum Laufzeitende",
+    "bgbClause": "TODO z. B. § 309 Nr. 9 BGB"
+  }
+]

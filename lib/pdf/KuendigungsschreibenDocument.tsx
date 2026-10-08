@@ -16,6 +16,14 @@ export interface LetterData {
   grundFristlos: string;
   bestaetigungGewuenscht: boolean;
   zeugnisGewuenscht: boolean;
+  /**
+   * Defaults to "arbeitsverhaeltnis" (the original behaviour). "vertrag"
+   * switches the wording to a consumer contract with a provider (gym,
+   * insurer, telecom, ...) — used by /vertraege/kuendigen/[slug].
+   */
+  vertragsart?: "arbeitsverhaeltnis" | "vertrag";
+  /** Optional Kunden-/Vertragsnummer, only rendered for vertragsart "vertrag". */
+  vertragsnummer?: string;
 }
 
 const styles = StyleSheet.create({
@@ -36,11 +44,18 @@ const styles = StyleSheet.create({
 });
 
 export default function KuendigungsschreibenDocument({ data }: { data: LetterData }) {
-  const terminText = data.kuendigungstermin
-    ? formatDateDE(data.kuendigungstermin)
-    : data.freitextTermin || "zum nächstmöglichen Zeitpunkt";
+  // The phrase carries its own "zum" so the fallback can't double it up
+  // ("zum zum nächstmöglichen Zeitpunkt" — the date is optional in the form).
+  const hatTermin = Boolean(data.kuendigungstermin || data.freitextTermin);
+  const terminPhrase = data.kuendigungstermin
+    ? `zum ${formatDateDE(data.kuendigungstermin)}`
+    : data.freitextTermin
+      ? `zum ${data.freitextTermin}`
+      : "zum nächstmöglichen Zeitpunkt";
 
   const istFristlos = data.kuendigungsart === "fristlos";
+  const istVertrag = data.vertragsart === "vertrag";
+  const vertragsnummer = data.vertragsnummer?.trim();
 
   return (
     <Document>
@@ -62,14 +77,23 @@ export default function KuendigungsschreibenDocument({ data }: { data: LetterDat
         </Text>
 
         <Text style={styles.betreff}>
-          {istFristlos
-            ? "Fristlose Kündigung meines Arbeitsverhältnisses"
-            : `Kündigung meines Arbeitsverhältnisses zum ${terminText}`}
+          {istVertrag
+            ? `Kündigung meines Vertrags${vertragsnummer ? ` (Kunden-/Vertragsnr. ${vertragsnummer})` : ""} ${terminPhrase}`
+            : istFristlos
+              ? "Fristlose Kündigung meines Arbeitsverhältnisses"
+              : `Kündigung meines Arbeitsverhältnisses ${terminPhrase}`}
         </Text>
 
         <Text style={styles.paragraph}>Sehr geehrte Damen und Herren,</Text>
 
-        {istFristlos ? (
+        {istVertrag ? (
+          <Text style={styles.paragraph}>
+            hiermit kündige ich den zwischen uns bestehenden Vertrag
+            {vertragsnummer ? ` (Kunden-/Vertragsnummer: ${vertragsnummer})` : ""}{" "}
+            ordentlich und fristgerecht {terminPhrase}
+            {hatTermin ? ", hilfsweise zum nächstmöglichen Zeitpunkt" : ""}.
+          </Text>
+        ) : istFristlos ? (
           <Text style={styles.paragraph}>
             hiermit kündige ich mein Arbeitsverhältnis außerordentlich und
             fristlos aus wichtigem Grund
@@ -79,7 +103,7 @@ export default function KuendigungsschreibenDocument({ data }: { data: LetterDat
         ) : (
           <Text style={styles.paragraph}>
             hiermit kündige ich mein Arbeitsverhältnis ordentlich und
-            fristgerecht zum {terminText}.
+            fristgerecht {terminPhrase}.
           </Text>
         )}
 
@@ -90,7 +114,7 @@ export default function KuendigungsschreibenDocument({ data }: { data: LetterDat
           </Text>
         )}
 
-        {data.zeugnisGewuenscht && (
+        {!istVertrag && data.zeugnisGewuenscht && (
           <Text style={styles.paragraph}>
             Für den Beendigungszeitpunkt bitte ich um Ausstellung eines
             qualifizierten Arbeitszeugnisses sowie um Abgeltung meines

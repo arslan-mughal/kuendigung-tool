@@ -8,10 +8,9 @@ import {
   type Kuendigungsart,
   type Vertragsart,
 } from "@/lib/kuendigungsfrist";
+import { formatDateISO, parseISODate, todayISO } from "@/lib/date-de";
+import DateInputDE from "@/components/DateInputDE";
 
-function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
-}
 
 export interface FristRechnerValues {
   beschaeftigungsbeginn: string;
@@ -53,16 +52,16 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
   const result = useMemo(() => {
     if (!submitted) return null;
     if (!istFristlos && !values.beschaeftigungsbeginn) return null;
+    const kuendigungsDatum = parseISODate(values.kuendigungsDatum);
+    if (!kuendigungsDatum) return null;
     const r = berechneKuendigungsfrist({
-      beschaeftigungsbeginn: values.beschaeftigungsbeginn
-        ? new Date(values.beschaeftigungsbeginn)
-        : new Date(),
+      beschaeftigungsbeginn: parseISODate(values.beschaeftigungsbeginn) ?? new Date(),
       vertragsart: values.vertragsart,
       kuendigungsart: values.kuendigungsart,
       inProbezeit: values.inProbezeit,
       tarifvertrag: values.tarifvertrag,
-      kuendigungsDatum: new Date(values.kuendigungsDatum),
-      kenntnisDatum: values.kenntnisDatum ? new Date(values.kenntnisDatum) : undefined,
+      kuendigungsDatum,
+      kenntnisDatum: parseISODate(values.kenntnisDatum) ?? undefined,
     });
     onResult?.(r, values);
     return r;
@@ -100,17 +99,14 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
         {!istFristlos && (
           <>
             <div>
-              <label className="block text-sm font-medium text-ink-700 mb-1">
+              <label htmlFor="frist-beginn" className="block text-sm font-medium text-ink-700 mb-1">
                 Beschäftigt seit
               </label>
-              <input
-                type="date"
+              <DateInputDE
+                id="frist-beginn"
                 required
                 value={values.beschaeftigungsbeginn}
-                onChange={(e) =>
-                  setValues((v) => ({ ...v, beschaeftigungsbeginn: e.target.value }))
-                }
-                className="w-full rounded-lg border border-ink-300 px-3 py-2 text-ink-900"
+                onChange={(iso) => setValues((v) => ({ ...v, beschaeftigungsbeginn: iso }))}
               />
             </div>
 
@@ -163,16 +159,13 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
 
         {istFristlos && (
           <div>
-            <label className="block text-sm font-medium text-ink-700 mb-1">
+            <label htmlFor="frist-kenntnis" className="block text-sm font-medium text-ink-700 mb-1">
               Wann haben Sie vom wichtigen Grund erfahren? (optional)
             </label>
-            <input
-              type="date"
+            <DateInputDE
+              id="frist-kenntnis"
               value={values.kenntnisDatum}
-              onChange={(e) =>
-                setValues((v) => ({ ...v, kenntnisDatum: e.target.value }))
-              }
-              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-ink-900"
+              onChange={(iso) => setValues((v) => ({ ...v, kenntnisDatum: iso }))}
             />
             <p className="mt-1 text-xs text-ink-500">
               Wichtig für die 2-Wochen-Frist nach § 626 Abs. 2 BGB. Leer lassen,
@@ -182,17 +175,14 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
         )}
 
         <div>
-          <label className="block text-sm font-medium text-ink-700 mb-1">
+          <label htmlFor="frist-datum" className="block text-sm font-medium text-ink-700 mb-1">
             {istFristlos ? "Datum der Kündigung" : "Geplantes Kündigungsdatum (Zugang beim Arbeitgeber)"}
           </label>
-          <input
-            type="date"
+          <DateInputDE
+            id="frist-datum"
             required
             value={values.kuendigungsDatum}
-            onChange={(e) =>
-              setValues((v) => ({ ...v, kuendigungsDatum: e.target.value }))
-            }
-            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-ink-900"
+            onChange={(iso) => setValues((v) => ({ ...v, kuendigungsDatum: iso }))}
           />
           {!istFristlos && (
             <p className="mt-1 text-xs text-ink-500">
@@ -237,7 +227,7 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
           )}
           {result.berechenbar && !hideCallToAction && (
             <a
-              href={`/arbeitsrecht/kuendigungsschreiben-generator?beschaeftigungsbeginn=${values.beschaeftigungsbeginn}&kuendigungstermin=${result.fruehesterTermin!.toISOString().slice(0, 10)}&kuendigungsart=${values.kuendigungsart}`}
+              href={`/arbeitsrecht/kuendigungsschreiben-generator?beschaeftigungsbeginn=${values.beschaeftigungsbeginn}&kuendigungstermin=${formatDateISO(result.fruehesterTermin!)}&kuendigungsart=${values.kuendigungsart}`}
               className="inline-block mt-2 rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
             >
               Weiter zum Kündigungsschreiben

@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import type { Kuendigungsart } from "@/lib/kuendigungsfrist";
 import type { LetterData } from "@/lib/pdf/KuendigungsschreibenDocument";
+import { parseISODate, todayISO } from "@/lib/date-de";
+import DateInputDE from "@/components/DateInputDE";
 
 const KuendigungsschreibenPdfButton = dynamic(
   () => import("@/components/pdf/KuendigungsschreibenPdfButton"),
@@ -16,13 +18,10 @@ const KuendigungsschreibenPdfButton = dynamic(
   }
 );
 
-function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
 export default function ResignationLetterForm() {
   const searchParams = useSearchParams();
-  const terminationDate = searchParams.get("terminationDate") ?? "";
+  const terminationParam = searchParams.get("terminationDate") ?? "";
+  const terminationDate = parseISODate(terminationParam) ? terminationParam : "";
   const terminationTypeParam =
     (searchParams.get("terminationType") as Kuendigungsart | null) ?? "ordentlich";
 
@@ -56,7 +55,8 @@ export default function ResignationLetterForm() {
     form.empfaengerFirma &&
     form.empfaengerStrasse &&
     form.empfaengerPlzOrt &&
-    form.ort;
+    form.ort &&
+    parseISODate(form.datum);
 
   const letterData: LetterData = {
     absenderName: form.absenderName,
@@ -66,8 +66,8 @@ export default function ResignationLetterForm() {
     empfaengerStrasse: form.empfaengerStrasse,
     empfaengerPlzOrt: form.empfaengerPlzOrt,
     ort: form.ort,
-    datum: new Date(form.datum),
-    kuendigungstermin: form.kuendigungstermin ? new Date(form.kuendigungstermin) : null,
+    datum: parseISODate(form.datum) ?? new Date(),
+    kuendigungstermin: parseISODate(form.kuendigungstermin),
     freitextTermin: "",
     kuendigungsart: form.kuendigungsart,
     grundFristlos: form.grundFristlos,
@@ -85,7 +85,7 @@ export default function ResignationLetterForm() {
         fill it in correctly.
       </div>
 
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-10">
         <form className="space-y-4 bg-white rounded-xl border border-ink-200 p-6">
           <fieldset className="space-y-3">
             <legend className="text-sm font-semibold text-ink-900 mb-1">
@@ -164,12 +164,15 @@ export default function ResignationLetterForm() {
                 onChange={(e) => update("ort", e.target.value)}
                 className="rounded-lg border border-ink-300 px-3 py-2"
               />
-              <input
-                type="date"
-                value={form.datum}
-                onChange={(e) => update("datum", e.target.value)}
-                className="rounded-lg border border-ink-300 px-3 py-2"
-              />
+              <div>
+                <DateInputDE
+                  locale="en"
+                  aria-label="Letter date (DD.MM.YYYY)"
+                  value={form.datum}
+                  onChange={(iso) => update("datum", iso)}
+                  className="w-full rounded-lg border border-ink-300 px-3 py-2"
+                />
+              </div>
             </div>
 
             {isImmediate ? (
@@ -186,11 +189,14 @@ export default function ResignationLetterForm() {
               </div>
             ) : (
               <div>
-                <label className="block text-xs text-ink-600 mb-1">Termination date</label>
-                <input
-                  type="date"
+                <label htmlFor="en-letter-termin" className="block text-xs text-ink-600 mb-1">
+                  Termination date (DD.MM.YYYY)
+                </label>
+                <DateInputDE
+                  id="en-letter-termin"
+                  locale="en"
                   value={form.kuendigungstermin}
-                  onChange={(e) => update("kuendigungstermin", e.target.value)}
+                  onChange={(iso) => update("kuendigungstermin", iso)}
                   className="w-full rounded-lg border border-ink-300 px-3 py-2"
                 />
                 {!form.kuendigungstermin && (
@@ -223,7 +229,7 @@ export default function ResignationLetterForm() {
           </fieldset>
         </form>
 
-        <div className="space-y-4">
+        <div className="space-y-4 lg:sticky lg:top-6">
           <div className="rounded-xl border border-ink-200 bg-white p-6 text-sm text-ink-600 min-h-[250px]">
             <p className="font-medium text-ink-900 mb-2">Preview (German)</p>
             <p>{letterData.absenderName || "Your name"}</p>

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import {
   DocumentIcon,
   KeyIcon,
@@ -29,7 +31,7 @@ const categoriesDe = [
     links: [
       { href: "/wohnen/mietkuendigung-rechner", label: "Mietkündigungsfristrechner" },
       { href: "/wohnen/mietkuendigung-generator", label: "Mietkündigung" },
-      { href: "/wohnen/gewerbemietvertrag-kuendigen", label: "Gewerbemiete-Rechner" },
+      { href: "/wohnen/gewerbemietvertrag-kuendigen", label: "Gewerbemietvertrag Kündigungsfrist" },
     ],
   },
   {
@@ -43,9 +45,6 @@ const categoriesDe = [
   },
 ];
 
-// English coverage is intentionally smaller than German today — only what
-// actually has a translated page. Don't link an English button to German
-// content; that's a worse experience than not offering the link at all.
 const categoriesEn = [
   {
     key: "employment",
@@ -58,9 +57,6 @@ const categoriesEn = [
   },
 ];
 
-// DE ⇄ EN page mapping for the language switcher. Pages not listed here
-// fall back to that language's homepage rather than a broken/mismatched
-// link — extend this as more pages get translated.
 const deToEn: Record<string, string> = {
   "/": "/en",
   "/arbeitsrecht/kuendigungsfrist-rechner": "/en/notice-period-calculator",
@@ -81,9 +77,6 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
-  // Click-outside closes any open dropdown — replaces the old
-  // hover-plus-click combination, which fought itself (hover would
-  // reopen a menu the same click had just closed).
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
@@ -99,10 +92,16 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
 
   return (
     <header className="border-b border-ink-200 bg-white relative">
-      <div className="mx-auto max-w-5xl px-4 py-4 flex items-center justify-between">
-        <a href={locale === "en" ? "/en" : "/"} className="font-semibold text-ink-900 shrink-0">
-          {siteName}
-        </a>
+      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+        
+        {/* Brand Link with Logo */}
+        <Link
+          href={locale === "en" ? "/en" : "/"}
+          className="flex items-center gap-2.5 font-bold text-ink-900 shrink-0 hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 rounded-lg"
+        >
+          <Logo className="w-8 h-8" />
+          <span className="text-base sm:text-lg tracking-tight">{siteName}</span>
+        </Link>
 
         {/* Desktop nav */}
         <nav ref={navRef} className="hidden md:flex items-center gap-1 text-sm text-ink-600">
@@ -130,14 +129,14 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
                 >
                   <div className="rounded-xl border border-ink-200 bg-white shadow-lg shadow-ink-900/5 p-2">
                     {cat.links.map((link) => (
-                      <a
+                      <Link
                         key={link.href}
                         href={link.href}
                         onClick={() => setOpenDropdown(null)}
                         className="block px-3 py-2.5 rounded-lg text-ink-700 hover:bg-accent-50 hover:text-accent-800 transition-colors"
                       >
                         {link.label}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </div>
@@ -146,10 +145,13 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
           })}
 
           {locale === "de" && (
-            <a href="/blog" className="flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-ink-50 hover:text-accent-700">
+            <Link
+              href="/blog"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-ink-50 hover:text-accent-700"
+            >
               <BlogIcon size={16} className="text-accent-600" />
               Blog
-            </a>
+            </Link>
           )}
 
           {/* Language switcher */}
@@ -172,7 +174,7 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
               }`}
             >
               <div className="rounded-xl border border-ink-200 bg-white shadow-lg shadow-ink-900/5 p-2">
-                <a
+                <Link
                   href="/"
                   onClick={() => setOpenDropdown(null)}
                   className={`block px-3 py-2.5 rounded-lg transition-colors ${
@@ -180,8 +182,8 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
                   }`}
                 >
                   Deutsch
-                </a>
-                <a
+                </Link>
+                <Link
                   href={locale === "de" ? otherLocaleHref : "/en"}
                   onClick={() => setOpenDropdown(null)}
                   className={`block px-3 py-2.5 rounded-lg transition-colors ${
@@ -189,7 +191,7 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
                   }`}
                 >
                   English
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -218,7 +220,7 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
       {/* Mobile menu panel */}
       {open && (
         <nav className="md:hidden border-t border-ink-200 bg-white">
-          <div className="mx-auto max-w-5xl px-4 py-2 flex flex-col">
+          <div className="mx-auto max-w-6xl px-4 py-2 flex flex-col">
             {categories.map((cat) => {
               const Icon = cat.icon;
               return (
@@ -228,36 +230,44 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
                     {cat.label}
                   </p>
                   {cat.links.map((link) => (
-                    <a
+                    <Link
                       key={link.href}
                       href={link.href}
                       onClick={() => setOpen(false)}
                       className="block py-3 pl-1 text-ink-700 border-b border-ink-100 last:border-0 min-h-11"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               );
             })}
             {locale === "de" && (
-              <a
+              <Link
                 href="/blog"
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-1.5 py-3 text-ink-700 min-h-11"
               >
                 <BlogIcon size={16} className="text-accent-600" />
                 Blog
-              </a>
+              </Link>
             )}
             <div className="py-3 flex items-center gap-4 text-sm border-t border-ink-100">
               <GlobeIcon size={16} className="text-ink-500" />
-              <a href="/" className={locale === "de" ? "font-semibold text-accent-700" : "text-ink-600"}>
+              <Link
+                href="/"
+                onClick={() => setOpen(false)}
+                className={locale === "de" ? "font-semibold text-accent-700" : "text-ink-600"}
+              >
                 Deutsch
-              </a>
-              <a href={locale === "de" ? otherLocaleHref : "/en"} className={locale === "en" ? "font-semibold text-accent-700" : "text-ink-600"}>
+              </Link>
+              <Link
+                href={locale === "de" ? otherLocaleHref : "/en"}
+                onClick={() => setOpen(false)}
+                className={locale === "en" ? "font-semibold text-accent-700" : "text-ink-600"}
+              >
                 English
-              </a>
+              </Link>
             </div>
           </div>
         </nav>

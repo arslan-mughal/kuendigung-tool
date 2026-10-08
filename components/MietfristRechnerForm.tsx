@@ -6,10 +6,9 @@ import {
   formatDateDE,
   type MietkuendigungResult,
 } from "@/lib/mietkuendigung";
+import { formatDateISO, parseISODate, todayISO } from "@/lib/date-de";
+import DateInputDE from "@/components/DateInputDE";
 
-function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
-}
 
 interface Props {
   onResult?: (result: MietkuendigungResult, kuendigungsDatum: string) => void;
@@ -22,7 +21,9 @@ export default function MietfristRechnerForm({ onResult, hideCallToAction }: Pro
 
   const result = useMemo(() => {
     if (!submitted) return null;
-    const r = berechneMietkuendigungsfrist(new Date(kuendigungsDatum));
+    const datum = parseISODate(kuendigungsDatum);
+    if (!datum) return null;
+    const r = berechneMietkuendigungsfrist(datum);
     onResult?.(r, kuendigungsDatum);
     return r;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -38,15 +39,14 @@ export default function MietfristRechnerForm({ onResult, hideCallToAction }: Pro
         className="space-y-4 bg-white rounded-xl border border-ink-200 p-6"
       >
         <div>
-          <label className="block text-sm font-medium text-ink-700 mb-1">
+          <label htmlFor="mietfrist-datum" className="block text-sm font-medium text-ink-700 mb-1">
             Geplantes Kündigungsdatum (Zugang beim Vermieter)
           </label>
-          <input
-            type="date"
+          <DateInputDE
+            id="mietfrist-datum"
             required
             value={kuendigungsDatum}
-            onChange={(e) => setKuendigungsDatum(e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-ink-900"
+            onChange={setKuendigungsDatum}
           />
           <p className="mt-1 text-xs text-ink-500">
             Gemeint ist das Datum, an dem der Vermieter die Kündigung
@@ -77,7 +77,7 @@ export default function MietfristRechnerForm({ onResult, hideCallToAction }: Pro
           </p>
           {!hideCallToAction && (
             <a
-              href={`/wohnen/mietkuendigung-generator?kuendigungstermin=${result.fruehesterTermin.toISOString().slice(0, 10)}`}
+              href={`/wohnen/mietkuendigung-generator?kuendigungstermin=${formatDateISO(result.fruehesterTermin)}`}
               className="inline-block mt-2 rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
             >
               Weiter zum Kündigungsschreiben

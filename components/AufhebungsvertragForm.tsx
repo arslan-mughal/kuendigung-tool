@@ -3,6 +3,8 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import type { AufhebungsvertragData } from "@/lib/pdf/AufhebungsvertragDocument";
+import { parseISODate, todayISO } from "@/lib/date-de";
+import DateInputDE from "@/components/DateInputDE";
 
 const AufhebungsvertragPdfButton = dynamic(
   () => import("@/components/pdf/AufhebungsvertragPdfButton"),
@@ -15,10 +17,6 @@ const AufhebungsvertragPdfButton = dynamic(
     ),
   }
 );
-
-function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
-}
 
 export default function AufhebungsvertragForm() {
   const [form, setForm] = useState({
@@ -40,7 +38,8 @@ export default function AufhebungsvertragForm() {
   const requiredFilled =
     form.arbeitgeberName &&
     form.arbeitnehmerName &&
-    form.beendigungsdatum &&
+    parseISODate(form.beendigungsdatum) &&
+    parseISODate(form.datum) &&
     form.ort;
 
   const data: AufhebungsvertragData = {
@@ -48,12 +47,12 @@ export default function AufhebungsvertragForm() {
     arbeitgeberAdresse: form.arbeitgeberAdresse,
     arbeitnehmerName: form.arbeitnehmerName,
     arbeitnehmerAdresse: form.arbeitnehmerAdresse,
-    beendigungsdatum: form.beendigungsdatum ? new Date(form.beendigungsdatum) : null,
+    beendigungsdatum: parseISODate(form.beendigungsdatum),
     freistellung: form.freistellung,
     abfindungBetrag: form.abfindungBetrag,
     zeugnisGewuenscht: form.zeugnisGewuenscht,
     ort: form.ort,
-    datum: new Date(form.datum),
+    datum: parseISODate(form.datum) ?? new Date(),
   };
 
   return (
@@ -79,7 +78,7 @@ export default function AufhebungsvertragForm() {
         </p>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-10">
         <form className="space-y-4 bg-white rounded-xl border border-ink-200 p-6">
           <fieldset className="space-y-3">
             <legend className="text-sm font-semibold text-ink-900 mb-1">
@@ -122,13 +121,13 @@ export default function AufhebungsvertragForm() {
               Vertragsdetails
             </legend>
             <div>
-              <label className="block text-xs text-ink-600 mb-1">
-                Beendigungsdatum
+              <label htmlFor="aufhebung-ende" className="block text-xs text-ink-600 mb-1">
+                Beendigungsdatum (TT.MM.JJJJ)
               </label>
-              <input
-                type="date"
+              <DateInputDE
+                id="aufhebung-ende"
                 value={form.beendigungsdatum}
-                onChange={(e) => update("beendigungsdatum", e.target.value)}
+                onChange={(iso) => update("beendigungsdatum", iso)}
                 className="w-full rounded-lg border border-ink-300 px-3 py-2"
               />
             </div>
@@ -139,12 +138,14 @@ export default function AufhebungsvertragForm() {
                 onChange={(e) => update("ort", e.target.value)}
                 className="rounded-lg border border-ink-300 px-3 py-2"
               />
-              <input
-                type="date"
-                value={form.datum}
-                onChange={(e) => update("datum", e.target.value)}
-                className="rounded-lg border border-ink-300 px-3 py-2"
-              />
+              <div>
+                <DateInputDE
+                  aria-label="Datum der Unterschrift"
+                  value={form.datum}
+                  onChange={(iso) => update("datum", iso)}
+                  className="w-full rounded-lg border border-ink-300 px-3 py-2"
+                />
+              </div>
             </div>
             <div>
               <label className="block text-xs text-ink-600 mb-1">
@@ -176,7 +177,7 @@ export default function AufhebungsvertragForm() {
           </fieldset>
         </form>
 
-        <div className="space-y-4">
+        <div className="space-y-4 lg:sticky lg:top-6">
           <div className="rounded-xl border border-ink-200 bg-white p-6 text-sm text-ink-600 min-h-[200px]">
             <p className="font-medium text-ink-900 mb-2">Vorschau</p>
             <p>Aufhebungsvertrag zwischen</p>

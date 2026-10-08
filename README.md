@@ -224,7 +224,7 @@ render in the built output, not just compile.
 ## Gewerbemietvertrag Kündigungsfrist calculator (this update)
 
 Separate page rather than a section bolted onto the residential
-calculator — `/gewerbemietkuendigungsfrist-rechner` has its own H1,
+calculator — `/wohnen/gewerbemietvertrag-kuendigen` has its own H1,
 title, meta description, and `WebApplication` JSON-LD, because the legal
 basis and the content strategy around it are genuinely different from
 Wohnraum, not just a variant.
@@ -576,3 +576,102 @@ deliberately still out of scope (Kündigungsschutzgesetz territory). SEO
 admin (per-page settings editable from `/admin`) was deferred since static
 per-page metadata in code already covers this — revisit only if that
 becomes genuinely limiting.
+
+## Gewerbemietvertrag Kündigungsfrist Rechner — SEO/UX pass
+
+- Target keyword "gewerbemietvertrag kündigungsfrist rechner" is now in the
+  title (front-loaded), meta description, H1, JSON-LD name, breadcrumb, and
+  internal anchor text (header, footer, homepage, cross-links). URL unchanged.
+- Added a short-answer paragraph, a quarter/Zugang → Vertragsende table, and
+  three FAQ entries (FAQPage JSON-LD via `FaqSection`); added BreadcrumbList.
+- Calculator date input is now a German `TT.MM.JJJJ` text field (auto-masked,
+  validated) instead of `type="date"`, whose format follows the browser locale.
+  Dates are parsed locally (`parseDateDE`), fixing the UTC off-by-one from
+  `new Date("YYYY-MM-DD")` / `toISOString()`.
+- `public/llms.txt` pointed at pre-silo URLs (all 301s); updated to final URLs.
+
+### Follow-up: conversion loop, Stichtag table, contextual links
+
+- Title is now `title.absolute` = "Gewerbemietvertrag Kündigungsfrist Rechner | § 580a BGB (<Jahr>)"
+  (bypasses the layout's `%s | siteName` template; year is set at build time).
+- "Quartals-Stichtage im Überblick" table sits directly under the calculator
+  (values verified against `berechneGewerbemietkuendigungsfrist`).
+- Result box CTA "Passendes Kündigungsschreiben direkt erstellen (PDF)" links to
+  `/wohnen/mietkuendigung-generator?objektart=gewerbe&kuendigungstermin=JJJJ-MM-TT`.
+  `objektart=gewerbe` switches the letter wording to Geschäftsräume/Rückgabe der
+  Mieträume (`gewerbe` flag on `MietkuendigungLetterData`). The employment
+  Kündigungsschreiben-Generator is deliberately NOT used — wrong document type.
+- Contextual exact-anchor links added in mietkuendigung-rechner, -generator, -muster.
+
+### German date input everywhere + blog post
+
+- New `lib/date-de.ts` + `components/DateInputDE.tsx`: every date field on the
+  site (Gewerbe/Miet/Frist calculators, Kündigungs-/Miet-/Aufhebungs-generators,
+  both `/en` forms) is now a `TT.MM.JJJJ` text field (`DD.MM.YYYY` on /en) with
+  auto-formatting, paste support ("1.9.2026" → 01.09.2026) and inline validation.
+  Forms still keep ISO strings in state, so calculation logic is unchanged.
+- Bug fix: all dates are parsed/formatted as LOCAL dates. Previously the
+  "Weiter zum Kündigungsschreiben" links used `toISOString()`, which shifted the
+  prefilled termin back one day in Germany (e.g. 31.12. → 30.12.).
+  The PDF/preview buttons now also require a valid letter date.
+- `/en` result dates now show DD.MM.YYYY (matches input and the German letter).
+- Gewerbe calculator: Samstag-Sonderfall hint (3. Werktag = Samstag, § 193 BGB
+  unresolved by BGH); page text updated for Textform (§ 578 Abs. 1 S. 2 BGB, since 1.1.2025).
+- Blog: new post `gewerbemietvertrag-kuendigungsfrist` (source:
+  `scripts/posts/gewerbemietvertrag-kuendigungsfrist.md`). Publish with
+  `npm run seed-blog` (upserts by slug, safe to re-run) or paste the Markdown
+  into /admin. The article template now emits Article + BreadcrumbList JSON-LD,
+  Open Graph article tags, and a related-tool CTA (`relatedTools` map in
+  `app/blog/[slug]/page.tsx`).
+
+### Merge: seo-silos build + provider-pages build
+
+Three-way merge against the original seo-silos upload. Only files modified by
+either build were touched.
+
+- From provider-pages: `/vertraege/kuendigen/[slug]` (Provider model + page),
+  `Logo`, `app/icon.tsx`, `lucide-react`, `KuendigungsschreibenDocument`
+  (vertrag mode + "zum zum" fix), `package.json`/lockfile, `prisma/schema.prisma`.
+- Kept from seo-silos: German date input everywhere, Gewerbe calculator/page/blog,
+  llms.txt, contextual links, all other date/SEO work.
+- Hand-merged: `components/LetterGeneratorForm.tsx` (provider `variant` /
+  `defaultRecipient` props + German date input), `components/SiteHeader.tsx`
+  (logo + exact-keyword nav label), `app/page.tsx` (their redesigned homepage,
+  with the "Gewerbemietvertrag Kündigungsfrist Rechner" link text re-applied).
+- Not carried over: `generated/prisma` (stale; recreated by `postinstall`),
+  `tsconfig.tsbuildinfo` (build cache).
+- After unzipping: `npm install` (runs `prisma generate`), then `npm run db:push`
+  to create the `Provider` table. No provider seed data ships in either build.
+
+### Homepage redesign (text-rich, no provider list)
+
+- `app/page.tsx` rewritten: hero with 3-step panel, jump navigation, sections for
+  Arbeitsvertrag / Wohnen & Gewerbe / Gehalt, a statutory-deadlines table
+  (§ 622, § 626, § 573c, § 580a BGB), five common mistakes, privacy/disclaimer
+  box, FAQ (FAQPage JSON-LD via `FaqSection`) and closing CTAs.
+- Removed: provider stats ("34+ Anbieter", "16 Bundesländer"), the provider
+  directory card, and "Kündigungsbutton" claims. Re-add together with the data.
+- Restored canonical + hreflang (de/en) alternates and the layout's default
+  title, which the previous homepage replaced with a title that duplicated the
+  site name.
+- `lucide-react` is no longer imported anywhere; it can be removed from
+  package.json when convenient.
+
+### Desktop layout pass
+
+Cause of the empty side space: header/footer/homepage were 1024px wide while
+calculators were 576px and guides/blog 672px. Everything now shares one
+1152px container (`max-w-6xl`).
+
+- `components/PageShell.tsx`: shared page frame (serif H1 + lead, content left,
+  sticky sidebar right from `lg`). Used by all calculators, generators, guides,
+  blog list/article, contact and legal pages (DE and EN).
+- `components/ToolSidebar.tsx` + `lib/tools.ts`: "Auf einen Blick" facts, related
+  tools and guides. Add a new tool/guide to `lib/tools.ts` and it appears everywhere.
+- Generators: wider form column with a sticky live preview (`lg:`).
+- Blog article: sticky table of contents (`lib/toc.ts` adds heading IDs to the
+  rendered Markdown) and tool CTA in the sidebar; blog list is a card grid.
+- `.page-prose` (globals.css): readable body text (16px) for content blocks that
+  used to be 14px.
+- Not changed: admin pages. Not visually tested in a browser — check at
+  1440, 1024, 768 and 390px wide.

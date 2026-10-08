@@ -4,6 +4,8 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import type { MietkuendigungLetterData } from "@/lib/pdf/MietkuendigungsschreibenDocument";
+import { parseISODate, todayISO } from "@/lib/date-de";
+import DateInputDE from "@/components/DateInputDE";
 
 const MietkuendigungsschreibenPdfButton = dynamic(
   () => import("@/components/pdf/MietkuendigungsschreibenPdfButton"),
@@ -17,13 +19,11 @@ const MietkuendigungsschreibenPdfButton = dynamic(
   }
 );
 
-function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
 export default function MietkuendigungsschreibenForm() {
   const searchParams = useSearchParams();
-  const kuendigungstermin = searchParams.get("kuendigungstermin") ?? "";
+  const terminParam = searchParams.get("kuendigungstermin") ?? "";
+  const kuendigungstermin = parseISODate(terminParam) ? terminParam : "";
+  const gewerbe = searchParams.get("objektart") === "gewerbe";
 
   const [form, setForm] = useState({
     absenderName: "",
@@ -50,7 +50,8 @@ export default function MietkuendigungsschreibenForm() {
     form.vermieterName &&
     form.vermieterStrasse &&
     form.vermieterPlzOrt &&
-    form.ort;
+    form.ort &&
+    parseISODate(form.datum);
 
   const letterData: MietkuendigungLetterData = {
     absenderName: form.absenderName,
@@ -61,14 +62,15 @@ export default function MietkuendigungsschreibenForm() {
     vermieterPlzOrt: form.vermieterPlzOrt,
     mietobjektAdresse: form.mietobjektAdresse,
     ort: form.ort,
-    datum: new Date(form.datum),
-    kuendigungstermin: form.kuendigungstermin ? new Date(form.kuendigungstermin) : null,
+    datum: parseISODate(form.datum) ?? new Date(),
+    kuendigungstermin: parseISODate(form.kuendigungstermin),
     bestaetigungGewuenscht: form.bestaetigungGewuenscht,
     uebergabeterminVorschlag: form.uebergabeterminVorschlag,
+    gewerbe,
   };
 
   return (
-    <div className="grid gap-8 md:grid-cols-2">
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-10">
       <form className="space-y-4 bg-white rounded-xl border border-ink-200 p-6">
         <fieldset className="space-y-3">
           <legend className="text-sm font-semibold text-ink-900 mb-1">
@@ -123,7 +125,7 @@ export default function MietkuendigungsschreibenForm() {
             Mietobjekt &amp; Termin
           </legend>
           <input
-            placeholder="Adresse der Mietwohnung (falls abweichend)"
+            placeholder={gewerbe ? "Adresse der Geschäftsräume (falls abweichend)" : "Adresse der Mietwohnung (falls abweichend)"}
             value={form.mietobjektAdresse}
             onChange={(e) => update("mietobjektAdresse", e.target.value)}
             className="w-full rounded-lg border border-ink-300 px-3 py-2"
@@ -135,27 +137,32 @@ export default function MietkuendigungsschreibenForm() {
               onChange={(e) => update("ort", e.target.value)}
               className="rounded-lg border border-ink-300 px-3 py-2"
             />
-            <input
-              type="date"
-              value={form.datum}
-              onChange={(e) => update("datum", e.target.value)}
-              className="rounded-lg border border-ink-300 px-3 py-2"
-            />
+            <div>
+              <DateInputDE
+                aria-label="Datum des Schreibens"
+                value={form.datum}
+                onChange={(iso) => update("datum", iso)}
+                className="w-full rounded-lg border border-ink-300 px-3 py-2"
+              />
+            </div>
           </div>
           <div>
-            <label className="block text-xs text-ink-600 mb-1">
-              Kündigungstermin
+            <label htmlFor="miet-termin" className="block text-xs text-ink-600 mb-1">
+              Kündigungstermin (TT.MM.JJJJ)
             </label>
-            <input
-              type="date"
+            <DateInputDE
+              id="miet-termin"
               value={form.kuendigungstermin}
-              onChange={(e) => update("kuendigungstermin", e.target.value)}
+              onChange={(iso) => update("kuendigungstermin", iso)}
               className="w-full rounded-lg border border-ink-300 px-3 py-2"
             />
             {!form.kuendigungstermin && (
               <p className="mt-1 text-xs text-ink-500">
                 Noch nicht berechnet?{" "}
-                <a href="/wohnen/mietkuendigung-rechner" className="text-accent-600 underline">
+                <a
+                  href={gewerbe ? "/wohnen/gewerbemietvertrag-kuendigen" : "/wohnen/mietkuendigung-rechner"}
+                  className="text-accent-600 underline"
+                >
                   Jetzt Frist berechnen
                 </a>
               </p>
@@ -175,12 +182,12 @@ export default function MietkuendigungsschreibenForm() {
               checked={form.uebergabeterminVorschlag}
               onChange={(e) => update("uebergabeterminVorschlag", e.target.checked)}
             />
-            Übergabetermin vorschlagen
+            {gewerbe ? "Rückgabetermin vorschlagen" : "Übergabetermin vorschlagen"}
           </label>
         </fieldset>
       </form>
 
-      <div className="space-y-4">
+      <div className="space-y-4 lg:sticky lg:top-6">
         <div className="rounded-xl border border-ink-200 bg-white p-6 text-sm text-ink-600 min-h-[250px]">
           <p className="font-medium text-ink-900 mb-2">Vorschau</p>
           <p>{letterData.absenderName || "Ihr Name"}</p>
@@ -209,6 +216,8 @@ export default function MietkuendigungsschreibenForm() {
           Diese Seite bietet keine Rechtsberatung. Prüfen Sie insbesondere die
           Kündigungsfrist und — bei mehreren Mietern im Vertrag — dass alle
           Mieter das Schreiben unterschreiben, bevor Sie es versenden.
+          {gewerbe &&
+            " Bei Gewerbemietverträgen gehen Kündigungsfrist und Formvorgaben Ihres Vertrags dem Gesetz vor — prüfen Sie diese vor dem Versand."}
         </p>
       </div>
     </div>

@@ -7,10 +7,8 @@ import {
   type Vertragsart,
 } from "@/lib/kuendigungsfrist";
 import { enFristrechnerText, formatDateEN } from "@/lib/i18n/en-kuendigungsfrist";
-
-function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
-}
+import { formatDateISO, parseISODate, todayISO } from "@/lib/date-de";
+import DateInputDE from "@/components/DateInputDE";
 
 export interface NoticeFormValues {
   employmentStart: string;
@@ -45,16 +43,16 @@ export default function NoticePeriodCalculatorForm() {
   const result = useMemo(() => {
     if (!submitted) return null;
     if (!isImmediate && !values.employmentStart) return null;
+    const terminationDate = parseISODate(values.terminationDate);
+    if (!terminationDate) return null;
     return berechneKuendigungsfrist({
-      beschaeftigungsbeginn: values.employmentStart
-        ? new Date(values.employmentStart)
-        : new Date(),
+      beschaeftigungsbeginn: parseISODate(values.employmentStart) ?? new Date(),
       vertragsart: values.contractType,
       kuendigungsart: values.terminationType,
       inProbezeit: values.inProbation,
       tarifvertrag: values.collectiveAgreement,
-      kuendigungsDatum: new Date(values.terminationDate),
-      kenntnisDatum: values.knowledgeDate ? new Date(values.knowledgeDate) : undefined,
+      kuendigungsDatum: terminationDate,
+      kenntnisDatum: parseISODate(values.knowledgeDate) ?? undefined,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [submitted, values]);
@@ -92,15 +90,15 @@ export default function NoticePeriodCalculatorForm() {
         {!isImmediate && (
           <>
             <div>
-              <label className="block text-sm font-medium text-ink-700 mb-1">
-                Employed since
+              <label htmlFor="en-start" className="block text-sm font-medium text-ink-700 mb-1">
+                Employed since (DD.MM.YYYY)
               </label>
-              <input
-                type="date"
+              <DateInputDE
+                id="en-start"
+                locale="en"
                 required
                 value={values.employmentStart}
-                onChange={(e) => setValues((v) => ({ ...v, employmentStart: e.target.value }))}
-                className="w-full rounded-lg border border-ink-300 px-3 py-2 text-ink-900"
+                onChange={(iso) => setValues((v) => ({ ...v, employmentStart: iso }))}
               />
             </div>
 
@@ -149,14 +147,14 @@ export default function NoticePeriodCalculatorForm() {
 
         {isImmediate && (
           <div>
-            <label className="block text-sm font-medium text-ink-700 mb-1">
-              When did you learn of the important reason? (optional)
+            <label htmlFor="en-knowledge" className="block text-sm font-medium text-ink-700 mb-1">
+              When did you learn of the important reason? (optional, DD.MM.YYYY)
             </label>
-            <input
-              type="date"
+            <DateInputDE
+              id="en-knowledge"
+              locale="en"
               value={values.knowledgeDate}
-              onChange={(e) => setValues((v) => ({ ...v, knowledgeDate: e.target.value }))}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2 text-ink-900"
+              onChange={(iso) => setValues((v) => ({ ...v, knowledgeDate: iso }))}
             />
             <p className="mt-1 text-xs text-ink-500">
               Matters for the 2-week deadline under § 626(2) BGB. Leave blank if not relevant.
@@ -165,15 +163,15 @@ export default function NoticePeriodCalculatorForm() {
         )}
 
         <div>
-          <label className="block text-sm font-medium text-ink-700 mb-1">
-            {isImmediate ? "Date of termination" : "Planned termination date (received by employer)"}
+          <label htmlFor="en-termination" className="block text-sm font-medium text-ink-700 mb-1">
+            {isImmediate ? "Date of termination" : "Planned termination date (received by employer)"} (DD.MM.YYYY)
           </label>
-          <input
-            type="date"
+          <DateInputDE
+            id="en-termination"
+            locale="en"
             required
             value={values.terminationDate}
-            onChange={(e) => setValues((v) => ({ ...v, terminationDate: e.target.value }))}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2 text-ink-900"
+            onChange={(iso) => setValues((v) => ({ ...v, terminationDate: iso }))}
           />
           {!isImmediate && (
             <p className="mt-1 text-xs text-ink-500">
@@ -214,7 +212,7 @@ export default function NoticePeriodCalculatorForm() {
           )}
           {result.berechenbar && (
             <a
-              href={`/en/resignation-letter-generator?terminationDate=${result.fruehesterTermin!.toISOString().slice(0, 10)}&terminationType=${values.terminationType}`}
+              href={`/en/resignation-letter-generator?terminationDate=${formatDateISO(result.fruehesterTermin!)}&terminationType=${values.terminationType}`}
               className="inline-block mt-2 rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
             >
               Continue to letter generator

@@ -52,11 +52,24 @@
  * einzelnen Bundesländern um einen Tag verschieben, wenn ein solcher
  * Feiertag genau in die ersten Januar-/April-/Juli-/Oktobertage fällt.
  *
- * § 550 BGB: Mietverträge über Geschäftsräume mit einer Laufzeit von mehr
- * als einem Jahr bedürfen der Schriftform — fehlt sie, gilt der Vertrag
- * als auf unbestimmte Zeit geschlossen und ist mit dieser gesetzlichen
- * Frist kündbar. Das ist in der Praxis oft der eigentliche Hebel, nicht
- * eine fehlende Kündigungsklausel.
+ * Form des MIETVERTRAGS (nicht der Kündigung): Seit dem 1.1.2025 genügt für
+ * Gewerbemietverträge mit Laufzeit über einem Jahr die TEXTFORM statt der
+ * Schriftform (§ 578 Abs. 1 Satz 2 BGB i. V. m. § 550 BGB, Viertes
+ * Bürokratieentlastungsgesetz, BGBl. 2024 I Nr. 323). Die Übergangsfrist
+ * für Altverträge ist Ende 2025 ausgelaufen. Fehlt auch die Textform, gilt
+ * der Vertrag als auf unbestimmte Zeit geschlossen und ist mit der
+ * gesetzlichen Frist kündbar (frühestens zum Ablauf eines Jahres nach
+ * Überlassung, § 550 Satz 2 BGB). Die Kündigung selbst ist bei Gewerberaum
+ * gesetzlich formfrei (§ 568 BGB gilt nur für Wohnraum) — der Vertrag kann
+ * aber Schriftform vorschreiben.
+ *
+ * SAMSTAG: Der Samstag zählt als Werktag (BGH, 27.4.2005, VIII ZR 206/04, zu
+ * § 573c BGB — für § 580a Abs. 2 BGB gleichlautend angewandt), solange er
+ * nicht der letzte Tag der Karenzfrist ist. Ob § 193 BGB die Frist bis zum
+ * nächsten Werktag verlängert, wenn der 3. Werktag SELBST auf einen Samstag
+ * fällt, hat der BGH offengelassen (überwiegende Literaturmeinung: ja). Der
+ * Rechner rechnet vorsichtig (Samstag gilt als Stichtag) und weist in diesem
+ * Sonderfall per `samstagHinweis` darauf hin.
  */
 
 export interface GewerbeMietkuendigungResult {
@@ -67,6 +80,8 @@ export interface GewerbeMietkuendigungResult {
   fristText: string;
   rechtsgrundlage: string;
   hinweis: string;
+  /** Nur gesetzt, wenn der 3. Werktag selbst auf einen Samstag fällt (Sonderfall, siehe unten). */
+  samstagHinweis: string | null;
 }
 
 function addMonths(date: Date, months: number): Date {
@@ -165,6 +180,7 @@ export function berechneGewerbemietkuendigungsfrist(
   const dritterWerktag = nterWerktagDesMonats(heute.getFullYear(), quStartMonat, 3);
 
   const fristGewahrt = heute <= dritterWerktag;
+  const stichtagIstSamstag = dritterWerktag.getDay() === 6;
   // 1 Quartal (3 Monate) Vorlauf, wenn die Frist gewahrt ist — sonst 2
   // Quartale (6 Monate). Verankert am 1. Tag des LAUFENDEN Quartals, damit
   // das Ergebnis unabhängig vom genauen Tag exakt auf eine Quartalsgrenze
@@ -186,6 +202,9 @@ export function berechneGewerbemietkuendigungsfrist(
       ? "Da die Kündigung spätestens am 3. Werktag dieses Kalendervierteljahres zugeht, wird sie zum Ende des nächsten Quartals wirksam."
       : "Da der 3. Werktag dieses Kalendervierteljahres bereits verstrichen ist, wird die Kündigung erst ein Quartal später wirksam — zum Ende des übernächsten Quartals.",
     rechtsgrundlage: "§ 580a Abs. 2 BGB",
+    samstagHinweis: stichtagIstSamstag
+      ? "Der 3. Werktag dieses Quartals fällt auf einen Samstag. Ob die Frist dann nach § 193 BGB bis zum folgenden Werktag verlängert wird, ist höchstrichterlich nicht geklärt — die überwiegende Meinung bejaht das. Rechnen Sie vorsichtig und sorgen Sie, wenn möglich, dafür, dass die Kündigung spätestens am Samstag zugeht."
+      : null,
     hinweis:
       "Diese gesetzliche Frist gilt nur, soweit Ihr Gewerbemietvertrag keine eigene Kündigungsregelung enthält oder sich in ein unbefristetes Mietverhältnis umgewandelt hat — bei Gewerberaum ist praktisch immer zuerst der Vertrag maßgeblich, nicht das Gesetz. Prüfen Sie insbesondere Laufzeit, Verlängerungsoptionen und eine eigene Kündigungsfrist-Klausel in Ihrem Vertrag, bevor Sie sich auf diesen Termin verlassen.",
   };
@@ -195,6 +214,16 @@ export function formatDateDE(date: Date): string {
   return date.toLocaleDateString("de-DE", {
     day: "2-digit",
     month: "2-digit",
+    year: "numeric",
+  });
+}
+
+/** Langes deutsches Datum mit Wochentag, z. B. "Dienstag, 30. Juni 2026". */
+export function formatDateLongDE(date: Date): string {
+  return date.toLocaleDateString("de-DE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
     year: "numeric",
   });
 }

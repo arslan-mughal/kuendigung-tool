@@ -11,10 +11,59 @@ datasource db {
 }
 
 model AdminUser {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String         @id @default(cuid())
+  email        String         @unique
   passwordHash String
-  createdAt    DateTime @default(now())
+  lastLoginAt  DateTime?
+  createdAt    DateTime       @default(now())
+  sessions     AdminSession[]
+}
+
+/// Server-side admin session. The browser only holds a random token (session
+/// cookie); the database stores its HMAC, so a leaked table cannot be used to
+/// log in, and a logout / password change really ends the session.
+model AdminSession {
+  id         String    @id @default(cuid())
+  tokenHash  String    @unique
+  userId     String
+  user       AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now())
+  /// Absolute lifetime end (hard cap, regardless of activity).
+  expiresAt  DateTime
+  /// Idle timeout is measured from here.
+  lastSeenAt DateTime  @default(now())
+  ip         String?
+  userAgent  String?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// One row per failed login, used for brute-force throttling.
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  ip        String
+  email     String
+  createdAt DateTime @default(now())
+
+  @@index([ip, createdAt])
+  @@index([email, createdAt])
+}
+
+/// Uploaded images (blog posts). Stored in the database so the site works on
+/// serverless hosting without a separate file store; served by /media/[id].
+model MediaAsset {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String
+  size      Int
+  width     Int?
+  height    Int?
+  alt       String   @default("")
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model BlogPost {
@@ -24,6 +73,18 @@ model BlogPost {
   metaDescription String
   contentMarkdown String
   published       Boolean  @default(false)
+  /// SEO title (<title>). Empty = use `title`.
+  metaTitle        String  @default("")
+  /// The search phrase this post should rank for (drives the live SEO check).
+  focusKeyword     String  @default("")
+  /// Short teaser for the blog list. Empty = use metaDescription.
+  excerpt          String  @default("")
+  /// URL of the featured image (e.g. /media/<id>). Empty = none.
+  featuredImage    String  @default("")
+  featuredImageAlt String  @default("")
+  /// Custom canonical URL. Empty = the post's own URL.
+  canonicalUrl     String  @default("")
+  noindex          Boolean @default(false)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }
@@ -34,7 +95,24 @@ model ContactMessage {
   email     String
   message   String
   read      Boolean  @default(false)
+  starred   Boolean  @default(false)
+  archived  Boolean  @default(false)
+  repliedAt DateTime?
   createdAt DateTime @default(now())
+  replies   ContactReply[]
+}
+
+/// An e-mail answer sent from the admin inbox (only successful sends are stored).
+model ContactReply {
+  id        String         @id @default(cuid())
+  messageId String
+  message   ContactMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  toEmail   String
+  subject   String
+  body      String
+  createdAt DateTime       @default(now())
+
+  @@index([messageId])
 }
 
 /// Singleton row (id is always "singleton") — site-wide name, tagline, and
@@ -51,4 +129,59 @@ model SiteSettings {
   googleAnalyticsId   String   @default("")
   googleSiteVerification String @default("")
   updatedAt           DateTime @updatedAt
+}
+
+/// A company a consumer can cancel a contract with (gym, insurer, telecom,
+/// ...). One row = one programmatic-SEO page at /vertraege/kuendigen/[slug].
+/// Address fields must be the address the provider designates for
+/// cancellations — verify each row against the provider's own Impressum /
+/// contract terms before publishing; a wrong address sends a user's
+/// cancellation to the wrong place.
+model Provider {
+  id                    String  @id @default(cuid())
+  slug                  String  @unique
+  name                  String
+  category              String
+  addressLine1          String
+  postalCode            String
+  city                  String
+  /// Provider's online cancellation button (§ 312k BGB), if it has one.
+  cancellationButtonUrl String?
+  /// Human-readable, e.g. "1 Monat zum Laufzeitende".
+  noticePeriod          String
+  /// Legal basis shown to the user, e.g. "§ 309 Nr. 9 BGB".
+  bgbClause             String
+}
+
+/// Page-level SEO overrides, one row per public page at /kuendigung/[slug].
+/// Site-wide defaults (site name, fallback meta description) live in the
+/// existing SiteSettings singleton, so there is no second "GlobalSetting"
+/// table to keep in sync.
+model PageSetting {
+  id              String   @id @default(cuid())
+  /// URL segment, lowercase-kebab-case, e.g. "arbeitsvertrag-kuendigen".
+  slug            String   @unique
+  /// Internal label shown in the admin only.
+  pageName        String
+  metaTitle       String
+  metaDescription String
+  h1Heading       String
+  /// Complete schema.org FAQPage object (validated on save, re-validated
+  /// before it is ever rendered).
+  schemaFaqJson   Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+/// Admin overrides for the SEO fields of pages that already exist in code
+/// (see lib/static-pages.ts). A missing row, or a null field, means "use the
+/// default from the registry".
+model StaticPageSetting {
+  id              String   @id @default(cuid())
+  /// Absolute URL path, e.g. "/kuendigung-probezeit"; "/" is the homepage.
+  path            String   @unique
+  metaTitle       String?
+  metaDescription String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }

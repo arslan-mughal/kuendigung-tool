@@ -1,0 +1,133 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import PageShell from "@/components/PageShell";
+import { prisma } from "@/lib/prisma";
+import { getPageSetting, isValidSlug } from "@/lib/page-settings";
+import { getSiteSettings } from "@/lib/site-settings";
+import { parseFaqSchema } from "@/lib/faq-schema";
+import { serializeJsonLd } from "@/lib/json-ld";
+
+type Params = { slug: string };
+type Props = { params: Promise<Params> };
+
+// Pages created after the last build render on first request, then are
+// cached like pre-rendered ones. `revalidate` is only a safety net —
+// saving in the admin purges the page immediately.
+export const dynamicParams = true;
+export const revalidate = 3600;
+
+export async function generateStaticParams(): Promise<Params[]> {
+  try {
+    const rows = await prisma.pageSetting.findMany({ select: { slug: true } });
+    return rows.map(({ slug }) => ({ slug }));
+  } catch (error) {
+    // Don't fail the build if the DB is unreachable or the table hasn't been
+    // pushed yet — every page still renders on demand.
+    console.error("[kuendigung/[slug]] generateStaticParams failed", error);
+    return [];
+  }
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  if (!isValidSlug(slug)) {
+    return { title: "Seite nicht gefunden", robots: { index: false, follow: false } };
+  }
+
+  try {
+    const [page, site] = await Promise.all([getPageSetting(slug), getSiteSettings()]);
+    if (!page) {
+      return { title: "Seite nicht gefunden", robots: { index: false, follow: false } };
+    }
+
+    const description = page.metaDescription || site.metaDescription;
+    const url = `/kuendigung/${page.slug}`;
+
+    return {
+      // `absolute` bypasses the "%s | Site name" template: the admin controls
+      // the full <title>, exactly as typed.
+      title: { absolute: page.metaTitle },
+      description,
+      alternates: { canonical: url },
+      robots: { index: true, follow: true },
+      openGraph: {
+        type: "website",
+        locale: "de_DE",
+        siteName: site.siteName,
+        title: page.metaTitle,
+        description,
+        url,
+      },
+      twitter: { card: "summary", title: page.metaTitle, description },
+    };
+  } catch (error) {
+    // Keep the render alive; the page component will surface the failure.
+    console.error(`[kuendigung/${slug}] generateMetadata failed`, error);
+    return { robots: { index: false, follow: false } };
+  }
+}
+
+export default async function KuendigungPage({ params }: Props) {
+  const { slug } = await params;
+  if (!isValidSlug(slug)) notFound();
+
+  // DB errors propagate on purpose -> error boundary / HTTP 500, so Google
+  // retries later instead of treating an outage as a deleted page.
+  const page = await getPageSetting(slug);
+  if (!page) notFound();
+
+  const heading = page.h1Heading.trim() || page.pageName;
+  // Re-validated and rebuilt from whitelisted fields; null if malformed.
+  const faq = parseFaqSchema(page.schemaFaqJson);
+
+  return (
+    <>
+      {faq && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faq) }}
+        />
+      )}
+
+      <PageShell title={heading}>
+        {/* Page-specific content (calculator, guide text, ...) goes here. */}
+
+        {faq && (
+          <section aria-labelledby="faq-heading" className="mt-2">
+            <h2
+              id="faq-heading"
+              className="mb-5 font-serif text-2xl font-bold text-ink-900"
+            >
+              Häufige Fragen
+            </h2>
+            {/* Google requires FAQ markup to match visible content, so the
+                same data that feeds the JSON-LD is rendered on the page. */}
+            <div className="space-y-3">
+              {faq.mainEntity.map((item) => (
+                <details
+                  key={item.name}
+                  className="group rounded-xl border border-ink-200 bg-white p-5 open:shadow-sm"
+                >
+                  <summary className="cursor-pointer list-none font-semibold text-ink-900 marker:hidden [&::-webkit-details-marker]:hidden">
+                    <span className="flex items-start justify-between gap-4">
+                      {item.name}
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 text-accent-600 transition-transform group-open:rotate-45"
+                      >
+                        +
+                      </span>
+                    </span>
+                  </summary>
+                  <p className="mt-3 whitespace-pre-line leading-relaxed text-ink-600">
+                    {item.acceptedAnswer.text}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+      </PageShell>
+    </>
+  );
+}

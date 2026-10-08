@@ -58,10 +58,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  const posts = await prisma.blogPost.findMany({
-    where: { published: true },
-    select: { slug: true, updatedAt: true },
-  });
+  const [posts, pageSettings] = await Promise.all([
+    prisma.blogPost.findMany({
+      where: { published: true, noindex: false },
+      select: { slug: true, updatedAt: true },
+    }),
+    prisma.pageSetting.findMany({
+      select: { slug: true, updatedAt: true },
+      orderBy: { slug: "asc" },
+    }),
+  ]);
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${siteConfig.url}/blog/${post.slug}`,
@@ -70,5 +76,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...postEntries];
+  const toolPageEntries: MetadataRoute.Sitemap = pageSettings.map((page) => ({
+    url: `${siteConfig.url}/kuendigung/${page.slug}`,
+    lastModified: page.updatedAt,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [...staticEntries, ...toolPageEntries, ...postEntries];
 }

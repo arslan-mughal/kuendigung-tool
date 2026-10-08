@@ -12,13 +12,15 @@
     "db:studio": "prisma studio",
     "hash-password": "node scripts/hash-password.mjs",
     "seed-admin": "tsx scripts/seed-admin.mjs",
-    "seed-blog": "tsx scripts/seed-blog.mjs"
+    "seed-blog": "tsx scripts/seed-blog.mjs",
+    "seed-providers": "tsx scripts/seed-providers.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
     "@prisma/adapter-neon": "^7.10.0",
     "@prisma/client": "^7.10.0",
     "@react-pdf/renderer": "4.9.0",
+    "lucide-react": "^1.48.0",
     "marked": "^18.0.13",
     "next": "16.3.5",
     "prisma": "^7.10.0",

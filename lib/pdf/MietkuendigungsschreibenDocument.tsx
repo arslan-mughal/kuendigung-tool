@@ -14,6 +14,8 @@ export interface MietkuendigungLetterData {
   kuendigungstermin: Date | null;
   bestaetigungGewuenscht: boolean;
   uebergabeterminVorschlag: boolean;
+  /** true = Geschäftsräume (Gewerbemiete), sonst Wohnung. */
+  gewerbe?: boolean;
 }
 
 const styles = StyleSheet.create({
@@ -68,7 +70,8 @@ export default function MietkuendigungsschreibenDocument({
 
         <Text style={styles.paragraph}>
           hiermit kündige ich das mit Ihnen bestehende Mietverhältnis über
-          die oben genannte Wohnung ordentlich und fristgerecht zum{" "}
+          {data.gewerbe ? "die oben genannten Geschäftsräume" : "die oben genannte Wohnung"}{" "}
+          ordentlich und fristgerecht zum{" "}
           {terminText}.
         </Text>
 
@@ -81,7 +84,7 @@ export default function MietkuendigungsschreibenDocument({
 
         {data.uebergabeterminVorschlag && (
           <Text style={styles.paragraph}>
-            Für die Wohnungsübergabe schlage ich einen Termin in der letzten
+            {data.gewerbe ? "Für die Rückgabe der Mieträume" : "Für die Wohnungsübergabe"} schlage ich einen Termin in der letzten
             Woche vor dem Beendigungszeitpunkt vor. Bitte teilen Sie mir
             einen für Sie passenden Termin mit.
           </Text>

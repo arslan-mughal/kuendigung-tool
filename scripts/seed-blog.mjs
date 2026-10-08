@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { readFileSync } from "node:fs";
 import { PrismaClient } from "../generated/prisma/client";
 import { PrismaNeon } from "@prisma/adapter-neon";
 
@@ -97,6 +98,18 @@ Der wirklich große Unterschied im Kleinbetrieb betrifft nicht die Frist, sonder
 - **"Kann mir im Kleinbetrieb leichter gekündigt werden?"** → Ja, mangels Kündigungsschutzgesetz — das ist ein komplett separates Thema von der Kündigungsfrist.
 
 Prüfen Sie also zunächst, welche der beiden Fragen für Ihre Situation eigentlich relevant ist, bevor Sie sich auf eine vermeintlich kürzere Frist verlassen.`,
+    published: true,
+  },
+  {
+    slug: "gewerbemietvertrag-kuendigungsfrist",
+    title: "Gewerbemietvertrag Kündigungsfrist: Fristen & Beispiele 2026",
+    metaDescription:
+      "Gewerbemietvertrag Kündigungsfrist nach § 580a BGB: 3. Werktag, Quartalsende, Beispiele mit Datum, Textform-Regeln und Sonderfälle. Mit Rechner.",
+    // Langer Artikel: liegt als Markdown-Datei vor und lässt sich dort bearbeiten.
+    contentMarkdown: readFileSync(
+      new URL("./posts/gewerbemietvertrag-kuendigungsfrist.md", import.meta.url),
+      "utf8"
+    ),
     published: true,
   },
 ];

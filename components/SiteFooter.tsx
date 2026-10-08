@@ -16,7 +16,7 @@ export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
   if (locale === "en") {
     return (
       <footer className="border-t border-ink-200 bg-paper-dark text-xs text-ink-500">
-        <div className="mx-auto max-w-5xl px-4 py-10 grid gap-8 sm:grid-cols-3">
+        <div className="mx-auto max-w-6xl px-4 py-10 grid gap-8 sm:grid-cols-3">
           <div>
             <p className="font-semibold text-ink-900 mb-1">{siteName}</p>
             <p className="text-ink-600 mb-3">
@@ -49,7 +49,7 @@ export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
           </div>
         </div>
         <div className="border-t border-ink-200">
-          <div className="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
+          <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
             <p>© {new Date().getFullYear()} {siteName}</p>
             <p>Made in Germany</p>
           </div>
@@ -60,7 +60,7 @@ export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
 
   return (
     <footer className="border-t border-ink-200 bg-paper-dark text-xs text-ink-500">
-      <div className="mx-auto max-w-5xl px-4 py-10 grid gap-8 sm:grid-cols-4">
+      <div className="mx-auto max-w-6xl px-4 py-10 grid gap-8 sm:grid-cols-4">
         <div className="sm:col-span-1">
           <p className="font-semibold text-ink-900 mb-1">{siteName}</p>
           <p className="text-ink-600 mb-3">{tagline}</p>
@@ -88,7 +88,7 @@ export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
           <ul className="space-y-1">
             <li><a href="/wohnen/mietkuendigung-rechner" className="hover:text-accent-700">Mietkündigungsfristrechner</a></li>
             <li><a href="/wohnen/mietkuendigung-generator" className="hover:text-accent-700">Mietkündigung</a></li>
-            <li><a href="/wohnen/gewerbemietvertrag-kuendigen" className="hover:text-accent-700">Gewerbemiete-Rechner</a></li>
+            <li><a href="/wohnen/gewerbemietvertrag-kuendigen" className="hover:text-accent-700">Gewerbemietvertrag Kündigungsfrist Rechner</a></li>
             <li><a href="/arbeitsrecht/stundenlohn-rechner" className="hover:text-accent-700">Stundenlohnrechner</a></li>
             <li><a href="/arbeitsrecht/ueberstunden-rechner" className="hover:text-accent-700">Überstundenrechner</a></li>
           </ul>
@@ -106,7 +106,7 @@ export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
         </div>
       </div>
       <div className="border-t border-ink-200">
-        <div className="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
           <p>© {new Date().getFullYear()} {siteName}</p>
           <p>Gemacht in Deutschland</p>
         </div>

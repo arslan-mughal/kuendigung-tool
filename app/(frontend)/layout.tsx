@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import Script from "next/script";
+import { siteConfig } from "@/lib/site-config";
+import { getSiteSettings } from "@/lib/site-settings";
+import { serializeJsonLd } from "@/lib/json-ld";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+
+/** GA measurement IDs look like G-XXXXXXXXXX; refuse anything else. */
+const GA_ID_PATTERN = /^[A-Za-z0-9-]{3,40}$/;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return {
+    title: {
+      default: `Kündigungsschreiben & Kündigungsfrist berechnen | Kostenlos`,
+      template: `%s | ${settings.siteName}`,
+    },
+    description: settings.metaDescription,
+    keywords: settings.metaKeywords
+      ? settings.metaKeywords.split(",").map((k) => k.trim())
+      : undefined,
+    alternates: { canonical: "/" },
+    verification: settings.googleSiteVerification
+      ? { google: settings.googleSiteVerification }
+      : undefined,
+  };
+}
+
+export default async function FrontendLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const settings = await getSiteSettings();
+  const gaId = GA_ID_PATTERN.test(settings.googleAnalyticsId)
+    ? settings.googleAnalyticsId
+    : null;
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: settings.siteName,
+    url: siteConfig.url,
+    description: settings.metaDescription,
+    inLanguage: ["de-DE", "en"],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
+      />
+      {gaId && (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
+            strategy="afterInteractive"
+          />
+          <Script id="ga-init" strategy="afterInteractive">
+            {`window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${gaId}');`}
+          </Script>
+        </>
+      )}
+      <div className="min-h-screen flex flex-col">
+        <SiteHeader siteName={settings.siteName} />
+        <main className="flex-1">{children}</main>
+        <SiteFooter
+          siteName={settings.siteName}
+          tagline={settings.tagline}
+          contactEmail={settings.contactEmail}
+        />
+      </div>
+    </>
+  );
+}

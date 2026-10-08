@@ -25,6 +25,23 @@ const siloRedirects: ReadonlyArray<readonly [string, string]> = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
+  async headers() {
+    // The admin area is private: never cached by browsers/proxies, never
+    // framed (clickjacking), never indexed, no referrer leakage.
+    return [
+      {
+        source: "/admin/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store, max-age=0" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "same-origin" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+    ];
+  },
+
   async redirects() {
     // statusCode: 301 rather than `permanent: true` — the latter makes
     // Next.js emit 308, which Google treats the same for ranking, but 301

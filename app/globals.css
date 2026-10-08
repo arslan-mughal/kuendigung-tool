@@ -51,3 +51,33 @@ textarea:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---- Lesbare Fließtexte auf Rechner-, Generator- und Ratgeberseiten ---- */
+.page-prose {
+  margin-top: 3.5rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-ink-700);
+}
+.page-prose--flush { margin-top: 0; }
+.page-prose > * + * { margin-top: 1rem; }
+.page-prose h2 {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--color-ink-900);
+  margin-top: 2.5rem;
+}
+.page-prose > h2:first-child { margin-top: 0; }
+.page-prose h3 { font-size: 1.125rem; font-weight: 600; color: var(--color-ink-900); margin-top: 1.75rem; }
+.page-prose ul { list-style: disc; padding-left: 1.25rem; }
+.page-prose ol { list-style: decimal; padding-left: 1.25rem; }
+.page-prose li + li { margin-top: 0.35rem; }
+
+/* Blog/Prose: auf kleinen Bildschirmen scrollen Tabellen seitlich; Anker nicht unter dem Rand */
+@media (max-width: 640px) { .prose table { display: block; overflow-x: auto; } }
+.prose h2, .prose h3 { scroll-margin-top: 1.5rem; }
+.prose h1, .prose h2 { font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
