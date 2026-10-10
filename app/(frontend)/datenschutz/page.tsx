@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function DatenschutzPage() {
   return (
-    <PageShell title="Datenschutzerklärung" aside={<LegalAside current="/datenschutz" />}>
+    <PageShell adScope="none" title="Datenschutzerklärung" aside={<LegalAside current="/datenschutz" />}>
       <div className="prose prose-slate max-w-none prose-a:text-accent-700">
       <p className="text-sm text-amber-800 bg-amber-100 rounded-lg p-4 mb-6">
         ⚠️ Platzhalter-Struktur nach Art. 13 DSGVO — vor Launch mit den

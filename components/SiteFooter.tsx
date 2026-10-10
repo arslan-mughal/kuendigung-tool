@@ -2,14 +2,17 @@
 
 import { usePathname } from "next/navigation";
 import { DocumentIcon } from "@/components/icons";
+import { AdConsentLink } from "@/components/ads/AdConsentBanner";
 
 interface Props {
   siteName: string;
   tagline: string;
   contactEmail: string;
+  /** Show the "Werbe-Einstellungen" link (ads with consent are active). */
+  adsConsent?: boolean;
 }
 
-export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
+export default function SiteFooter({ siteName, tagline, contactEmail, adsConsent = false }: Props) {
   const pathname = usePathname();
   const locale: "de" | "en" = pathname.startsWith("/en") ? "en" : "de";
 
@@ -108,7 +111,10 @@ export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
       <div className="border-t border-ink-200">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
           <p>© {new Date().getFullYear()} {siteName}</p>
-          <p>Gemacht in Deutschland</p>
+          <p className="flex items-center gap-4">
+            {adsConsent ? <AdConsentLink className="underline hover:text-accent-700" /> : null}
+            <span>Gemacht in Deutschland</span>
+          </p>
         </div>
       </div>
     </footer>

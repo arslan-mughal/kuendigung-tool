@@ -19,6 +19,7 @@ export default async function KontaktPage({
 
   return (
     <PageShell
+      adScope="none"
       title="Kontakt"
       lead="Frage, Fehler gefunden, oder Feedback? Schreiben Sie uns."
       aside={

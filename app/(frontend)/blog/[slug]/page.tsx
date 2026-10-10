@@ -108,6 +108,7 @@ export default async function BlogPostPage({
 
   return (
     <PageShell
+      adScope="blog"
       eyebrow={`Ratgeber · ${formatDateDE(post.createdAt)}`}
       title={post.title}
       lead={post.metaDescription || post.excerpt || undefined}

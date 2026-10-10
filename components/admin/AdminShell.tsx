@@ -33,6 +33,10 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    label: "Wachstum",
+    items: [{ href: "/admin/monetization", label: "Monetarisierung", icon: "dollar" }],
+  },
+  {
     label: "Kommunikation",
     items: [{ href: "/admin/contact", label: "Kontakt-Postfach", icon: "inbox", badge: "unread" }],
   },
@@ -157,30 +161,18 @@ export default function AdminShell({
           {collapsed ? null : (
             <div className="leading-tight">
               <p className="text-sm font-semibold text-white">Admin</p>
-              <p className="text-xs text-ink-400">Content &amp; SEO</p>
+              <p className="text-xs text-ink-300">Content &amp; SEO</p>
             </div>
           )}
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Menü schließen"
-            className="ml-auto rounded-lg p-1.5 text-ink-400 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+            className="ml-auto rounded-lg p-1.5 text-ink-300 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
           >
             <Icon name="x" size={18} />
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setDesktop(!desktopOpen)}
-          aria-label={collapsed ? "Seitenleiste ausklappen" : "Seitenleiste einklappen"}
-          aria-expanded={!collapsed}
-          aria-controls="admin-sidebar"
-          title={`${collapsed ? "Seitenleiste ausklappen" : "Seitenleiste einklappen"} (Strg+B)`}
-          className="absolute -right-3.5 top-[4.25rem] z-50 hidden h-7 w-7 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-600 shadow-md transition-colors hover:bg-accent-600 hover:text-white focus-visible:ring-2 focus-visible:ring-accent-500 lg:flex"
-        >
-          <Icon name={collapsed ? "chevron-right" : "chevron-left"} size={15} />
-        </button>
 
         <nav
           aria-label="Admin-Navigation"
@@ -191,7 +183,7 @@ export default function AdminShell({
               {group.label && collapsed ? (
                 groupIndex > 0 ? <div aria-hidden="true" className="mx-3 mb-3 border-t border-white/10" /> : null
               ) : group.label ? (
-                <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-500">
+                <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-300">
                   {group.label}
                 </p>
               ) : null}
@@ -218,7 +210,7 @@ export default function AdminShell({
                       <Icon
                         name={item.icon}
                         size={18}
-                        className={active ? "text-white" : "text-ink-400 group-hover:text-white"}
+                        className={active ? "text-white" : "text-ink-300 group-hover:text-white"}
                       />
                       {collapsed ? null : <span className="flex-1">{item.label}</span>}
                       {count > 0 && collapsed ? (
@@ -254,7 +246,7 @@ export default function AdminShell({
               collapsed ? "justify-center" : "gap-3 px-3",
             ].join(" ")}
           >
-            <Icon name="external-link" size={18} className="text-ink-400" />
+            <Icon name="external-link" size={18} className="text-ink-300" />
             {collapsed ? null : "Website ansehen"}
             <span className="sr-only">(öffnet in neuem Tab)</span>
           </a>
@@ -275,7 +267,7 @@ export default function AdminShell({
                 <p className="truncate text-sm font-medium text-white" title={userEmail}>
                   {userEmail}
                 </p>
-                <p className="text-xs text-ink-400">Administrator</p>
+                <p className="text-xs text-ink-300">Administrator</p>
               </div>
             )}
             <form action={logoutAction}>
@@ -283,7 +275,7 @@ export default function AdminShell({
                 type="submit"
                 aria-label="Abmelden"
                 title="Abmelden"
-                className="rounded-lg p-2 text-ink-400 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-2 text-ink-300 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <Icon name="log-out" size={18} />
               </button>
@@ -311,14 +303,19 @@ export default function AdminShell({
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-ink-200/80 bg-white/80 px-4 backdrop-blur-md sm:px-6">
           <button
             type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
-            aria-expanded={mobileOpen}
+            onClick={() => (isDesktop ? setDesktop(!desktopOpen) : setMobileOpen((v) => !v))}
+            aria-label={isDesktop ? (collapsed ? "Seitenleiste einblenden" : "Seitenleiste ausblenden") : mobileOpen ? "Menü schließen" : "Menü öffnen"}
+            aria-expanded={isDesktop ? !collapsed : mobileOpen}
             aria-controls="admin-sidebar"
-            className="-ml-2 flex h-10 w-10 lg:hidden items-center justify-center rounded-xl text-ink-700 transition-colors hover:bg-ink-100"
+            title={isDesktop ? `${collapsed ? "Seitenleiste einblenden" : "Seitenleiste ausblenden"} (Strg+B)` : "Menü"}
+            className="group flex h-9 items-center gap-2 rounded-lg border border-ink-200 bg-white px-2.5 text-ink-600 shadow-sm transition-colors hover:border-accent-300 hover:bg-accent-50 hover:text-accent-800 focus-visible:ring-2 focus-visible:ring-accent-500"
           >
-            <Icon name="menu" size={20} />
+            <Icon name="panel-left" size={18} />
+            <kbd className="hidden rounded border border-ink-200 bg-ink-50 px-1.5 py-0.5 font-sans text-[10px] font-medium text-ink-500 group-hover:border-accent-200 lg:inline">
+              Strg B
+            </kbd>
           </button>
+          <span aria-hidden="true" className="hidden h-5 w-px bg-ink-200 sm:block" />
           <div className="flex min-w-0 items-center gap-2 text-sm">
             <span className="text-ink-400">Admin</span>
             {currentItem && currentItem.href !== "/admin" ? (

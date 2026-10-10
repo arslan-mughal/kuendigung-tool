@@ -570,7 +570,7 @@ export default function PostEditor({ initial }: { initial: PostEditorInitial | n
     <form ref={formRef} action={formAction} noValidate>
       <input type="hidden" name="id" value={id} />
 
-      <div className="sticky top-0 z-20 -mx-4 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-ink-200 bg-white/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className="sticky top-16 z-10 -mx-4 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-ink-200 bg-white/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <div className="flex items-center gap-3">
           <Badge tone={published ? "green" : "amber"} dot>
             {published ? "Veröffentlicht" : "Entwurf"}
@@ -673,7 +673,7 @@ export default function PostEditor({ initial }: { initial: PostEditorInitial | n
           />
         </div>
 
-        <aside className="min-w-0 xl:sticky xl:top-20">
+        <aside className="min-w-0 xl:sticky xl:top-36">
           <Card>
             <PillTabs
               label="Beitragseinstellungen"

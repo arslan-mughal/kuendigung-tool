@@ -185,3 +185,27 @@ model StaticPageSetting {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }
+
+/// Google AdSense: global switches (singleton row).
+model AdSettings {
+  id              String   @id @default("singleton")
+  enabled         Boolean  @default(false)
+  /// ca-pub-1234567890123456
+  publisherId     String   @default("")
+  /// true = ads only load after the visitor accepted (built-in consent banner).
+  consentRequired Boolean  @default(true)
+  /// Extra lines appended to /ads.txt (other ad networks).
+  adsTxtExtra     String   @default("")
+  updatedAt       DateTime @updatedAt
+}
+
+/// One ad position on the public site (keys are defined in lib/ads.ts).
+model AdPlacement {
+  key       String   @id
+  enabled   Boolean  @default(false)
+  /// AdSense ad unit id (data-ad-slot), digits only.
+  slotId    String   @default("")
+  /// auto | horizontal | rectangle | vertical
+  format    String   @default("auto")
+  updatedAt DateTime @updatedAt
+}

@@ -33,6 +33,7 @@ export default async function BlogListPage() {
 
   return (
     <PageShell
+      adScope="blog"
       eyebrow="Ratgeber"
       title="Ratgeber-Blog"
       lead="Verständliche Erklärungen zu Kündigungsfristen, Formvorschriften und Mustern, jeweils mit Rechtsgrundlage."

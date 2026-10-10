@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function ImpressumPage() {
   return (
-    <PageShell title="Impressum" aside={<LegalAside current="/impressum" />}>
+    <PageShell adScope="none" title="Impressum" aside={<LegalAside current="/impressum" />}>
       <div className="prose prose-slate max-w-none prose-a:text-accent-700">
       <p className="text-sm text-amber-800 bg-amber-100 rounded-lg p-4 mb-6">
         ⚠️ Platzhalter — vor dem Launch mit den echten Angaben ersetzen. Ein

@@ -7,9 +7,9 @@
   --color-ink-100: #eeeeea;
   --color-ink-200: #dedcd4;
   --color-ink-300: #c2c0b5;
-  --color-ink-400: #98988a;
-  --color-ink-500: #6f7166;
-  --color-ink-600: #52564a;
+  --color-ink-400: #666859; /* AA: 4.9:1 on paper-dark, 5.7:1 on white */
+  --color-ink-500: #565950; /* AA: 6.1:1 on paper-dark */
+  --color-ink-600: #464a3f;
   --color-ink-700: #3d4137;
   --color-ink-800: #262b23;
   --color-ink-900: #171b15;
