@@ -18,17 +18,63 @@ const siloRedirects: ReadonlyArray<readonly [string, string]> = [
   // Wohnen
   ["/mietkuendigungsfristrechner", "/wohnen/mietkuendigung-rechner"],
   ["/mietkuendigungsschreiben-generator", "/wohnen/mietkuendigung-generator"],
-  ["/gewerbemietkuendigungsfrist-rechner", "/wohnen/gewerbemietvertrag-kuendigen"],
   ["/mietkuendigung-muster", "/wohnen/mietkuendigung-muster"],
+  // Gewerbe (aus /wohnen ausgegliedert)
+  ["/gewerbemietkuendigungsfrist-rechner", "/gewerbe/gewerbemietkuendigungsfrist-rechner"],
+  ["/wohnen/gewerbemietvertrag-kuendigen", "/gewerbe/gewerbemietkuendigungsfrist-rechner"],
 ];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Don't advertise the framework in the Server/X-Powered-By header.
+  poweredByHeader: false,
 
   async headers() {
-    // The admin area is private: never cached by browsers/proxies, never
-    // framed (clickjacking), never indexed, no referrer leakage.
+    // Global security headers for the public site. The frontend loads
+    // scripts only from Google (Analytics via gtag + AdSense), so the CSP
+    // cannot be script-src 'self' alone; 'unsafe-inline' is required for
+    // the inline GA init snippet and AdSense's injected styles. Ad slots
+    // load iframes from Google's ad domains (frame-src).
+    const globalCsp = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net",
+      "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net",
+      "font-src 'self'",
+      "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+      "upgrade-insecure-requests",
+    ].join("; ");
     return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: globalCsp },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value:
+              "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()",
+          },
+          // No `preload`: we cannot verify every subdomain is HTTPS-only.
+          // Submit to hstspreload.org only after confirming that.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains",
+          },
+        ],
+      },
+      // The admin area is private: never cached by browsers/proxies, never
+      // framed (clickjacking), never indexed, no referrer leakage.
+      // Listed after the global block so its stricter Referrer-Policy and
+      // Cache-Control win for /admin/* (Next.js merges matching rules,
+      // later entries override earlier ones for the same header key).
       {
         source: "/admin/:path*",
         headers: [

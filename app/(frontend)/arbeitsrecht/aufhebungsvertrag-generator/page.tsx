@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import Link from "next/link";
 import AufhebungsvertragForm from "@/components/AufhebungsvertragForm";
 import FaqSection from "@/components/FaqSection";
 import { siteConfig } from "@/lib/site-config";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/arbeitsrecht/aufhebungsvertrag-generator");
   return buildPageMetadata("/arbeitsrecht/aufhebungsvertrag-generator", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Aufhebungsvertrag erstellen 2026 – Entwurf kostenlos",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Aufhebungsvertrag als Entwurf erstellen: kostenlos online, ohne Anmeldung, PDF sofort. Inklusive Hinweis auf Sperrzeit-Risiko und fehlendes Widerrufsrecht.",
     alternates: { canonical: "/arbeitsrecht/aufhebungsvertrag-generator" },
   });
 }
@@ -49,7 +58,7 @@ export default function AufhebungsvertragGeneratorPage() {
         unterschriftsfertigen Vertrag.
         </>
       }
-      aside={<ToolSidebar current="/arbeitsrecht/aufhebungsvertrag-generator" />}
+      path="/arbeitsrecht/aufhebungsvertrag-generator"
       tool={
       <AufhebungsvertragForm />
       }

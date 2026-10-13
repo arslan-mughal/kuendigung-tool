@@ -5,7 +5,6 @@ import FaqSection from "@/components/FaqSection";
 import ToolCta from "@/components/ToolCta";
 import { siteConfig } from "@/lib/site-config";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 const path = "/wohnen/gewerbemietvertrag-kuendigen";
 
@@ -106,24 +105,25 @@ export default function GewerbemietvertragKuendigungsfristRechnerPage() {
         gesetzlichen Feiertagen bei der 3-Werktage-Regel.
         </>
       }
-      aside={<ToolSidebar current="/wohnen/gewerbemietvertrag-kuendigen" />}
+      path="/wohnen/gewerbemietvertrag-kuendigen"
+      toolLayout="column"
+      tool={<GewerbeMietfristRechnerForm />}
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <GewerbeMietfristRechnerForm />
 
-      <section className="mt-10" aria-labelledby="stichtage-heading">
+      <section className="mb-2" aria-labelledby="stichtage-heading">
         <h2 id="stichtage-heading" className="font-serif text-2xl font-bold text-ink-900 mb-4">
           Quartals-Stichtage im Überblick
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-ink-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-accent-200 bg-white shadow-sm">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">
               Gewerbemietvertrag: spätester Kündigungseingang, Vertragsende und Vorlaufzeit je Quartal
             </caption>
-            <thead className="bg-ink-50 text-ink-900">
+            <thead className="bg-accent-50 text-ink-900">
               <tr>
                 <th scope="col" className="px-4 py-2 font-semibold">
                   Spätester Kündigungseingang (3. Werktag)
@@ -147,7 +147,7 @@ export default function GewerbemietvertragKuendigungsfristRechnerPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-xs text-ink-500">
+        <p className="mt-2 text-sm text-ink-600">
           Geht die Kündigung erst nach dem 3. Werktag zu, verschiebt sich das
           Vertragsende um ein Quartal — bis zu ca. 9 Monate Vorlauf
           (Beispiel: Zugang am 15. Januar → Vertragsende 30. September).

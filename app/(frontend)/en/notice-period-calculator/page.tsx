@@ -4,7 +4,6 @@ import NoticePeriodCalculatorForm from "@/components/en/NoticePeriodCalculatorFo
 import FaqSection from "@/components/FaqSection";
 import { siteConfig } from "@/lib/site-config";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/en/notice-period-calculator", {
@@ -58,13 +57,14 @@ export default function NoticePeriodCalculatorPage() {
         apprenticeship, or an immediate termination.
         </>
       }
-      aside={<ToolSidebar current="/en/notice-period-calculator" lang="en" />}
+      path="/en/notice-period-calculator"
+      toolLayout="column"
+      tool={<NoticePeriodCalculatorForm />}
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <NoticePeriodCalculatorForm />
 
       <div className="page-prose">
         <h2 className="text-lg font-semibold text-ink-900">

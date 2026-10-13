@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import FaqSection from "@/components/FaqSection";
 import ToolCta from "@/components/ToolCta";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/fristlose-kuendigung");
   return buildPageMetadata("/fristlose-kuendigung", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Fristlose Kündigung 2026 – wichtiger Grund & Frist",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Fristlose Kündigung als Arbeitnehmer: wichtiger Grund, 2-Wochen-Ausschlussfrist nach § 626 BGB und Risiken erklärt. Ratgeber mit Muster – kostenlos.",
     alternates: { canonical: "/fristlose-kuendigung" },
   });
 }
@@ -45,7 +54,7 @@ export default function FristloseKuendigungPage() {
         rechtlich riskant, wenn der Grund im Nachhinein nicht standhält.
         </>
       }
-      aside={<ToolSidebar current="/fristlose-kuendigung" />}
+      path="/fristlose-kuendigung"
     >
       <div className="page-prose page-prose--flush">
       <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">

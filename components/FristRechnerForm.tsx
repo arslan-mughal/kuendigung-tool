@@ -10,6 +10,19 @@ import {
 } from "@/lib/kuendigungsfrist";
 import { formatDateISO, parseISODate, todayISO } from "@/lib/date-de";
 import DateInputDE from "@/components/DateInputDE";
+import {
+  CheckRow,
+  Callout,
+  Field,
+  LocalNote,
+  NextStepLink,
+  RadioCards,
+  ResultMeta,
+  ResultPanel,
+  ToolCard,
+  inputClass,
+  primaryButtonClass,
+} from "@/components/tool/form";
 
 
 export interface FristRechnerValues {
@@ -70,170 +83,135 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
 
   return (
     <div className="space-y-6">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          setSubmitted(true);
-        }}
-        className="space-y-4 bg-white rounded-xl border border-ink-200 p-6"
+      <ToolCard
+        step={1}
+        title="Ihre Angaben"
+        description="Nur die Felder, die für Ihre Kündigungsart nötig sind."
       >
-        <div>
-          <label className="block text-sm font-medium text-ink-700 mb-1">
-            Art der Kündigung
-          </label>
-          <div className="flex flex-wrap gap-4">
-            {(["ordentlich", "fristlos"] as const).map((art) => (
-              <label key={art} className="flex items-center gap-2 text-sm text-ink-700">
-                <input
-                  type="radio"
-                  name="kuendigungsart"
-                  checked={values.kuendigungsart === art}
-                  onChange={() => setValues((v) => ({ ...v, kuendigungsart: art }))}
-                />
-                {art === "ordentlich" ? "Ordentlich (regulär)" : "Fristlos (aus wichtigem Grund)"}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {!istFristlos && (
-          <>
-            <div>
-              <label htmlFor="frist-beginn" className="block text-sm font-medium text-ink-700 mb-1">
-                Beschäftigt seit
-              </label>
-              <DateInputDE
-                id="frist-beginn"
-                required
-                value={values.beschaeftigungsbeginn}
-                onChange={(iso) => setValues((v) => ({ ...v, beschaeftigungsbeginn: iso }))}
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-ink-700 mb-1">
-                Vertragsart
-              </label>
-              <div className="flex flex-wrap gap-4">
-                {(Object.keys(vertragsartLabels) as Vertragsart[]).map((art) => (
-                  <label key={art} className="flex items-center gap-2 text-sm text-ink-700">
-                    <input
-                      type="radio"
-                      name="vertragsart"
-                      checked={values.vertragsart === art}
-                      onChange={() => setValues((v) => ({ ...v, vertragsart: art }))}
-                    />
-                    {vertragsartLabels[art]}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <label className="flex items-center gap-2 text-sm text-ink-700">
-              <input
-                type="checkbox"
-                checked={values.inProbezeit}
-                onChange={(e) =>
-                  setValues((v) => ({ ...v, inProbezeit: e.target.checked }))
-                }
-              />
-              {values.vertragsart === "ausbildung"
-                ? "Ich befinde mich noch in der Probezeit der Ausbildung"
-                : "Ich befinde mich noch in der vereinbarten Probezeit"}
-            </label>
-
-            {values.vertragsart !== "ausbildung" && (
-              <label className="flex items-center gap-2 text-sm text-ink-700">
-                <input
-                  type="checkbox"
-                  checked={values.tarifvertrag}
-                  onChange={(e) =>
-                    setValues((v) => ({ ...v, tarifvertrag: e.target.checked }))
-                  }
-                />
-                Für mein Arbeitsverhältnis gilt ein Tarifvertrag
-              </label>
-            )}
-          </>
-        )}
-
-        {istFristlos && (
-          <div>
-            <label htmlFor="frist-kenntnis" className="block text-sm font-medium text-ink-700 mb-1">
-              Wann haben Sie vom wichtigen Grund erfahren? (optional)
-            </label>
-            <DateInputDE
-              id="frist-kenntnis"
-              value={values.kenntnisDatum}
-              onChange={(iso) => setValues((v) => ({ ...v, kenntnisDatum: iso }))}
-            />
-            <p className="mt-1 text-xs text-ink-500">
-              Wichtig für die 2-Wochen-Frist nach § 626 Abs. 2 BGB. Leer lassen,
-              wenn nicht relevant.
-            </p>
-          </div>
-        )}
-
-        <div>
-          <label htmlFor="frist-datum" className="block text-sm font-medium text-ink-700 mb-1">
-            {istFristlos ? "Datum der Kündigung" : "Geplantes Kündigungsdatum (Zugang beim Arbeitgeber)"}
-          </label>
-          <DateInputDE
-            id="frist-datum"
-            required
-            value={values.kuendigungsDatum}
-            onChange={(iso) => setValues((v) => ({ ...v, kuendigungsDatum: iso }))}
-          />
-          {!istFristlos && (
-            <p className="mt-1 text-xs text-ink-500">
-              Gemeint ist das Datum, an dem der Arbeitgeber die Kündigung erhält
-              — nicht das Datum, an dem Sie sie schreiben oder abschicken.
-            </p>
-          )}
-        </div>
-
-        <button
-          type="submit"
-          className="w-full rounded-lg bg-accent-600 px-4 py-2.5 font-medium text-white hover:bg-accent-700"
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSubmitted(true);
+          }}
+          className="space-y-5"
         >
-          Kündigungsfrist berechnen
-        </button>
-      </form>
+          <RadioCards
+            name="kuendigungsart"
+            legend="Art der Kündigung"
+            value={values.kuendigungsart}
+            onChange={(art) => setValues((v) => ({ ...v, kuendigungsart: art }))}
+            options={[
+              { value: "ordentlich", label: "Ordentlich (regulär)", hint: "mit gesetzlicher Frist" },
+              { value: "fristlos", label: "Fristlos (aus wichtigem Grund)", hint: "mit sofortiger Wirkung" },
+            ]}
+          />
+
+          {!istFristlos && (
+            <>
+              <Field label="Beschäftigt seit" htmlFor="frist-beginn">
+                <DateInputDE
+                  id="frist-beginn"
+                  required
+                  className={inputClass}
+                  value={values.beschaeftigungsbeginn}
+                  onChange={(iso) => setValues((v) => ({ ...v, beschaeftigungsbeginn: iso }))}
+                />
+              </Field>
+
+              <RadioCards
+                name="vertragsart"
+                legend="Vertragsart"
+                columns={3}
+                value={values.vertragsart}
+                onChange={(art) => setValues((v) => ({ ...v, vertragsart: art }))}
+                options={(Object.keys(vertragsartLabels) as Vertragsart[]).map((art) => ({
+                  value: art,
+                  label: vertragsartLabels[art],
+                }))}
+              />
+
+              <div className="space-y-2.5">
+                <CheckRow
+                  checked={values.inProbezeit}
+                  onChange={(checked) => setValues((v) => ({ ...v, inProbezeit: checked }))}
+                >
+                  {values.vertragsart === "ausbildung"
+                    ? "Ich befinde mich noch in der Probezeit der Ausbildung"
+                    : "Ich befinde mich noch in der vereinbarten Probezeit"}
+                </CheckRow>
+
+                {values.vertragsart !== "ausbildung" && (
+                  <CheckRow
+                    checked={values.tarifvertrag}
+                    onChange={(checked) => setValues((v) => ({ ...v, tarifvertrag: checked }))}
+                  >
+                    Für mein Arbeitsverhältnis gilt ein Tarifvertrag
+                  </CheckRow>
+                )}
+              </div>
+            </>
+          )}
+
+          {istFristlos && (
+            <Field
+              label="Wann haben Sie vom wichtigen Grund erfahren?"
+              htmlFor="frist-kenntnis"
+              optional
+              hint="Wichtig für die 2-Wochen-Frist nach § 626 Abs. 2 BGB. Leer lassen, wenn nicht relevant."
+            >
+              <DateInputDE
+                id="frist-kenntnis"
+                className={inputClass}
+                value={values.kenntnisDatum}
+                onChange={(iso) => setValues((v) => ({ ...v, kenntnisDatum: iso }))}
+              />
+            </Field>
+          )}
+
+          <Field
+            label={istFristlos ? "Datum der Kündigung" : "Geplantes Kündigungsdatum (Zugang beim Arbeitgeber)"}
+            htmlFor="frist-datum"
+            hint={
+              istFristlos
+                ? undefined
+                : "Gemeint ist das Datum, an dem der Arbeitgeber die Kündigung erhält — nicht das Datum, an dem Sie sie schreiben oder abschicken."
+            }
+          >
+            <DateInputDE
+              id="frist-datum"
+              required
+              className={inputClass}
+              value={values.kuendigungsDatum}
+              onChange={(iso) => setValues((v) => ({ ...v, kuendigungsDatum: iso }))}
+            />
+          </Field>
+
+          <button type="submit" className={primaryButtonClass("arbeit")}>
+            Kündigungsfrist berechnen
+          </button>
+          <LocalNote />
+        </form>
+      </ToolCard>
 
       {result && (
-        <div className="rounded-xl border border-accent-200 bg-accent-50 p-6 space-y-3">
-          {result.berechenbar ? (
-            <>
-              <p className="text-sm text-ink-600">
-                {istFristlos ? "Wirksam ab" : "Frühestmöglicher Termin"}
-              </p>
-              <p className="text-3xl font-semibold text-accent-900">
-                {formatDateDE(result.fruehesterTermin!)}
-              </p>
-            </>
-          ) : (
-            <p className="text-lg font-semibold text-amber-900">
-              Automatische Berechnung nicht möglich
-            </p>
-          )}
-          <p className="text-sm text-ink-700">{result.fristText}</p>
-          <p className="text-xs text-ink-500">
-            Rechtsgrundlage: {result.rechtsgrundlage}
-          </p>
-          {result.hinweis && (
-            <p className="text-xs text-amber-800 bg-amber-100 rounded-lg p-3">
-              {result.hinweis}
-            </p>
-          )}
+        <ResultPanel
+          group="arbeit"
+          label={result.berechenbar ? (istFristlos ? "Wirksam ab" : "Frühestmöglicher Termin") : "Ergebnis"}
+          value={
+            result.berechenbar ? formatDateDE(result.fruehesterTermin!) : "Automatische Berechnung nicht möglich"
+          }
+        >
+          <ResultMeta>{result.fristText}</ResultMeta>
+          <p className="text-sm text-ink-600">Rechtsgrundlage: {result.rechtsgrundlage}</p>
+          {result.hinweis && <Callout tone="warning">{result.hinweis}</Callout>}
           {result.berechenbar && !hideCallToAction && (
-            <a
+            <NextStepLink
               href={`/arbeitsrecht/kuendigungsschreiben-generator?beschaeftigungsbeginn=${values.beschaeftigungsbeginn}&kuendigungstermin=${formatDateISO(result.fruehesterTermin!)}&kuendigungsart=${values.kuendigungsart}`}
-              className="inline-block mt-2 rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
             >
               Weiter zum Kündigungsschreiben
-            </a>
+            </NextStepLink>
           )}
-        </div>
+        </ResultPanel>
       )}
     </div>
   );

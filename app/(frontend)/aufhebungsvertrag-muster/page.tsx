@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import FaqSection from "@/components/FaqSection";
 import ToolCta from "@/components/ToolCta";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/aufhebungsvertrag-muster");
   return buildPageMetadata("/aufhebungsvertrag-muster", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Aufhebungsvertrag Muster 2026 – Sperrzeit erklärt",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Aufhebungsvertrag Muster: Inhalte, Sperrzeit-Risiko beim Arbeitslosengeld und fehlendes Widerrufsrecht erklärt. Ratgeber für Arbeitnehmer – kostenlos.",
     alternates: { canonical: "/aufhebungsvertrag-muster" },
   });
 }
@@ -45,7 +54,7 @@ export default function AufhebungsvertragMusterPage() {
         einen Haken, den viele erst zu spät bemerken.
         </>
       }
-      aside={<ToolSidebar current="/aufhebungsvertrag-muster" />}
+      path="/aufhebungsvertrag-muster"
     >
       <div className="page-prose page-prose--flush">
       <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">

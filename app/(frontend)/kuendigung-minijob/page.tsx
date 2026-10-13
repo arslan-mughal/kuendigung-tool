@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import FaqSection from "@/components/FaqSection";
 import ToolCta from "@/components/ToolCta";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/kuendigung-minijob");
   return buildPageMetadata("/kuendigung-minijob", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Kündigungsfrist Minijob 2026 – was wirklich gilt",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Kündigungsfrist beim Minijob: Welche Fristen wirklich gelten und ob es Sonderregeln gibt. Ratgeber 2026 für geringfügig Beschäftigte – kostenlos erklärt.",
     alternates: { canonical: "/kuendigung-minijob" },
   });
 }
@@ -40,7 +49,7 @@ export default function KuendigungMinijobPage() {
         nicht.
         </>
       }
-      aside={<ToolSidebar current="/kuendigung-minijob" />}
+      path="/kuendigung-minijob"
     >
       <div className="page-prose page-prose--flush">
       <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">

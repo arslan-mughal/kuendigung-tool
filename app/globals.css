@@ -27,6 +27,16 @@
 
   --color-paper: #f7f6f2;
   --color-paper-dark: #efeee7;
+
+  /* Signal colours: only for hints and errors (Callout, form errors), never for sections.
+     AA: warn-900 on warn-50 10.4:1, danger-900 on danger-50 13.2:1, danger-700 on danger-50 6.6:1 */
+  --color-warn-50: #fbf3df;
+  --color-warn-300: #e3c26a;
+  --color-warn-900: #4a3607;
+  --color-danger-50: #fbeeea;
+  --color-danger-300: #e3a99b;
+  --color-danger-700: #9a2f1b;
+  --color-danger-900: #4a150b;
 }
 
 body {
@@ -74,6 +84,21 @@ textarea:focus-visible {
 .page-prose ul { list-style: disc; padding-left: 1.25rem; }
 .page-prose ol { list-style: decimal; padding-left: 1.25rem; }
 .page-prose li + li { margin-top: 0.35rem; }
+.page-prose ul > li::marker, .page-prose ol > li::marker { color: var(--color-accent-600); }
+.page-prose strong { color: var(--color-ink-900); font-weight: 600; }
+.page-prose a:not([class]) { color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 2px; }
+.page-prose a:not([class]):hover { color: var(--color-accent-900); }
+.page-prose blockquote {
+  border-left: 4px solid var(--color-accent-400);
+  background: #fff;
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.9rem 1.1rem;
+  color: var(--color-ink-800);
+}
+.page-prose table { width: 100%; font-size: 0.9rem; border-collapse: collapse; }
+.page-prose th, .page-prose td { border-bottom: 1px solid var(--color-ink-200); padding: 0.55rem 0.75rem; text-align: left; }
+.page-prose th { background: var(--color-ink-50); color: var(--color-ink-900); font-weight: 600; }
+.page-prose h2, .page-prose h3 { scroll-margin-top: 1.5rem; }
 
 /* Blog/Prose: auf kleinen Bildschirmen scrollen Tabellen seitlich; Anker nicht unter dem Rand */
 @media (max-width: 640px) { .prose table { display: block; overflow-x: auto; } }
@@ -81,3 +106,9 @@ textarea:focus-visible {
 .prose h1, .prose h2 { font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif; }
 html { scroll-behavior: auto; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Horizontal scroller without visible scrollbar (chips on mobile) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}

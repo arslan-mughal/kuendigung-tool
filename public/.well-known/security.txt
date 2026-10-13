@@ -1,0 +1,5 @@
+# https://securitytxt.org/
+# Placeholder address — replace with the real security contact before launch.
+Contact: mailto:security@meinkuendigungsschreiben.de
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: de, en

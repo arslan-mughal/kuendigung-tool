@@ -5,16 +5,25 @@ import dynamic from "next/dynamic";
 import type { AufhebungsvertragData } from "@/lib/pdf/AufhebungsvertragDocument";
 import { parseISODate, todayISO } from "@/lib/date-de";
 import DateInputDE from "@/components/DateInputDE";
+import {
+  Callout,
+  CheckRow,
+  DownloadPanel,
+  Field,
+  FieldGroup,
+  LocalNote,
+  PaperPreview,
+  PdfLoading,
+  Placeholder,
+  inputClass,
+} from "@/components/tool/form";
+import { ClockIcon, DocumentIcon, ScaleIcon } from "@/components/icons";
 
 const AufhebungsvertragPdfButton = dynamic(
   () => import("@/components/pdf/AufhebungsvertragPdfButton"),
   {
     ssr: false,
-    loading: () => (
-      <p className="text-center text-sm text-ink-500 py-3">
-        PDF-Modul wird geladen…
-      </p>
-    ),
+    loading: () => <PdfLoading />,
   }
 );
 
@@ -42,6 +51,15 @@ export default function AufhebungsvertragForm() {
     parseISODate(form.datum) &&
     form.ort;
 
+  const requiredChecks = [
+    form.arbeitgeberName,
+    form.arbeitnehmerName,
+    parseISODate(form.beendigungsdatum),
+    parseISODate(form.datum),
+    form.ort,
+  ];
+  const filledCount = requiredChecks.filter(Boolean).length;
+
   const data: AufhebungsvertragData = {
     arbeitgeberName: form.arbeitgeberName,
     arbeitgeberAdresse: form.arbeitgeberAdresse,
@@ -57,158 +75,94 @@ export default function AufhebungsvertragForm() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-red-200 bg-red-50 p-4 space-y-2 text-sm text-red-900">
-        <p className="font-semibold">Bevor Sie unterschreiben:</p>
-        <p>
-          <strong>Sperrzeit-Risiko:</strong> Ein Aufhebungsvertrag kann bei
-          der Agentur für Arbeit zu einer Sperrzeit beim Arbeitslosengeld von
-          bis zu 12 Wochen führen (§ 159 SGB III), wenn kein wichtiger Grund
-          für die einvernehmliche Beendigung vorliegt.
-        </p>
-        <p>
-          <strong>Kein automatisches Widerrufsrecht:</strong> Anders als bei
-          Verbraucherverträgen gibt es für einen einmal unterschriebenen
-          Aufhebungsvertrag grundsätzlich keine gesetzliche 14-tägige
-          Bedenkzeit. Prüfen Sie den Entwurf sorgfältig, bevor Sie
-          unterschreiben.
-        </p>
-        <p>
-          Lassen Sie sich vor der Unterschrift von der Agentur für Arbeit zur
-          Sperrzeit-Frage und im Zweifel anwaltlich beraten.
-        </p>
-      </div>
+      <Callout tone="danger" title="Bevor Sie unterschreiben:">
+        <div className="space-y-2">
+          <p>
+            <strong>Sperrzeit-Risiko:</strong> Ein Aufhebungsvertrag kann bei der Agentur für Arbeit zu einer Sperrzeit
+            beim Arbeitslosengeld von bis zu 12 Wochen führen (§ 159 SGB III), wenn kein wichtiger Grund für die
+            einvernehmliche Beendigung vorliegt.
+          </p>
+          <p>
+            <strong>Kein automatisches Widerrufsrecht:</strong> Anders als bei Verbraucherverträgen gibt es für einen
+            einmal unterschriebenen Aufhebungsvertrag grundsätzlich keine gesetzliche 14-tägige Bedenkzeit. Prüfen Sie
+            den Entwurf sorgfältig, bevor Sie unterschreiben.
+          </p>
+          <p>
+            Lassen Sie sich vor der Unterschrift von der Agentur für Arbeit zur Sperrzeit-Frage und im Zweifel
+            anwaltlich beraten.
+          </p>
+        </div>
+      </Callout>
 
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-10">
-        <form className="space-y-4 bg-white rounded-xl border border-ink-200 p-6">
-          <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-ink-900 mb-1">
-              Arbeitgeber
-            </legend>
-            <input
-              placeholder="Firmenname"
-              value={form.arbeitgeberName}
-              onChange={(e) => update("arbeitgeberName", e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-            <input
-              placeholder="Adresse"
-              value={form.arbeitgeberAdresse}
-              onChange={(e) => update("arbeitgeberAdresse", e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-          </fieldset>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
+        <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+          <FieldGroup legend="Arbeitgeber" description="Vertragspartei 1." icon={<DocumentIcon size={18} className="text-current" />}>
+            <Field label="Firmenname" htmlFor="av-agname">
+              <input id="av-agname" value={form.arbeitgeberName} onChange={(e) => update("arbeitgeberName", e.target.value)} className={inputClass} />
+            </Field>
+            <Field label="Adresse" htmlFor="av-agadresse" optional>
+              <input id="av-agadresse" value={form.arbeitgeberAdresse} onChange={(e) => update("arbeitgeberAdresse", e.target.value)} className={inputClass} />
+            </Field>
+          </FieldGroup>
 
-          <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-ink-900 mb-1">
-              Arbeitnehmer
-            </legend>
-            <input
-              placeholder="Vor- und Nachname"
-              value={form.arbeitnehmerName}
-              onChange={(e) => update("arbeitnehmerName", e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-            <input
-              placeholder="Adresse"
-              value={form.arbeitnehmerAdresse}
-              onChange={(e) => update("arbeitnehmerAdresse", e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-          </fieldset>
+          <FieldGroup legend="Arbeitnehmer" description="Vertragspartei 2." icon={<ScaleIcon size={18} className="text-current" />}>
+            <Field label="Vor- und Nachname" htmlFor="av-anname">
+              <input id="av-anname" autoComplete="name" value={form.arbeitnehmerName} onChange={(e) => update("arbeitnehmerName", e.target.value)} className={inputClass} />
+            </Field>
+            <Field label="Adresse" htmlFor="av-anadresse" optional>
+              <input id="av-anadresse" autoComplete="street-address" value={form.arbeitnehmerAdresse} onChange={(e) => update("arbeitnehmerAdresse", e.target.value)} className={inputClass} />
+            </Field>
+          </FieldGroup>
 
-          <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-ink-900 mb-1">
-              Vertragsdetails
-            </legend>
-            <div>
-              <label htmlFor="aufhebung-ende" className="block text-xs text-ink-600 mb-1">
-                Beendigungsdatum (TT.MM.JJJJ)
-              </label>
-              <DateInputDE
-                id="aufhebung-ende"
-                value={form.beendigungsdatum}
-                onChange={(iso) => update("beendigungsdatum", iso)}
-                className="w-full rounded-lg border border-ink-300 px-3 py-2"
-              />
+          <FieldGroup legend="Vertragsdetails" description="Beendigung, Abfindung und Nebenabreden." icon={<ClockIcon size={18} className="text-current" />}>
+            <Field label="Beendigungsdatum (TT.MM.JJJJ)" htmlFor="aufhebung-ende">
+              <DateInputDE id="aufhebung-ende" value={form.beendigungsdatum} onChange={(iso) => update("beendigungsdatum", iso)} className={inputClass} />
+            </Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Ort (für Unterschrift)" htmlFor="av-ort">
+                <input id="av-ort" value={form.ort} onChange={(e) => update("ort", e.target.value)} className={inputClass} />
+              </Field>
+              <Field label="Datum der Unterschrift" htmlFor="av-datum">
+                <DateInputDE id="av-datum" value={form.datum} onChange={(iso) => update("datum", iso)} className={inputClass} />
+              </Field>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input
-                placeholder="Ort (für Unterschrift)"
-                value={form.ort}
-                onChange={(e) => update("ort", e.target.value)}
-                className="rounded-lg border border-ink-300 px-3 py-2"
-              />
-              <div>
-                <DateInputDE
-                  aria-label="Datum der Unterschrift"
-                  value={form.datum}
-                  onChange={(iso) => update("datum", iso)}
-                  className="w-full rounded-lg border border-ink-300 px-3 py-2"
-                />
-              </div>
+            <Field label="Abfindung in EUR" htmlFor="av-abfindung" optional>
+              <input id="av-abfindung" inputMode="decimal" placeholder="z. B. 8.000" value={form.abfindungBetrag} onChange={(e) => update("abfindungBetrag", e.target.value)} className={inputClass} />
+            </Field>
+            <div className="space-y-2.5">
+              <CheckRow checked={form.freistellung} onChange={(c) => update("freistellung", c)}>
+                Unwiderrufliche Freistellung bis Beendigungsdatum
+              </CheckRow>
+              <CheckRow checked={form.zeugnisGewuenscht} onChange={(c) => update("zeugnisGewuenscht", c)}>
+                Wohlwollendes qualifiziertes Arbeitszeugnis vereinbaren
+              </CheckRow>
             </div>
-            <div>
-              <label className="block text-xs text-ink-600 mb-1">
-                Abfindung in EUR (optional)
-              </label>
-              <input
-                placeholder="z. B. 8.000"
-                value={form.abfindungBetrag}
-                onChange={(e) => update("abfindungBetrag", e.target.value)}
-                className="w-full rounded-lg border border-ink-300 px-3 py-2"
-              />
-            </div>
-            <label className="flex items-center gap-2 text-sm text-ink-700">
-              <input
-                type="checkbox"
-                checked={form.freistellung}
-                onChange={(e) => update("freistellung", e.target.checked)}
-              />
-              Unwiderrufliche Freistellung bis Beendigungsdatum
-            </label>
-            <label className="flex items-center gap-2 text-sm text-ink-700">
-              <input
-                type="checkbox"
-                checked={form.zeugnisGewuenscht}
-                onChange={(e) => update("zeugnisGewuenscht", e.target.checked)}
-              />
-              Wohlwollendes qualifiziertes Arbeitszeugnis vereinbaren
-            </label>
-          </fieldset>
+          </FieldGroup>
         </form>
 
-        <div className="space-y-4 lg:sticky lg:top-6">
-          <div className="rounded-xl border border-ink-200 bg-white p-6 text-sm text-ink-600 min-h-[200px]">
-            <p className="font-medium text-ink-900 mb-2">Vorschau</p>
-            <p>Aufhebungsvertrag zwischen</p>
-            <p className="font-medium">{data.arbeitgeberName || "[Arbeitgeber]"}</p>
-            <p className="mb-2">und</p>
-            <p className="font-medium mb-2">
-              {data.arbeitnehmerName || "[Arbeitnehmer]"}
-            </p>
+        <div className="space-y-5 lg:sticky lg:top-6">
+          <PaperPreview>
+            <p className="mb-3 text-center text-base font-bold text-ink-900">Aufhebungsvertrag</p>
+            <p>zwischen</p>
+            <p className="font-semibold">{data.arbeitgeberName || <Placeholder>[Arbeitgeber]</Placeholder>}</p>
+            <p className="my-1">und</p>
+            <p className="mb-3 font-semibold">{data.arbeitnehmerName || <Placeholder>[Arbeitnehmer]</Placeholder>}</p>
             <p>
               Beendigung zum:{" "}
-              {data.beendigungsdatum
-                ? data.beendigungsdatum.toLocaleDateString("de-DE")
-                : "[Datum]"}
+              {data.beendigungsdatum ? data.beendigungsdatum.toLocaleDateString("de-DE") : <Placeholder>[Datum]</Placeholder>}
             </p>
             {data.abfindungBetrag && <p>Abfindung: {data.abfindungBetrag} EUR</p>}
-          </div>
+          </PaperPreview>
 
-          {requiredFilled ? (
+          <DownloadPanel
+            ready={Boolean(requiredFilled)}
+            filled={filledCount}
+            total={requiredChecks.length}
+            disclaimer="Dieser Entwurf ist eine unverbindliche Verhandlungsgrundlage, keine Rechtsberatung und kein fertiger, geprüfter Vertrag. Lassen Sie den finalen Text vor Unterschrift prüfen."
+          >
             <AufhebungsvertragPdfButton data={data} />
-          ) : (
-            <p className="text-center text-sm text-ink-500">
-              Bitte füllen Sie alle Pflichtfelder aus, um das PDF
-              herunterzuladen.
-            </p>
-          )}
-
-          <p className="text-xs text-ink-500">
-            Dieser Entwurf ist eine unverbindliche Verhandlungsgrundlage,
-            keine Rechtsberatung und kein fertiger, geprüfter Vertrag. Lassen
-            Sie den finalen Text vor Unterschrift prüfen.
-          </p>
+          </DownloadPanel>
+          <LocalNote />
         </div>
       </div>
     </div>

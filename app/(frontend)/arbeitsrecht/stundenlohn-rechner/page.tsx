@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import StundenlohnRechnerForm from "@/components/StundenlohnRechnerForm";
 import FaqSection from "@/components/FaqSection";
 import { siteConfig } from "@/lib/site-config";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/arbeitsrecht/stundenlohn-rechner");
   return buildPageMetadata("/arbeitsrecht/stundenlohn-rechner", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Stundenlohn berechnen 2026 – kostenlos, ohne Anmeldung",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Monatsgehalt in Stundenlohn umrechnen oder umgekehrt – inklusive Mindestlohn-Vergleich für 2026. Kostenlos, ohne Anmeldung, Ergebnis sofort im Browser.",
     alternates: { canonical: "/arbeitsrecht/stundenlohn-rechner" },
   });
 }
@@ -52,13 +61,14 @@ export default function StundenlohnrechnerPage() {
         Mindestlohn liegen.
         </>
       }
-      aside={<ToolSidebar current="/arbeitsrecht/stundenlohn-rechner" />}
+      path="/arbeitsrecht/stundenlohn-rechner"
+      toolLayout="column"
+      tool={<StundenlohnRechnerForm />}
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <StundenlohnRechnerForm />
 
       <div className="page-prose">
         <h2 className="text-lg font-semibold text-ink-900">

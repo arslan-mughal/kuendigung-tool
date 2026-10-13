@@ -21,16 +21,16 @@ export default function FaqSection({ items }: { items: FaqItem[] }) {
   };
 
   return (
-    <section className="mt-14">
+    <section className="mt-14" aria-labelledby="faq-heading">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
-      <h2 className="font-serif text-2xl font-bold text-ink-900 mb-5">Häufige Fragen</h2>
+      <h2 id="faq-heading" className="font-serif text-2xl font-bold text-ink-900 mb-5">Häufige Fragen</h2>
       <div className="space-y-3">
         {items.map((item) => (
           <details
             key={item.frage}
-            className="group rounded-xl border border-ink-200 bg-white open:border-accent-300 open:shadow-sm"
+            className="group rounded-2xl border border-ink-200 bg-white shadow-sm open:border-accent-300"
           >
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-semibold text-ink-900 marker:content-none hover:bg-accent-50 [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 font-semibold text-ink-900 marker:content-none hover:bg-accent-50 [&::-webkit-details-marker]:hidden">
               <span>{item.frage}</span>
               <span
                 aria-hidden="true"

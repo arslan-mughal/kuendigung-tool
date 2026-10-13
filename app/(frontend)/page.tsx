@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import AdSlot from "@/components/ads/AdSlot";
+import SmartImage from "@/components/SmartImage";
 import FaqSection from "@/components/FaqSection";
 import {
   ArrowRightIcon,
@@ -19,6 +19,7 @@ import {
 import { editorial } from "@/lib/editorial";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import { prisma } from "@/lib/prisma";
 import { siteConfig } from "@/lib/site-config";
 import { tools, type ToolGroup } from "@/lib/tools";
@@ -27,7 +28,16 @@ import { tools, type ToolGroup } from "@/lib/tools";
 export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/");
   return buildPageMetadata("/", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Kündigungsfrist berechnen & Kündigungsschreiben (2026)",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Kündigungsfrist berechnen und Kündigungsschreiben als PDF erstellen: Arbeitsvertrag, Mietwohnung, Gewerbe. 100 % kostenlos, ohne Anmeldung, direkt im Browser.",
     alternates: {
       canonical: "/",
       languages: {
@@ -86,7 +96,7 @@ const fristen = [
     frist: "ca. 6 bis 9 Monate zum Quartalsende; Zugang bis zum 3. Werktag des Quartals",
     basis: "§ 580a Abs. 2 BGB",
     law: `${LAW}/__580a.html`,
-    href: "/wohnen/gewerbemietvertrag-kuendigen",
+    href: "/gewerbe/gewerbemietkuendigungsfrist-rechner",
     label: "Gewerbemietvertrag Kündigungsfrist Rechner",
   },
   {
@@ -178,22 +188,22 @@ const TONES: Record<ToolGroup, Tone> = {
     bar: "bg-accent-600",
   },
   miete: {
-    wrap: "border-blue-200 bg-blue-50",
-    chip: "bg-blue-700 text-white",
-    icon: "bg-blue-100 text-blue-800",
-    card: "hover:border-blue-600",
-    eyebrow: "text-blue-800",
-    link: "text-blue-800 hover:text-blue-900",
-    bar: "bg-blue-600",
+    wrap: "border-ink-200 bg-paper-dark",
+    chip: "bg-accent-700 text-white",
+    icon: "bg-accent-100 text-accent-800",
+    card: "hover:border-accent-600",
+    eyebrow: "text-accent-800",
+    link: "text-accent-800 hover:text-accent-900",
+    bar: "bg-accent-600",
   },
   gehalt: {
-    wrap: "border-amber-200 bg-amber-50",
-    chip: "bg-amber-700 text-white",
-    icon: "bg-amber-100 text-amber-900",
-    card: "hover:border-amber-600",
-    eyebrow: "text-amber-900",
-    link: "text-amber-900 hover:text-amber-950",
-    bar: "bg-amber-600",
+    wrap: "border-accent-200 bg-white",
+    chip: "bg-accent-700 text-white",
+    icon: "bg-accent-100 text-accent-800",
+    card: "hover:border-accent-600",
+    eyebrow: "text-accent-800",
+    link: "text-accent-800 hover:text-accent-900",
+    bar: "bg-accent-600",
   },
 };
 
@@ -217,14 +227,17 @@ function ToolCard({
   return (
     <Link
       href={href}
-      className={`group flex min-h-24 flex-col rounded-2xl border border-ink-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${tone.card} ${
+      className={`group flex min-h-[68px] items-center gap-3 rounded-2xl border border-ink-200 bg-white p-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:grid sm:min-h-24 sm:grid-cols-[auto_1fr] sm:grid-rows-[auto_1fr_auto] sm:items-center sm:gap-x-3 sm:gap-y-0 sm:p-5 ${tone.card} ${
         wide ? "sm:col-span-2" : ""
       }`}
     >
-      <span className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl ${tone.icon}`}>{icon}</span>
-      <span className="mb-1 font-semibold text-ink-900">{title}</span>
-      <span className="text-sm leading-relaxed text-ink-700">{text}</span>
-      <span className={`mt-3 inline-flex items-center gap-1.5 text-sm font-semibold ${tone.link}`}>
+      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:col-start-1 sm:row-start-1 ${tone.icon}`}>{icon}</span>
+      <span className="min-w-0 flex-1 sm:contents">
+        <span className="block font-semibold leading-snug text-ink-900 sm:col-start-2 sm:row-start-1 sm:flex sm:min-h-[2.75rem] sm:items-center">{title}</span>
+        <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-ink-700 sm:col-span-2 sm:row-start-2 sm:mt-2 sm:line-clamp-none sm:self-start sm:leading-relaxed">{text}</span>
+      </span>
+      <ArrowRightIcon size={16} className="shrink-0 text-ink-500 sm:hidden" />
+      <span className={`mt-3 hidden items-center gap-1.5 text-sm font-semibold sm:col-span-2 sm:row-start-3 sm:inline-flex sm:justify-self-start ${tone.link}`}>
         Öffnen
         <ArrowRightIcon size={14} className="transition-transform group-hover:translate-x-0.5" />
       </span>
@@ -269,7 +282,7 @@ function TopicSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`scroll-mt-20 grid gap-8 rounded-3xl border p-5 sm:p-8 lg:grid-cols-[2fr_3fr] lg:gap-10 lg:p-10 ${tone.wrap}`}
+      className={`scroll-mt-20 grid gap-6 rounded-3xl border p-4 sm:gap-8 sm:p-8 lg:grid-cols-[2fr_3fr] lg:gap-10 lg:p-10 ${tone.wrap}`}
     >
       <div>
         <span className={`mb-3 inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${tone.chip}`}>
@@ -280,7 +293,7 @@ function TopicSection({
         </h2>
         <div className="space-y-3 leading-relaxed text-ink-800">{children}</div>
       </div>
-      <div className="grid content-start gap-4 sm:grid-cols-2">{cards}</div>
+      <div className="grid content-start gap-2.5 sm:grid-cols-2 sm:gap-4">{cards}</div>
     </section>
   );
 }
@@ -348,7 +361,7 @@ const quickStart = [
   { href: "/arbeitsrecht/kuendigungsfrist-rechner", title: "Kündigungsfrist berechnen", sub: "Arbeitsvertrag · § 622 BGB", group: "arbeit" as const, icon: <DocumentIcon size={20} className="" /> },
   { href: "/arbeitsrecht/kuendigungsschreiben-generator", title: "Kündigungsschreiben erstellen", sub: "PDF zum Ausdrucken", group: "arbeit" as const, icon: <DocumentIcon size={20} className="" /> },
   { href: "/wohnen/mietkuendigung-rechner", title: "Mietwohnung kündigen", sub: "3-Werktage-Regel · § 573c BGB", group: "miete" as const, icon: <KeyIcon size={20} className="" /> },
-  { href: "/wohnen/gewerbemietvertrag-kuendigen", title: "Gewerbemiete kündigen", sub: "Quartalsfrist · § 580a BGB", group: "miete" as const, icon: <KeyIcon size={20} className="" /> },
+  { href: "/gewerbe/gewerbemietkuendigungsfrist-rechner", title: "Gewerbemiete kündigen", sub: "Quartalsfrist · § 580a BGB", group: "miete" as const, icon: <KeyIcon size={20} className="" /> },
   { href: "/arbeitsrecht/stundenlohn-rechner", title: "Stundenlohn berechnen", sub: "Mit Mindestlohn-Vergleich", group: "gehalt" as const, icon: <CoinIcon size={20} className="" /> },
 ];
 
@@ -410,18 +423,18 @@ export default async function HomePage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-accent-900 via-accent-800 to-accent-700 text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber-400/25 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-blue-400/25 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent-300/20 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-accent-400/20 blur-3xl" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:44px_44px]"
         />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-24 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-28 lg:pt-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-12 sm:pb-24 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-28 lg:pt-20">
           <div>
-            <p className="mb-5 inline-flex flex-wrap items-center gap-x-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium text-accent-100">
-              <ScaleIcon size={16} className="text-amber-300" />
-              Kostenlose Werkzeuge für Kündigungen nach deutschem Recht
+            <p className="mb-5 flex w-full items-start gap-2.5 rounded-2xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-[13px] font-medium leading-snug text-accent-100 sm:inline-flex sm:w-auto sm:items-center sm:rounded-full sm:px-4 sm:py-1.5 sm:text-sm">
+              <ScaleIcon size={16} className="mt-px shrink-0 text-accent-300 sm:mt-0" />
+              <span>Kostenlose Werkzeuge für Kündigungen nach deutschem Recht</span>
             </p>
             <h1 className="mb-5 font-serif text-4xl font-bold leading-[1.1] text-white text-balance sm:text-5xl lg:text-[3.4rem]">
               Kündigungsfrist berechnen und Kündigungsschreiben erstellen
@@ -437,7 +450,7 @@ export default async function HomePage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/arbeitsrecht/kuendigungsfrist-rechner"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 font-semibold text-ink-900 shadow-lg shadow-black/20 transition hover:bg-amber-300"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-paper px-6 py-3 font-semibold text-accent-900 shadow-lg shadow-black/20 transition hover:bg-white"
               >
                 Kündigungsfrist berechnen
                 <ArrowRightIcon size={18} />
@@ -449,11 +462,16 @@ export default async function HomePage() {
                 Kündigungsschreiben erstellen
               </Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-accent-50">
-              {["Kostenlos", "Ohne Registrierung", `${tools.length} Rechner & Generatoren`].map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <CheckIcon size={16} className="text-amber-300" />
-                  {item}
+            <ul className="mt-7 flex flex-wrap gap-x-3 gap-y-1.5 text-[13px] text-accent-50 sm:mt-8 sm:gap-x-6 sm:gap-y-2 sm:text-sm">
+              {[
+                { short: "Kostenlos", long: "Kostenlos" },
+                { short: "Ohne Registrierung", long: "Ohne Registrierung" },
+                { short: `${tools.length} Werkzeuge`, long: `${tools.length} Rechner & Generatoren` },
+              ].map((item) => (
+                <li key={item.long} className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2.5">
+                  <CheckIcon size={14} className="shrink-0 text-accent-300" />
+                  <span className="sm:hidden">{item.short}</span>
+                  <span className="hidden sm:inline">{item.long}</span>
                 </li>
               ))}
             </ul>
@@ -489,51 +507,24 @@ export default async function HomePage() {
       </section>
 
       {/* Trust bar overlapping the hero */}
-      <div className="relative z-10 mx-auto -mt-12 max-w-6xl px-4">
-        <ul className="grid grid-cols-1 gap-3 rounded-2xl border border-ink-200 bg-white p-4 shadow-xl shadow-ink-900/10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative z-10 mx-auto mt-5 max-w-6xl px-4 sm:-mt-12">
+        <ul className="grid grid-cols-2 gap-1 rounded-2xl border border-ink-200 bg-white p-2 shadow-xl shadow-ink-900/10 sm:gap-3 sm:p-4 lg:grid-cols-4">
           {trust.map((item) => (
-            <li key={item.title} className="flex items-start gap-3 p-2">
+            <li key={item.title} className="grid grid-cols-[auto_1fr] content-start items-center gap-x-2.5 p-2.5 sm:gap-x-3 sm:p-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-100 text-accent-800">
                 {item.icon}
               </span>
-              <span>
-                <span className="block font-semibold text-ink-900">{item.title}</span>
-                <span className="block text-sm text-ink-700">{item.text}</span>
-              </span>
+              <span className="flex min-h-[2.75rem] items-center text-[15px] font-semibold leading-snug text-ink-900 sm:text-base">{item.title}</span>
+              <span className="col-span-2 mt-2 block text-[13px] leading-snug text-ink-700 sm:text-sm">{item.text}</span>
             </li>
           ))}
         </ul>
       </div>
 
       <div className="mx-auto max-w-6xl px-4">
-        <AdSlot placement="home-hero-below" />
       </div>
 
-      {/* Anchor navigation */}
-      <nav aria-label="Bereiche dieser Seite" className="mx-auto mt-6 max-w-6xl px-4">
-        <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 text-sm">
-          {[
-            ["#arbeitsvertrag", "Arbeitsvertrag"],
-            ["#wohnen", "Wohnen & Gewerbe"],
-            ["#gehalt", "Gehalt"],
-            ["#fristen", "Fristen im Überblick"],
-            ["#fehler", "Häufige Fehler"],
-            ["#vertrauen", "Quellen & Qualität"],
-            ["#fragen", "Fragen"],
-          ].map(([href, label]) => (
-            <li key={href} className="shrink-0">
-              <a
-                href={href}
-                className="inline-flex min-h-10 items-center rounded-full border border-ink-300 bg-white px-4 font-medium text-ink-800 transition hover:border-accent-600 hover:bg-accent-50 hover:text-accent-900"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:space-y-16 sm:py-16">
+      <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:space-y-16 sm:py-16">
         {/* Arbeitsvertrag */}
         <TopicSection
           id="arbeitsvertrag"
@@ -611,7 +602,7 @@ export default async function HomePage() {
                 tone={TONES.miete}
               />
               <ToolCard
-                href="/wohnen/gewerbemietvertrag-kuendigen"
+                href="/gewerbe/gewerbemietkuendigungsfrist-rechner"
                 title="Gewerbemietvertrag Kündigungsfrist Rechner"
                 text="Laden, Büro, Praxis oder Lager gemietet? Stichtag und Vertragsende nach § 580a BGB berechnen, danach direkt das passende Schreiben erstellen."
                 icon={<KeyIcon size={22} className="" />}
@@ -639,8 +630,6 @@ export default async function HomePage() {
             ]}
           />
         </TopicSection>
-
-        <AdSlot placement="home-mid" />
 
         {/* Gehalt */}
         <TopicSection
@@ -682,18 +671,20 @@ export default async function HomePage() {
             title="In drei Schritten zur fristgerechten Kündigung"
             center
           />
-          <ol className="grid gap-5 md:grid-cols-3">
+          <ol className="grid gap-3 md:grid-cols-3 md:gap-5">
             {[
               { n: "1", title: "Frist berechnen", text: "Datum eingeben, den frühestmöglichen Termin samt Rechtsgrundlage ablesen.", color: "bg-accent-700" },
-              { n: "2", title: "Schreiben erstellen", text: "Daten eintragen, der berechnete Termin wird übernommen. Das PDF entsteht in Ihrem Browser.", color: "bg-blue-700" },
-              { n: "3", title: "Fristgerecht zustellen", text: "Ausdrucken, unterschreiben und mit Zustellnachweis versenden.", color: "bg-amber-700" },
+              { n: "2", title: "Schreiben erstellen", text: "Daten eintragen, der berechnete Termin wird übernommen. Das PDF entsteht in Ihrem Browser.", color: "bg-accent-700" },
+              { n: "3", title: "Fristgerecht zustellen", text: "Ausdrucken, unterschreiben und mit Zustellnachweis versenden.", color: "bg-accent-700" },
             ].map((step) => (
-              <li key={step.n} className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
-                <span className={`mb-4 flex h-11 w-11 items-center justify-center rounded-full font-serif text-xl font-bold text-white ${step.color}`}>
+              <li key={step.n} className="flex gap-4 rounded-2xl border border-ink-200 bg-white p-4 shadow-sm md:grid md:grid-cols-[auto_1fr] md:content-start md:items-center md:gap-x-3 md:p-6">
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-serif text-lg font-bold text-white md:col-start-1 md:row-start-1 md:h-11 md:w-11 md:text-xl ${step.color}`}>
                   {step.n}
                 </span>
-                <h3 className="mb-1 text-lg font-semibold text-ink-900">{step.title}</h3>
-                <p className="leading-relaxed text-ink-700">{step.text}</p>
+                <div className="md:contents">
+                  <h3 className="mb-1 text-lg font-semibold leading-snug text-ink-900 md:col-start-2 md:row-start-1 md:mb-0">{step.title}</h3>
+                  <p className="leading-relaxed text-ink-700 md:col-span-2 md:row-start-2 md:mt-3">{step.text}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -761,14 +752,16 @@ export default async function HomePage() {
             title="Fünf Fehler, die eine Kündigung unwirksam oder zu spät machen"
             lead="Die meisten Probleme lassen sich vermeiden, wenn Sie Zugang, Form und Frist vor dem Versand prüfen."
           />
-          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
             {fehler.map((f, i) => {
-              const accent = ["border-t-accent-600", "border-t-blue-600", "border-t-amber-600"][i % 3];
-              const num = ["bg-accent-100 text-accent-900", "bg-blue-100 text-blue-900", "bg-amber-100 text-amber-900"][i % 3];
+              const accent = "border-t-accent-600";
+              const num = "bg-accent-100 text-accent-900";
               return (
-                <li key={f.titel} className={`rounded-2xl border border-t-4 border-ink-200 bg-white p-6 shadow-sm ${accent}`}>
-                  <span className={`mb-3 flex h-9 w-9 items-center justify-center rounded-full font-serif text-lg font-bold ${num}`}>{i + 1}</span>
-                  <h3 className="mb-2 text-lg font-semibold text-ink-900">{f.titel}</h3>
+                <li key={f.titel} className={`rounded-2xl border border-t-4 border-ink-200 bg-white p-5 shadow-sm sm:p-6 ${accent}`}>
+                  <div className="mb-2 flex items-center gap-3 sm:min-h-[3.5rem]">
+                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-serif text-lg font-bold ${num}`}>{i + 1}</span>
+                    <h3 className="text-lg font-semibold leading-snug text-ink-900">{f.titel}</h3>
+                  </div>
                   <p className="leading-relaxed text-ink-700">{f.text}</p>
                 </li>
               );
@@ -780,10 +773,10 @@ export default async function HomePage() {
         <section
           id="vertrauen"
           aria-labelledby="vertrauen-heading"
-          className="scroll-mt-20 overflow-hidden rounded-3xl bg-gradient-to-br from-accent-900 to-accent-800 p-6 text-white sm:p-10"
+          className="scroll-mt-20 overflow-hidden rounded-3xl bg-gradient-to-br from-accent-900 to-accent-800 p-5 text-white sm:p-10"
         >
           <div className="mb-8 max-w-3xl">
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-amber-300">Quellen &amp; Qualität</p>
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-accent-300">Quellen &amp; Qualität</p>
             <h2 id="vertrauen-heading" className="font-serif text-2xl font-bold text-white sm:text-3xl text-balance">
               Warum Sie den Ergebnissen vertrauen können
             </h2>
@@ -793,7 +786,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {[
               {
                 icon: <BookIcon size={22} className="" />,
@@ -816,12 +809,14 @@ export default async function HomePage() {
                 text: "Berechnung und PDF-Erstellung laufen in Ihrem Browser. Name und Adresse verlassen Ihr Gerät nicht. Details stehen in der Datenschutzerklärung.",
               },
             ].map((pillar) => (
-              <li key={pillar.title} className="rounded-2xl border border-white/15 bg-white/10 p-5">
-                <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-accent-800">
+              <li key={pillar.title} className="flex gap-3.5 rounded-2xl border border-white/15 bg-white/10 p-4 sm:grid sm:grid-cols-[auto_1fr] sm:content-start sm:items-center sm:gap-x-3 sm:p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-accent-800 sm:col-start-1 sm:row-start-1">
                   {pillar.icon}
                 </span>
-                <h3 className="mb-1.5 font-semibold text-white">{pillar.title}</h3>
-                <p className="text-sm leading-relaxed text-accent-50">{pillar.text}</p>
+                <div className="sm:contents">
+                  <h3 className="mb-1.5 font-semibold leading-snug text-white sm:col-start-2 sm:row-start-1 sm:mb-0 sm:flex sm:min-h-[2.75rem] sm:items-center">{pillar.title}</h3>
+                  <p className="text-sm leading-relaxed text-accent-50 sm:col-span-2 sm:row-start-2 sm:mt-2">{pillar.text}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -855,7 +850,7 @@ export default async function HomePage() {
             <Link href="/impressum" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/40 px-4 font-semibold text-white hover:bg-white/10">
               Wer betreibt diese Seite? Impressum
             </Link>
-            <Link href="/kontakt" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-400 px-4 font-semibold text-ink-900 hover:bg-amber-300">
+            <Link href="/kontakt" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-paper px-4 font-semibold text-accent-900 hover:bg-white">
               <MailIcon size={18} className="" />
               Fehler gefunden? Schreiben Sie uns
             </Link>
@@ -872,7 +867,7 @@ export default async function HomePage() {
                 <ArrowRightIcon size={16} />
               </Link>
             </div>
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-3 md:grid-cols-3 md:gap-5">
               {posts.map((post) => (
                 <Link
                   key={post.slug}
@@ -880,17 +875,16 @@ export default async function HomePage() {
                   className="group flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-accent-600 hover:shadow-md"
                 >
                   {post.featuredImage ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <SmartImage
                       src={post.featuredImage}
-                      alt={post.featuredImageAlt}
-                      loading="lazy"
+                      alt={post.featuredImageAlt || post.title}
                       width={640}
                       height={335}
-                      className="aspect-[1.91/1] w-full object-cover"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="aspect-[2/1] w-full object-cover md:aspect-[1.91/1]"
                     />
                   ) : (
-                    <div aria-hidden="true" className="flex aspect-[1.91/1] w-full items-center justify-center bg-gradient-to-br from-accent-100 to-blue-100 text-accent-800">
+                    <div aria-hidden="true" className="hidden aspect-[1.91/1] w-full items-center justify-center bg-gradient-to-br from-accent-100 to-accent-50 text-accent-800 md:flex">
                       <BookIcon size={36} className="" />
                     </div>
                   )}
@@ -918,8 +912,6 @@ export default async function HomePage() {
           <FaqSection items={faq} />
         </div>
 
-        <AdSlot placement="home-bottom" />
-
         {/* Abschluss */}
         <section
           aria-labelledby="cta-heading"
@@ -934,7 +926,7 @@ export default async function HomePage() {
           <div className="flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/arbeitsrecht/kuendigungsfrist-rechner"
-              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-amber-400 px-6 py-3 font-semibold text-ink-900 hover:bg-amber-300"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-paper px-6 py-3 font-semibold text-accent-900 hover:bg-white"
             >
               Arbeitsvertrag: Frist berechnen
             </Link>
@@ -945,7 +937,7 @@ export default async function HomePage() {
               Mietwohnung: Frist berechnen
             </Link>
             <Link
-              href="/wohnen/gewerbemietvertrag-kuendigen"
+              href="/gewerbe/gewerbemietkuendigungsfrist-rechner"
               className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/50 px-6 py-3 font-semibold text-white hover:bg-white/10"
             >
               Gewerbemietvertrag Kündigungsfrist Rechner

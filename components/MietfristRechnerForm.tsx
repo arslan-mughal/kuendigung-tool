@@ -8,6 +8,17 @@ import {
 } from "@/lib/mietkuendigung";
 import { formatDateISO, parseISODate, todayISO } from "@/lib/date-de";
 import DateInputDE from "@/components/DateInputDE";
+import {
+  Callout,
+  Field,
+  LocalNote,
+  NextStepLink,
+  ResultMeta,
+  ResultPanel,
+  ToolCard,
+  inputClass,
+  primaryButtonClass,
+} from "@/components/tool/form";
 
 
 interface Props {
@@ -31,59 +42,54 @@ export default function MietfristRechnerForm({ onResult, hideCallToAction }: Pro
 
   return (
     <div className="space-y-6">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          setSubmitted(true);
-        }}
-        className="space-y-4 bg-white rounded-xl border border-ink-200 p-6"
+      <ToolCard
+        group="miete"
+        step={1}
+        title="Ihre Angaben"
+        description="Ein Datum genügt: wann die Kündigung beim Vermieter eingeht."
       >
-        <div>
-          <label htmlFor="mietfrist-datum" className="block text-sm font-medium text-ink-700 mb-1">
-            Geplantes Kündigungsdatum (Zugang beim Vermieter)
-          </label>
-          <DateInputDE
-            id="mietfrist-datum"
-            required
-            value={kuendigungsDatum}
-            onChange={setKuendigungsDatum}
-          />
-          <p className="mt-1 text-xs text-ink-500">
-            Gemeint ist das Datum, an dem der Vermieter die Kündigung
-            erhält — nicht das Datum, an dem Sie sie schreiben.
-          </p>
-        </div>
-
-        <button
-          type="submit"
-          className="w-full rounded-lg bg-accent-600 px-4 py-2.5 font-medium text-white hover:bg-accent-700"
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSubmitted(true);
+          }}
+          className="space-y-5"
         >
-          Kündigungsfrist berechnen
-        </button>
-      </form>
+          <Field
+            label="Geplantes Kündigungsdatum (Zugang beim Vermieter)"
+            htmlFor="mietfrist-datum"
+            hint="Gemeint ist das Datum, an dem der Vermieter die Kündigung erhält — nicht das Datum, an dem Sie sie schreiben."
+          >
+            <DateInputDE
+              id="mietfrist-datum"
+              required
+              className={inputClass}
+              value={kuendigungsDatum}
+              onChange={setKuendigungsDatum}
+            />
+          </Field>
+
+          <button type="submit" className={primaryButtonClass("miete")}>
+            Kündigungsfrist berechnen
+          </button>
+          <LocalNote />
+        </form>
+      </ToolCard>
 
       {result && (
-        <div className="rounded-xl border border-accent-200 bg-accent-50 p-6 space-y-3">
-          <p className="text-sm text-ink-600">Frühestmöglicher Termin</p>
-          <p className="text-3xl font-semibold text-accent-900">
-            {formatDateDE(result.fruehesterTermin)}
+        <ResultPanel group="miete" label="Frühestmöglicher Termin" value={formatDateDE(result.fruehesterTermin)}>
+          <ResultMeta>{result.fristText}</ResultMeta>
+          <p className="text-sm text-ink-600">
+            3. Werktag des Monats: {formatDateDE(result.dritterWerktagDesMonats)} — Rechtsgrundlage:{" "}
+            {result.rechtsgrundlage}
           </p>
-          <p className="text-sm text-ink-700">{result.fristText}</p>
-          <p className="text-xs text-ink-500">
-            3. Werktag des Monats: {formatDateDE(result.dritterWerktagDesMonats)} — Rechtsgrundlage: {result.rechtsgrundlage}
-          </p>
-          <p className="text-xs text-amber-800 bg-amber-100 rounded-lg p-3">
-            {result.hinweis}
-          </p>
+          <Callout tone="warning">{result.hinweis}</Callout>
           {!hideCallToAction && (
-            <a
-              href={`/wohnen/mietkuendigung-generator?kuendigungstermin=${formatDateISO(result.fruehesterTermin)}`}
-              className="inline-block mt-2 rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
-            >
+            <NextStepLink href={`/wohnen/mietkuendigung-generator?kuendigungstermin=${formatDateISO(result.fruehesterTermin)}`}>
               Weiter zum Kündigungsschreiben
-            </a>
+            </NextStepLink>
           )}
-        </div>
+        </ResultPanel>
       )}
     </div>
   );

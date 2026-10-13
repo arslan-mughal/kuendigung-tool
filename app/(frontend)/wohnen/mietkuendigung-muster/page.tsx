@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import Link from "next/link";
 import FaqSection from "@/components/FaqSection";
 import ToolCta from "@/components/ToolCta";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/wohnen/mietkuendigung-muster");
   return buildPageMetadata("/wohnen/mietkuendigung-muster", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Mietkündigung Muster 2026 – Vorlage kostenlos",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Mietkündigung Muster: Aufbau, Schriftform und die 3-Werktage-Regel nach §§ 568/573c BGB. Kostenlose Vorlage als PDF – ohne Anmeldung, sofort nutzbar.",
     alternates: { canonical: "/wohnen/mietkuendigung-muster" },
   });
 }
@@ -45,7 +54,7 @@ export default function MietkuendigungMusterPage() {
         meist bei der Form und beim Termin, nicht beim Text.
         </>
       }
-      aside={<ToolSidebar current="/wohnen/mietkuendigung-muster" />}
+      path="/wohnen/mietkuendigung-muster"
     >
       <div className="page-prose page-prose--flush">
       <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">
@@ -71,7 +80,7 @@ export default function MietkuendigungMusterPage() {
       <p className="text-ink-700 mb-4">
         Bei Geschäftsräumen gilt nicht der 3. Werktag des Monats, sondern
         der des Quartals (§ 580a BGB) — den Termin ermitteln Sie mit dem{" "}
-        <Link href="/wohnen/gewerbemietvertrag-kuendigen" className="text-accent-700 underline">
+        <Link href="/gewerbe/gewerbemietkuendigungsfrist-rechner" className="text-accent-700 underline">
             Gewerbemietvertrag Kündigungsfrist Rechner
           </Link>
         .
@@ -89,7 +98,7 @@ export default function MietkuendigungMusterPage() {
           description="Formular ausfüllen, PDF im richtigen Format herunterladen."
         />
         <ToolCta
-          href="/wohnen/gewerbemietvertrag-kuendigen"
+          href="/gewerbe/gewerbemietkuendigungsfrist-rechner"
           title="Gewerberäume statt Wohnung gekündigt?"
           description="Für Gewerbemietverträge gilt eine andere Frist zum Quartalsende (§ 580a BGB) — zum Gewerbemietvertrag Kündigungsfrist Rechner."
         />

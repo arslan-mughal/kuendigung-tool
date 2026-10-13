@@ -48,3 +48,46 @@ export async function recordFailedLogin(ip: string, email: string): Promise<void
 export async function clearFailedLogins(ip: string, email: string): Promise<void> {
   await prisma.loginAttempt.deleteMany({ where: { ip, email } });
 }
+
+/* ------------------------------------------------------------------ */
+/* Contact-form spam throttling (kontakt Server Action).               */
+/*                                                                     */
+/* In-memory sliding window: cheap and enough for a low-volume contact */
+/* form. Note: serverless instances do not share this state, so this   */
+/* is best-effort spam mitigation, not a hard guarantee. The contact   */
+/* action additionally counts recent messages per e-mail address in the */
+/* database, which is shared across instances.                         */
+/* ------------------------------------------------------------------ */
+
+const CONTACT_WINDOW_MS = 60 * 60 * 1000; // 1 h
+/** Submissions per IP per window. */
+const CONTACT_MAX_PER_IP = 10;
+/** Submissions per e-mail address per window (DB-backed). */
+const CONTACT_MAX_PER_EMAIL = 3;
+
+const contactHitsByIp = new Map<string, number[]>();
+
+export function checkContactIpThrottle(ip: string): { blocked: boolean; retryAfterMinutes: number } {
+  const now = Date.now();
+  const hits = (contactHitsByIp.get(ip) ?? []).filter((t) => now - t < CONTACT_WINDOW_MS);
+  if (hits.length >= CONTACT_MAX_PER_IP) {
+    const retryAfterMinutes = Math.max(
+      1,
+      Math.ceil((hits[0]! + CONTACT_WINDOW_MS - now) / 60000),
+    );
+    return { blocked: true, retryAfterMinutes };
+  }
+  hits.push(now);
+  // Memory hygiene: drop the key entirely if it would grow without bound.
+  contactHitsByIp.set(ip, hits.length > CONTACT_MAX_PER_IP * 2 ? hits.slice(-CONTACT_MAX_PER_IP) : hits);
+  return { blocked: false, retryAfterMinutes: 0 };
+}
+
+/** Database-backed: the same e-mail address cannot spam the inbox. */
+export async function checkContactEmailThrottle(email: string): Promise<boolean> {
+  const since = new Date(Date.now() - CONTACT_WINDOW_MS);
+  const count = await prisma.contactMessage.count({
+    where: { email, createdAt: { gte: since } },
+  });
+  return count >= CONTACT_MAX_PER_EMAIL;
+}

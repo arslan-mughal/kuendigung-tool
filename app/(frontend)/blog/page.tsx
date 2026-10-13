@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import SmartImage from "@/components/SmartImage";
 import { tools } from "@/lib/tools";
 import { prisma } from "@/lib/prisma";
 
@@ -20,7 +21,7 @@ const shortcutHrefs = [
   "/arbeitsrecht/kuendigungsschreiben-generator",
   "/wohnen/mietkuendigung-rechner",
   "/wohnen/mietkuendigung-generator",
-  "/wohnen/gewerbemietvertrag-kuendigen",
+  "/gewerbe/gewerbemietkuendigungsfrist-rechner",
   "/arbeitsrecht/stundenlohn-rechner",
 ];
 
@@ -52,11 +53,12 @@ export default async function BlogListPage() {
                   }`}
                 >
                   {post.featuredImage && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <SmartImage
                       src={post.featuredImage}
-                      alt={post.featuredImageAlt}
-                      loading="lazy"
+                      alt={post.featuredImageAlt || post.title}
+                      width={800}
+                      height={419}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="-mx-6 -mt-6 mb-4 aspect-[1.91/1] w-[calc(100%+3rem)] max-w-none rounded-t-xl object-cover"
                     />
                   )}

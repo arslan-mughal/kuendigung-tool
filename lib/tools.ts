@@ -15,7 +15,7 @@ export const tools: SiteLink[] = [
   { href: "/arbeitsrecht/aufhebungsvertrag-generator", title: "Aufhebungsvertrag erstellen", text: "Entwurf für eine einvernehmliche Beendigung", group: "arbeit" },
   { href: "/wohnen/mietkuendigung-rechner", title: "Mietkündigungsfrist berechnen", text: "3-Werktage-Regel nach § 573c BGB", group: "miete" },
   { href: "/wohnen/mietkuendigung-generator", title: "Mietkündigung erstellen", text: "Kündigung Ihrer Wohnung als PDF", group: "miete" },
-  { href: "/wohnen/gewerbemietvertrag-kuendigen", title: "Gewerbemietvertrag Kündigungsfrist Rechner", text: "Quartalsfrist nach § 580a BGB", group: "miete" },
+  { href: "/gewerbe/gewerbemietkuendigungsfrist-rechner", title: "Gewerbemietvertrag Kündigungsfrist Rechner", text: "Quartalsfrist nach § 580a BGB", group: "miete" },
   { href: "/arbeitsrecht/stundenlohn-rechner", title: "Stundenlohn berechnen", text: "Monatsgehalt in Stundenlohn umrechnen", group: "gehalt" },
   { href: "/arbeitsrecht/ueberstunden-rechner", title: "Überstunden berechnen", text: "Vergütung für Überstunden ermitteln", group: "gehalt" },
 ];
@@ -69,7 +69,7 @@ export const toolFacts: Record<string, Fact[]> = {
     { label: "Unterschrift", value: "alle Mieter im Vertrag" },
     { label: "Frist (Mieter)", value: "3 Monate, Stichtag 3. Werktag" },
   ],
-  "/wohnen/gewerbemietvertrag-kuendigen": [
+  "/gewerbe/gewerbemietkuendigungsfrist-rechner": [
     { label: "Rechtsgrundlage", value: "§ 580a Abs. 2 BGB" },
     { label: "Stichtag", value: "3. Werktag des Quartals" },
     { label: "Vorlaufzeit", value: "ca. 6 bis 9 Monate zum Quartalsende" },

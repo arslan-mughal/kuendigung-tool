@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import FaqSection from "@/components/FaqSection";
 import ToolCta from "@/components/ToolCta";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/arbeitsrecht/kuendigungsschreiben-muster");
   return buildPageMetadata("/arbeitsrecht/kuendigungsschreiben-muster", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Kündigungsschreiben Muster 2026 – Vorlage kostenlos",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Kündigungsschreiben Muster: Aufbau, Pflichtangaben und die Schriftform nach § 623 BGB erklärt. Kostenlose Vorlage als PDF – ohne Anmeldung, sofort nutzbar.",
     alternates: { canonical: "/arbeitsrecht/kuendigungsschreiben-muster" },
   });
 }
@@ -32,19 +41,29 @@ const faq = [
     antwort:
       "Nein, beides ist nicht erforderlich. Wichtig ist nur die Schriftform mit eigenhändiger Unterschrift und der nachweisbare Zugang beim Arbeitgeber.",
   },
+  {
+    frage: "Kann ich die Beispielsätze oben wörtlich übernehmen?",
+    antwort:
+      "Ja, die Sätze sind bewusst neutral formuliert. Ersetzen Sie nur das Datum durch Ihren tatsächlichen Kündigungstermin — berechnen Sie ihn vorher mit dem Kündigungsfristrechner, damit die „hilfsweise“-Klausel nur eine Absicherung bleibt und kein Notnagel werden muss.",
+  },
+  {
+    frage: "Sollte ich im Schreiben um ein Arbeitszeugnis bitten?",
+    antwort:
+      "Das ist sinnvoll, aber nicht zwingend. Sie haben ohnehin einen gesetzlichen Anspruch auf ein Zeugnis (§ 109 GewO); die Bitte im Kündigungsschreiben erinnert den Arbeitgeber daran und dokumentiert sie. Ein qualifiziertes Zeugnis mit Leistungsbeurteilung müssen Sie allerdings ausdrücklich verlangen.",
+  },
 ];
 
 export default function KuendigungsschreibenMusterPage() {
   return (
     <PageShell
-      title="Kündigungsschreiben Muster: Was wirklich rein muss"
+      title="Kündigungsschreiben Muster – das muss rein"
       lead={
         <>
           Ein wirksames Kündigungsschreiben ist inhaltlich unkompliziert — die
         meisten Fehler passieren nicht beim Text, sondern bei der Form.
         </>
       }
-      aside={<ToolSidebar current="/arbeitsrecht/kuendigungsschreiben-muster" />}
+      path="/arbeitsrecht/kuendigungsschreiben-muster"
     >
       <div className="page-prose page-prose--flush">
       <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">
@@ -82,6 +101,39 @@ export default function KuendigungsschreibenMusterPage() {
         Probezeit ab.
       </p>
 
+      <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">
+        Kündigungsschreiben Muster für den Arbeitsvertrag — Formulierungsbeispiele
+      </h2>
+      <p className="text-ink-700 mb-4">
+        Viele scheitern nicht am Inhalt, sondern an der Formulierung: Wie
+      eindeutig muss die Kündigungserklärung sein? Zwei Sätze genügen, wenn
+      sie präzise sind. Passen Sie sie einfach an Ihre Daten an:
+      </p>
+      <div className="rounded-2xl border border-ink-200 bg-white p-5 mb-4 shadow-sm">
+        <p className="text-ink-800 mb-3 italic">
+          „Hiermit kündige ich mein Arbeitsverhältnis ordentlich und
+        fristgerecht zum 30. Juni 2026, hilfsweise zum nächstmöglichen
+        Zeitpunkt.“
+        </p>
+        <p className="text-ink-800 italic">
+          „Bitte bestätigen Sie mir den Eingang dieser Kündigung sowie das
+        Beendigungsdatum schriftlich.“
+        </p>
+      </div>
+      <p className="text-ink-700 mb-4">
+        Der erste Satz enthält alles, was rechtlich zählt: das Wort
+        „kündige“, die Art der Kündigung („ordentlich“) und den
+        Kündigungstermin. Der Zusatz „hilfsweise zum nächstmöglichen
+        Zeitpunkt“ ist keine Floskel, sondern eine Absicherung — sollte Ihr
+        genannter Termin rechtlich nicht halten, wirkt die Kündigung
+        automatisch zum nächsten zulässigen Termin, statt unwirksam zu sein.
+        Der zweite Satz sichert Ihnen den Nachweis: Die schriftliche
+        Kündigungsbestätigung mit Eingangs- und Beendigungsdatum brauchen
+        Sie unter anderem gegenüber der Agentur für Arbeit. Eine Begründung
+        gehört in ein ordentliches Kündigungsschreiben übrigens nicht —
+        das Gesetz verlangt sie von Arbeitnehmern nicht.
+      </p>
+
       <div className="space-y-4 mb-8">
         <ToolCta
           href="/arbeitsrecht/kuendigungsfrist-rechner"
@@ -96,6 +148,15 @@ export default function KuendigungsschreibenMusterPage() {
       </div>
 
       <FaqSection items={faq} />
+
+      <p className="mt-10 text-sm text-ink-600">
+        <strong>Hinweis:</strong> Diese Informationen ersetzen keine
+      Rechtsberatung. Alle Angaben ohne Gewähr; Rechtsstand Oktober 2026.
+      </p>
+      <p className="mt-2 text-sm text-ink-600">
+        Zuletzt geprüft: Oktober 2026 · Redaktion: [PLATZHALTER: Name,
+      Qualifikation]
+      </p>
       </div>
     </PageShell>
   );

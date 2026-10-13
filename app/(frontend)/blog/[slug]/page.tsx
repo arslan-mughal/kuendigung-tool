@@ -6,12 +6,13 @@ import { siteConfig } from "@/lib/site-config";
 import ToolCta from "@/components/ToolCta";
 import PageShell from "@/components/PageShell";
 import ArticleToc from "@/components/ArticleToc";
+import SmartImage from "@/components/SmartImage";
 import { addHeadingIds } from "@/lib/toc";
 
 /** Thematisch passendes Tool je Artikel (Slug → CTA unter dem Beitrag). */
 const relatedTools: Record<string, { href: string; title: string; description: string }> = {
   "gewerbemietvertrag-kuendigungsfrist": {
-    href: "/wohnen/gewerbemietvertrag-kuendigen",
+    href: "/gewerbe/gewerbemietkuendigungsfrist-rechner",
     title: "Gewerbemietvertrag Kündigungsfrist Rechner",
     description:
       "Zugangsdatum eingeben und sofort Stichtag, Vertragsende und Fristwahrung nach § 580a BGB sehen — kostenlos.",
@@ -109,6 +110,7 @@ export default async function BlogPostPage({
   return (
     <PageShell
       adScope="blog"
+      readingProgress
       eyebrow={`Ratgeber · ${formatDateDE(post.createdAt)}`}
       title={post.title}
       lead={post.metaDescription || post.excerpt || undefined}
@@ -134,10 +136,12 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {post.featuredImage ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <SmartImage
           src={post.featuredImage}
-          alt={post.featuredImageAlt}
+          alt={post.featuredImageAlt || post.title}
+          width={1200}
+          height={628}
+          sizes="(max-width: 1024px) 100vw, 768px"
           className="mb-8 aspect-[1.91/1] w-full rounded-xl border border-ink-200 object-cover"
         />
       ) : null}

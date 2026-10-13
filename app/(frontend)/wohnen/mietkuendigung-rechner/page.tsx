@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import Link from "next/link";
 import MietfristRechnerForm from "@/components/MietfristRechnerForm";
 import FaqSection from "@/components/FaqSection";
 import ToolCta from "@/components/ToolCta";
 import { siteConfig } from "@/lib/site-config";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/wohnen/mietkuendigung-rechner");
   return buildPageMetadata("/wohnen/mietkuendigung-rechner", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Mietkündigungsfrist berechnen (§ 573c BGB) – kostenlos",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Kündigungsfrist für Ihre Mietwohnung nach § 573c BGB berechnen: 3-Monats-Frist und 3-Werktage-Regel exakt ermitteln. Kostenlos, ohne Anmeldung, sofort im Browser.",
     alternates: { canonical: "/wohnen/mietkuendigung-rechner" },
   });
 }
@@ -55,13 +64,14 @@ export default function MietkuendigungsfristrechnerPage() {
         von Wochenenden und gesetzlichen Feiertagen.
         </>
       }
-      aside={<ToolSidebar current="/wohnen/mietkuendigung-rechner" />}
+      path="/wohnen/mietkuendigung-rechner"
+      toolLayout="column"
+      tool={<MietfristRechnerForm />}
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <MietfristRechnerForm />
 
       <div className="page-prose">
         <h2 className="text-lg font-semibold text-ink-900">
@@ -82,7 +92,7 @@ export default function MietkuendigungsfristrechnerPage() {
         <p>
           Sie haben keine Wohnung, sondern Geschäftsräume gemietet? Dann
           gilt die Quartalsfrist nach § 580a BGB — berechnen Sie sie mit dem{" "}
-          <Link href="/wohnen/gewerbemietvertrag-kuendigen" className="text-accent-700 underline">
+          <Link href="/gewerbe/gewerbemietkuendigungsfrist-rechner" className="text-accent-700 underline">
             Gewerbemietvertrag Kündigungsfrist Rechner
           </Link>
           .
@@ -91,7 +101,7 @@ export default function MietkuendigungsfristrechnerPage() {
 
       <div className="mt-8">
         <ToolCta
-          href="/wohnen/gewerbemietvertrag-kuendigen"
+          href="/gewerbe/gewerbemietkuendigungsfrist-rechner"
           title="Gewerbliche Räume gemietet?"
           description="Für Geschäftsräume gilt eine andere gesetzliche Frist zum Quartalsende (§ 580a BGB) — zum Gewerbemietvertrag Kündigungsfrist Rechner."
         />

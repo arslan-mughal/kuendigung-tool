@@ -7,14 +7,25 @@ import type { Kuendigungsart } from "@/lib/kuendigungsfrist";
 import type { LetterData } from "@/lib/pdf/KuendigungsschreibenDocument";
 import { parseISODate, todayISO } from "@/lib/date-de";
 import DateInputDE from "@/components/DateInputDE";
+import {
+  Callout,
+  CheckRow,
+  DownloadPanel,
+  Field,
+  FieldGroup,
+  LocalNote,
+  PaperPreview,
+  Placeholder,
+  RadioCards,
+  inputClass,
+} from "@/components/tool/form";
+import { ClockIcon, DocumentIcon, MailIcon } from "@/components/icons";
 
 const KuendigungsschreibenPdfButton = dynamic(
   () => import("@/components/pdf/KuendigungsschreibenPdfButton"),
   {
     ssr: false,
-    loading: () => (
-      <p className="text-center text-sm text-ink-500 py-3">Loading PDF module…</p>
-    ),
+    loading: () => <p className="py-3 text-center text-sm text-ink-600">Loading PDF module…</p>,
   }
 );
 
@@ -58,6 +69,18 @@ export default function ResignationLetterForm() {
     form.ort &&
     parseISODate(form.datum);
 
+  const requiredChecks = [
+    form.absenderName,
+    form.absenderStrasse,
+    form.absenderPlzOrt,
+    form.empfaengerFirma,
+    form.empfaengerStrasse,
+    form.empfaengerPlzOrt,
+    form.ort,
+    parseISODate(form.datum),
+  ];
+  const filledCount = requiredChecks.filter(Boolean).length;
+
   const letterData: LetterData = {
     absenderName: form.absenderName,
     absenderStrasse: form.absenderStrasse,
@@ -77,164 +100,97 @@ export default function ResignationLetterForm() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-accent-200 bg-accent-50 p-4 text-sm text-ink-700">
-        <strong className="text-ink-900">The generated letter will be in German.</strong>{" "}
-        That&apos;s intentional — it needs to go to your German employer, and
-        § 623 BGB requires the termination itself to be in writing with a
-        handwritten signature. This form is in English just to help you
-        fill it in correctly.
-      </div>
+      <Callout tone="info" title="The generated letter will be in German.">
+        That&apos;s intentional — it needs to go to your German employer, and § 623 BGB requires the termination itself
+        to be in writing with a handwritten signature. This form is in English just to help you fill it in correctly.
+      </Callout>
 
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-10">
-        <form className="space-y-4 bg-white rounded-xl border border-ink-200 p-6">
-          <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-ink-900 mb-1">
-              Your details (sender)
-            </legend>
-            <input
-              placeholder="Full name"
-              value={form.absenderName}
-              onChange={(e) => update("absenderName", e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-            <input
-              placeholder="Street and house number"
-              value={form.absenderStrasse}
-              onChange={(e) => update("absenderStrasse", e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-            <input
-              placeholder="Postal code and city"
-              value={form.absenderPlzOrt}
-              onChange={(e) => update("absenderPlzOrt", e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-          </fieldset>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
+        <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+          <FieldGroup legend="Your details (sender)" description="How you appear in the letterhead." icon={<DocumentIcon size={18} className="text-current" />}>
+            <Field label="Full name" htmlFor="rl-name">
+              <input id="rl-name" autoComplete="name" value={form.absenderName} onChange={(e) => update("absenderName", e.target.value)} className={inputClass} />
+            </Field>
+            <Field label="Street and house number" htmlFor="rl-street">
+              <input id="rl-street" autoComplete="street-address" value={form.absenderStrasse} onChange={(e) => update("absenderStrasse", e.target.value)} className={inputClass} />
+            </Field>
+            <Field label="Postal code and city" htmlFor="rl-city">
+              <input id="rl-city" autoComplete="postal-code" value={form.absenderPlzOrt} onChange={(e) => update("absenderPlzOrt", e.target.value)} className={inputClass} />
+            </Field>
+          </FieldGroup>
 
-          <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-ink-900 mb-1">
-              Your employer (recipient)
-            </legend>
-            <input
-              placeholder="Company name"
-              value={form.empfaengerFirma}
-              onChange={(e) => update("empfaengerFirma", e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-            <input
-              placeholder="Street and house number"
-              value={form.empfaengerStrasse}
-              onChange={(e) => update("empfaengerStrasse", e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-            <input
-              placeholder="Postal code and city"
-              value={form.empfaengerPlzOrt}
-              onChange={(e) => update("empfaengerPlzOrt", e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-          </fieldset>
+          <FieldGroup legend="Your employer (recipient)" description="Where the letter goes." icon={<MailIcon size={18} className="text-current" />}>
+            <Field label="Company name" htmlFor="rl-company">
+              <input id="rl-company" value={form.empfaengerFirma} onChange={(e) => update("empfaengerFirma", e.target.value)} className={inputClass} />
+            </Field>
+            <Field label="Street and house number" htmlFor="rl-estreet">
+              <input id="rl-estreet" value={form.empfaengerStrasse} onChange={(e) => update("empfaengerStrasse", e.target.value)} className={inputClass} />
+            </Field>
+            <Field label="Postal code and city" htmlFor="rl-ecity">
+              <input id="rl-ecity" value={form.empfaengerPlzOrt} onChange={(e) => update("empfaengerPlzOrt", e.target.value)} className={inputClass} />
+            </Field>
+          </FieldGroup>
 
-          <fieldset className="space-y-3">
-            <legend className="text-sm font-semibold text-ink-900 mb-1">
-              Letter details
-            </legend>
+          <FieldGroup legend="Letter details" description="Termination date, place and date of the letter." icon={<ClockIcon size={18} className="text-current" />}>
+            <RadioCards
+              name="terminationType-letter"
+              legend="Type of termination"
+              value={form.kuendigungsart}
+              onChange={(art) => update("kuendigungsart", art)}
+              options={[
+                { value: "ordentlich", label: "Ordinary", hint: "with notice period" },
+                { value: "fristlos", label: "Immediate", hint: "for cause" },
+              ]}
+            />
 
-            <div>
-              <label className="block text-xs text-ink-600 mb-1">Type of termination</label>
-              <div className="flex gap-4">
-                {(["ordentlich", "fristlos"] as const).map((art) => (
-                  <label key={art} className="flex items-center gap-2 text-sm text-ink-700">
-                    <input
-                      type="radio"
-                      name="terminationType-letter"
-                      checked={form.kuendigungsart === art}
-                      onChange={() => update("kuendigungsart", art)}
-                    />
-                    {art === "ordentlich" ? "Ordinary" : "Immediate"}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input
-                placeholder="City (for the date line)"
-                value={form.ort}
-                onChange={(e) => update("ort", e.target.value)}
-                className="rounded-lg border border-ink-300 px-3 py-2"
-              />
-              <div>
-                <DateInputDE
-                  locale="en"
-                  aria-label="Letter date (DD.MM.YYYY)"
-                  value={form.datum}
-                  onChange={(iso) => update("datum", iso)}
-                  className="w-full rounded-lg border border-ink-300 px-3 py-2"
-                />
-              </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="City (for the date line)" htmlFor="rl-place">
+                <input id="rl-place" value={form.ort} onChange={(e) => update("ort", e.target.value)} className={inputClass} />
+              </Field>
+              <Field label="Letter date (DD.MM.YYYY)" htmlFor="rl-date">
+                <DateInputDE id="rl-date" locale="en" value={form.datum} onChange={(iso) => update("datum", iso)} className={inputClass} />
+              </Field>
             </div>
 
             {isImmediate ? (
-              <div>
-                <label className="block text-xs text-ink-600 mb-1">
-                  Important reason (optional, added in parentheses)
-                </label>
-                <input
-                  placeholder="e.g. repeated non-payment of salary"
-                  value={form.grundFristlos}
-                  onChange={(e) => update("grundFristlos", e.target.value)}
-                  className="w-full rounded-lg border border-ink-300 px-3 py-2"
-                />
-              </div>
+              <Field label="Important reason" htmlFor="rl-reason" optional hint="Added in parentheses in the letter.">
+                <input id="rl-reason" placeholder="e.g. repeated non-payment of salary" value={form.grundFristlos} onChange={(e) => update("grundFristlos", e.target.value)} className={inputClass} />
+              </Field>
             ) : (
-              <div>
-                <label htmlFor="en-letter-termin" className="block text-xs text-ink-600 mb-1">
-                  Termination date (DD.MM.YYYY)
-                </label>
-                <DateInputDE
-                  id="en-letter-termin"
-                  locale="en"
-                  value={form.kuendigungstermin}
-                  onChange={(iso) => update("kuendigungstermin", iso)}
-                  className="w-full rounded-lg border border-ink-300 px-3 py-2"
-                />
-                {!form.kuendigungstermin && (
-                  <p className="mt-1 text-xs text-ink-500">
-                    Don&apos;t know it yet?{" "}
-                    <a href="/en/notice-period-calculator" className="text-accent-700 underline">
-                      Calculate it first
-                    </a>
-                  </p>
-                )}
-              </div>
+              <Field
+                label="Termination date (DD.MM.YYYY)"
+                htmlFor="en-letter-termin"
+                hint={
+                  !form.kuendigungstermin ? (
+                    <>
+                      Don&apos;t know it yet?{" "}
+                      <a href="/en/notice-period-calculator" className="font-medium text-accent-800 underline underline-offset-2">
+                        Calculate it first
+                      </a>
+                    </>
+                  ) : undefined
+                }
+              >
+                <DateInputDE id="en-letter-termin" locale="en" value={form.kuendigungstermin} onChange={(iso) => update("kuendigungstermin", iso)} className={inputClass} />
+              </Field>
             )}
 
-            <label className="flex items-center gap-2 text-sm text-ink-700">
-              <input
-                type="checkbox"
-                checked={form.bestaetigungGewuenscht}
-                onChange={(e) => update("bestaetigungGewuenscht", e.target.checked)}
-              />
-              Request written confirmation of receipt
-            </label>
-            <label className="flex items-center gap-2 text-sm text-ink-700">
-              <input
-                type="checkbox"
-                checked={form.zeugnisGewuenscht}
-                onChange={(e) => update("zeugnisGewuenscht", e.target.checked)}
-              />
-              Request a reference letter (Arbeitszeugnis) &amp; unused leave payout
-            </label>
-          </fieldset>
+            <div className="space-y-2.5">
+              <CheckRow checked={form.bestaetigungGewuenscht} onChange={(c) => update("bestaetigungGewuenscht", c)}>
+                Request written confirmation of receipt
+              </CheckRow>
+              <CheckRow checked={form.zeugnisGewuenscht} onChange={(c) => update("zeugnisGewuenscht", c)}>
+                Request a reference letter (Arbeitszeugnis) &amp; unused leave payout
+              </CheckRow>
+            </div>
+          </FieldGroup>
         </form>
 
-        <div className="space-y-4 lg:sticky lg:top-6">
-          <div className="rounded-xl border border-ink-200 bg-white p-6 text-sm text-ink-600 min-h-[250px]">
-            <p className="font-medium text-ink-900 mb-2">Preview (German)</p>
-            <p>{letterData.absenderName || "Your name"}</p>
+        <div className="space-y-5 lg:sticky lg:top-6">
+          <PaperPreview title="Preview (German)">
+            <p>{letterData.absenderName || <Placeholder>Your name</Placeholder>}</p>
             <p className="mb-4">{letterData.absenderStrasse}</p>
-            <p>{letterData.empfaengerFirma || "Employer"}</p>
+            <p>{letterData.empfaengerFirma || <Placeholder>Employer</Placeholder>}</p>
             <p className="mb-4">{letterData.empfaengerStrasse}</p>
             <p className="italic">
               &bdquo;Hiermit kündige ich mein Arbeitsverhältnis{" "}
@@ -244,20 +200,18 @@ export default function ResignationLetterForm() {
                 : ""}
               .&ldquo;
             </p>
-          </div>
+          </PaperPreview>
 
-          {requiredFilled ? (
+          <DownloadPanel
+            lang="en"
+            ready={Boolean(requiredFilled)}
+            filled={filledCount}
+            total={requiredChecks.length}
+            disclaimer="This site does not provide legal advice. Double-check your notice period and get legal advice if anything is unclear."
+          >
             <KuendigungsschreibenPdfButton data={letterData} />
-          ) : (
-            <p className="text-center text-sm text-ink-500">
-              Fill in all required fields to download the PDF.
-            </p>
-          )}
-
-          <p className="text-xs text-ink-500">
-            This site does not provide legal advice. Double-check your
-            notice period and get legal advice if anything is unclear.
-          </p>
+          </DownloadPanel>
+          <LocalNote>Your input is processed in your browser only and is not stored.</LocalNote>
         </div>
       </div>
     </div>

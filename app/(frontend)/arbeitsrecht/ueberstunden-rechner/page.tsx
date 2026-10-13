@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import { Suspense } from "react";
 import UeberstundenRechnerForm from "@/components/UeberstundenRechnerForm";
 import FaqSection from "@/components/FaqSection";
 import { siteConfig } from "@/lib/site-config";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/arbeitsrecht/ueberstunden-rechner");
   return buildPageMetadata("/arbeitsrecht/ueberstunden-rechner", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Überstunden berechnen 2026 – Vergütung kostenlos",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Überstunden-Vergütung berechnen: Stundenlohn mal Stunden, optional mit Zuschlag. Kostenlos online, ohne Anmeldung – Ergebnis sofort, alles im Browser.",
     alternates: { canonical: "/arbeitsrecht/ueberstunden-rechner" },
   });
 }
@@ -52,15 +61,18 @@ export default function UeberstundenRechnerPage() {
         vertraglich vereinbarten Zuschlag.
         </>
       }
-      aside={<ToolSidebar current="/arbeitsrecht/ueberstunden-rechner" />}
+      path="/arbeitsrecht/ueberstunden-rechner"
+      toolLayout="column"
+      tool={
+        <Suspense fallback={<p className="text-ink-500">Lädt…</p>}>
+        <UeberstundenRechnerForm />
+      </Suspense>
+      }
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Suspense fallback={<p className="text-ink-500">Lädt…</p>}>
-        <UeberstundenRechnerForm />
-      </Suspense>
 
       <div className="page-prose">
         <h2 className="text-lg font-semibold text-ink-900">

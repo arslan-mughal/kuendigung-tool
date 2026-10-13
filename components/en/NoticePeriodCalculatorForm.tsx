@@ -9,6 +9,19 @@ import {
 import { enFristrechnerText, formatDateEN } from "@/lib/i18n/en-kuendigungsfrist";
 import { formatDateISO, parseISODate, todayISO } from "@/lib/date-de";
 import DateInputDE from "@/components/DateInputDE";
+import {
+  CheckRow,
+  Callout,
+  Field,
+  LocalNote,
+  NextStepLink,
+  RadioCards,
+  ResultMeta,
+  ResultPanel,
+  ToolCard,
+  inputClass,
+  primaryButtonClass,
+} from "@/components/tool/form";
 
 export interface NoticeFormValues {
   employmentStart: string;
@@ -61,164 +74,136 @@ export default function NoticePeriodCalculatorForm() {
 
   return (
     <div className="space-y-6">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          setSubmitted(true);
-        }}
-        className="space-y-4 bg-white rounded-xl border border-ink-200 p-6"
+      <ToolCard
+        step={1}
+        title="Your details"
+        description="Only the fields needed for your type of termination."
       >
-        <div>
-          <label className="block text-sm font-medium text-ink-700 mb-1">
-            Type of termination
-          </label>
-          <div className="flex flex-wrap gap-4">
-            {(["ordentlich", "fristlos"] as const).map((art) => (
-              <label key={art} className="flex items-center gap-2 text-sm text-ink-700">
-                <input
-                  type="radio"
-                  name="terminationType"
-                  checked={values.terminationType === art}
-                  onChange={() => setValues((v) => ({ ...v, terminationType: art }))}
-                />
-                {art === "ordentlich" ? "Ordinary (regular notice)" : "Immediate (for cause)"}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {!isImmediate && (
-          <>
-            <div>
-              <label htmlFor="en-start" className="block text-sm font-medium text-ink-700 mb-1">
-                Employed since (DD.MM.YYYY)
-              </label>
-              <DateInputDE
-                id="en-start"
-                locale="en"
-                required
-                value={values.employmentStart}
-                onChange={(iso) => setValues((v) => ({ ...v, employmentStart: iso }))}
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-ink-700 mb-1">
-                Contract type
-              </label>
-              <div className="flex flex-wrap gap-4">
-                {(Object.keys(contractTypeLabels) as Vertragsart[]).map((type) => (
-                  <label key={type} className="flex items-center gap-2 text-sm text-ink-700">
-                    <input
-                      type="radio"
-                      name="contractType"
-                      checked={values.contractType === type}
-                      onChange={() => setValues((v) => ({ ...v, contractType: type }))}
-                    />
-                    {contractTypeLabels[type]}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <label className="flex items-center gap-2 text-sm text-ink-700">
-              <input
-                type="checkbox"
-                checked={values.inProbation}
-                onChange={(e) => setValues((v) => ({ ...v, inProbation: e.target.checked }))}
-              />
-              {values.contractType === "ausbildung"
-                ? "Still within the apprenticeship's probationary period"
-                : "Still within the agreed probationary period"}
-            </label>
-
-            {values.contractType !== "ausbildung" && (
-              <label className="flex items-center gap-2 text-sm text-ink-700">
-                <input
-                  type="checkbox"
-                  checked={values.collectiveAgreement}
-                  onChange={(e) => setValues((v) => ({ ...v, collectiveAgreement: e.target.checked }))}
-                />
-                My employment is covered by a collective bargaining agreement (Tarifvertrag)
-              </label>
-            )}
-          </>
-        )}
-
-        {isImmediate && (
-          <div>
-            <label htmlFor="en-knowledge" className="block text-sm font-medium text-ink-700 mb-1">
-              When did you learn of the important reason? (optional, DD.MM.YYYY)
-            </label>
-            <DateInputDE
-              id="en-knowledge"
-              locale="en"
-              value={values.knowledgeDate}
-              onChange={(iso) => setValues((v) => ({ ...v, knowledgeDate: iso }))}
-            />
-            <p className="mt-1 text-xs text-ink-500">
-              Matters for the 2-week deadline under § 626(2) BGB. Leave blank if not relevant.
-            </p>
-          </div>
-        )}
-
-        <div>
-          <label htmlFor="en-termination" className="block text-sm font-medium text-ink-700 mb-1">
-            {isImmediate ? "Date of termination" : "Planned termination date (received by employer)"} (DD.MM.YYYY)
-          </label>
-          <DateInputDE
-            id="en-termination"
-            locale="en"
-            required
-            value={values.terminationDate}
-            onChange={(iso) => setValues((v) => ({ ...v, terminationDate: iso }))}
-          />
-          {!isImmediate && (
-            <p className="mt-1 text-xs text-ink-500">
-              This is the date your employer receives the termination — not
-              the date you write or send it.
-            </p>
-          )}
-        </div>
-
-        <button
-          type="submit"
-          className="w-full rounded-lg bg-accent-600 px-4 py-2.5 font-medium text-white hover:bg-accent-700"
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSubmitted(true);
+          }}
+          className="space-y-5"
         >
-          Calculate notice period
-        </button>
-      </form>
+          <RadioCards
+            name="terminationType"
+            legend="Type of termination"
+            value={values.terminationType}
+            onChange={(art) => setValues((v) => ({ ...v, terminationType: art }))}
+            options={[
+              { value: "ordentlich", label: "Ordinary (regular notice)", hint: "with the statutory period" },
+              { value: "fristlos", label: "Immediate (for cause)", hint: "with immediate effect" },
+            ]}
+          />
+
+          {!isImmediate && (
+            <>
+              <Field label="Employed since (DD.MM.YYYY)" htmlFor="en-start">
+                <DateInputDE
+                  id="en-start"
+                  locale="en"
+                  required
+                  className={inputClass}
+                  value={values.employmentStart}
+                  onChange={(iso) => setValues((v) => ({ ...v, employmentStart: iso }))}
+                />
+              </Field>
+
+              <RadioCards
+                name="contractType"
+                legend="Contract type"
+                columns={3}
+                value={values.contractType}
+                onChange={(type) => setValues((v) => ({ ...v, contractType: type }))}
+                options={(Object.keys(contractTypeLabels) as Vertragsart[]).map((type) => ({
+                  value: type,
+                  label: contractTypeLabels[type],
+                }))}
+              />
+
+              <div className="space-y-2.5">
+                <CheckRow
+                  checked={values.inProbation}
+                  onChange={(checked) => setValues((v) => ({ ...v, inProbation: checked }))}
+                >
+                  {values.contractType === "ausbildung"
+                    ? "Still within the apprenticeship's probationary period"
+                    : "Still within the agreed probationary period"}
+                </CheckRow>
+
+                {values.contractType !== "ausbildung" && (
+                  <CheckRow
+                    checked={values.collectiveAgreement}
+                    onChange={(checked) => setValues((v) => ({ ...v, collectiveAgreement: checked }))}
+                  >
+                    My employment is covered by a collective bargaining agreement (Tarifvertrag)
+                  </CheckRow>
+                )}
+              </div>
+            </>
+          )}
+
+          {isImmediate && (
+            <Field
+              label="When did you learn of the important reason? (DD.MM.YYYY)"
+              htmlFor="en-knowledge"
+              optional
+              hint="Matters for the 2-week deadline under § 626(2) BGB. Leave blank if not relevant."
+            >
+              <DateInputDE
+                id="en-knowledge"
+                locale="en"
+                className={inputClass}
+                value={values.knowledgeDate}
+                onChange={(iso) => setValues((v) => ({ ...v, knowledgeDate: iso }))}
+              />
+            </Field>
+          )}
+
+          <Field
+            label={`${isImmediate ? "Date of termination" : "Planned termination date (received by employer)"} (DD.MM.YYYY)`}
+            htmlFor="en-termination"
+            hint={
+              isImmediate
+                ? undefined
+                : "This is the date your employer receives the termination — not the date you write or send it."
+            }
+          >
+            <DateInputDE
+              id="en-termination"
+              locale="en"
+              required
+              className={inputClass}
+              value={values.terminationDate}
+              onChange={(iso) => setValues((v) => ({ ...v, terminationDate: iso }))}
+            />
+          </Field>
+
+          <button type="submit" className={primaryButtonClass("arbeit")}>
+            Calculate notice period
+          </button>
+          <LocalNote>Your input is processed in your browser only and is not stored.</LocalNote>
+        </form>
+      </ToolCard>
 
       {result && enText && (
-        <div className="rounded-xl border border-accent-200 bg-accent-50 p-6 space-y-3">
-          {result.berechenbar ? (
-            <>
-              <p className="text-sm text-ink-600">Earliest possible date</p>
-              <p className="text-3xl font-semibold text-accent-900">
-                {formatDateEN(result.fruehesterTermin!)}
-              </p>
-            </>
-          ) : (
-            <p className="text-lg font-semibold text-amber-900">
-              Can&apos;t be calculated automatically
-            </p>
-          )}
-          <p className="text-sm text-ink-700">{enText.text}</p>
-          <p className="text-xs text-ink-500">Legal basis: {enText.legalBasis}</p>
-          {enText.note && (
-            <p className="text-xs text-amber-800 bg-amber-100 rounded-lg p-3">
-              {enText.note}
-            </p>
-          )}
+        <ResultPanel
+          group="arbeit"
+          label={result.berechenbar ? "Earliest possible date" : "Result"}
+          value={result.berechenbar ? formatDateEN(result.fruehesterTermin!) : "Can't be calculated automatically"}
+        >
+          <ResultMeta>{enText.text}</ResultMeta>
+          <p className="text-sm text-ink-600">Legal basis: {enText.legalBasis}</p>
+          {enText.note && <Callout tone="warning">{enText.note}</Callout>}
           {result.berechenbar && (
-            <a
+            <NextStepLink
               href={`/en/resignation-letter-generator?terminationDate=${formatDateISO(result.fruehesterTermin!)}&terminationType=${values.terminationType}`}
-              className="inline-block mt-2 rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
             >
               Continue to letter generator
-            </a>
+            </NextStepLink>
           )}
-        </div>
+        </ResultPanel>
       )}
     </div>
   );

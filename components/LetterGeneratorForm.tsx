@@ -7,16 +7,26 @@ import type { Kuendigungsart } from "@/lib/kuendigungsfrist";
 import type { LetterData } from "@/lib/pdf/KuendigungsschreibenDocument";
 import { parseISODate, todayISO } from "@/lib/date-de";
 import DateInputDE from "@/components/DateInputDE";
+import {
+  Callout,
+  CheckRow,
+  DownloadPanel,
+  Field,
+  FieldGroup,
+  LocalNote,
+  PaperPreview,
+  PdfLoading,
+  Placeholder,
+  RadioCards,
+  inputClass,
+} from "@/components/tool/form";
+import { DocumentIcon, MailIcon, ClockIcon } from "@/components/icons";
 
 const KuendigungsschreibenPdfButton = dynamic(
   () => import("@/components/pdf/KuendigungsschreibenPdfButton"),
   {
     ssr: false,
-    loading: () => (
-      <p className="text-center text-sm text-ink-500 py-3">
-        PDF-Modul wird geladen…
-      </p>
-    ),
+    loading: () => <PdfLoading />,
   }
 );
 
@@ -82,6 +92,18 @@ export default function LetterGeneratorForm({
     form.ort &&
     parseISODate(form.datum);
 
+  const requiredChecks = [
+    form.absenderName,
+    form.absenderStrasse,
+    form.absenderPlzOrt,
+    form.empfaengerFirma,
+    form.empfaengerStrasse,
+    form.empfaengerPlzOrt,
+    form.ort,
+    parseISODate(form.datum),
+  ];
+  const filledCount = requiredChecks.filter(Boolean).length;
+
   const letterData: LetterData = {
     absenderName: form.absenderName,
     absenderStrasse: form.absenderStrasse,
@@ -101,238 +123,155 @@ export default function LetterGeneratorForm({
     vertragsnummer: istVertrag ? form.vertragsnummer : undefined,
   };
 
+  const g = "arbeit" as const;
+
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-10">
-      <form className="space-y-4 bg-white rounded-xl border border-ink-200 p-6">
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-semibold text-ink-900 mb-1">
-            Ihre Angaben (Absender)
-          </legend>
-          <input
-            placeholder="Vor- und Nachname"
-            value={form.absenderName}
-            onChange={(e) => update("absenderName", e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2"
-          />
-          <input
-            placeholder="Straße und Hausnummer"
-            value={form.absenderStrasse}
-            onChange={(e) => update("absenderStrasse", e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2"
-          />
-          <input
-            placeholder="PLZ und Ort"
-            value={form.absenderPlzOrt}
-            onChange={(e) => update("absenderPlzOrt", e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2"
-          />
-        </fieldset>
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-8">
+      <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+        <FieldGroup legend="Ihre Angaben (Absender)" description="So erscheinen Sie im Briefkopf." icon={<DocumentIcon size={18} className="text-current" />} group={g}>
+          <Field label="Vor- und Nachname" htmlFor="lg-name">
+            <input id="lg-name" autoComplete="name" value={form.absenderName} onChange={(e) => update("absenderName", e.target.value)} className={inputClass} />
+          </Field>
+          <Field label="Straße und Hausnummer" htmlFor="lg-strasse">
+            <input id="lg-strasse" autoComplete="street-address" value={form.absenderStrasse} onChange={(e) => update("absenderStrasse", e.target.value)} className={inputClass} />
+          </Field>
+          <Field label="PLZ und Ort" htmlFor="lg-plz">
+            <input id="lg-plz" autoComplete="postal-code" value={form.absenderPlzOrt} onChange={(e) => update("absenderPlzOrt", e.target.value)} className={inputClass} />
+          </Field>
+        </FieldGroup>
 
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-semibold text-ink-900 mb-1">
-            {istVertrag ? "Anbieter (Empfänger)" : "Ihr Arbeitgeber (Empfänger)"}
-          </legend>
-          <input
-            placeholder={istVertrag ? "Name des Anbieters" : "Firmenname"}
-            value={form.empfaengerFirma}
-            onChange={(e) => update("empfaengerFirma", e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2"
-          />
-          <input
-            placeholder="Straße und Hausnummer"
-            value={form.empfaengerStrasse}
-            onChange={(e) => update("empfaengerStrasse", e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2"
-          />
-          <input
-            placeholder="PLZ und Ort"
-            value={form.empfaengerPlzOrt}
-            onChange={(e) => update("empfaengerPlzOrt", e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2"
-          />
-        </fieldset>
+        <FieldGroup legend={istVertrag ? "Anbieter (Empfänger)" : "Ihr Arbeitgeber (Empfänger)"} description="Wohin das Schreiben geht." icon={<MailIcon size={18} className="text-current" />} group={g}>
+          <Field label={istVertrag ? "Name des Anbieters" : "Firmenname"} htmlFor="lg-firma">
+            <input id="lg-firma" value={form.empfaengerFirma} onChange={(e) => update("empfaengerFirma", e.target.value)} className={inputClass} />
+          </Field>
+          <Field label="Straße und Hausnummer" htmlFor="lg-estrasse">
+            <input id="lg-estrasse" value={form.empfaengerStrasse} onChange={(e) => update("empfaengerStrasse", e.target.value)} className={inputClass} />
+          </Field>
+          <Field label="PLZ und Ort" htmlFor="lg-eplz">
+            <input id="lg-eplz" value={form.empfaengerPlzOrt} onChange={(e) => update("empfaengerPlzOrt", e.target.value)} className={inputClass} />
+          </Field>
+        </FieldGroup>
 
-        <fieldset className="space-y-3">
-          <legend className="text-sm font-semibold text-ink-900 mb-1">
-            Brief-Details
-          </legend>
-
+        <FieldGroup legend="Brief-Details" description="Termin, Ort und Datum des Schreibens." icon={<ClockIcon size={18} className="text-current" />} group={g}>
           {!istVertrag && (
-          <div>
-            <label className="block text-xs text-ink-600 mb-1">Art der Kündigung</label>
-            <div className="flex gap-4">
-              {(["ordentlich", "fristlos"] as const).map((art) => (
-                <label key={art} className="flex items-center gap-2 text-sm text-ink-700">
-                  <input
-                    type="radio"
-                    name="kuendigungsart-brief"
-                    checked={form.kuendigungsart === art}
-                    onChange={() => update("kuendigungsart", art)}
-                  />
-                  {art === "ordentlich" ? "Ordentlich" : "Fristlos"}
-                </label>
-              ))}
-            </div>
-          </div>
+            <RadioCards
+              name="kuendigungsart-brief"
+              legend="Art der Kündigung"
+              value={form.kuendigungsart}
+              onChange={(art) => update("kuendigungsart", art)}
+              options={[
+                { value: "ordentlich", label: "Ordentlich", hint: "mit Frist" },
+                { value: "fristlos", label: "Fristlos", hint: "aus wichtigem Grund" },
+              ]}
+            />
           )}
 
           {istVertrag && (
-            <div>
-              <label className="block text-xs text-ink-600 mb-1">
-                Kunden- bzw. Vertragsnummer (optional)
-              </label>
-              <input
-                placeholder="z. B. 123456789"
-                value={form.vertragsnummer}
-                onChange={(e) => update("vertragsnummer", e.target.value)}
-                className="w-full rounded-lg border border-ink-300 px-3 py-2"
-              />
-            </div>
+            <Field label="Kunden- bzw. Vertragsnummer" htmlFor="lg-vertragsnr" optional>
+              <input id="lg-vertragsnr" placeholder="z. B. 123456789" value={form.vertragsnummer} onChange={(e) => update("vertragsnummer", e.target.value)} className={inputClass} />
+            </Field>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input
-              placeholder="Ort (für Datumszeile)"
-              value={form.ort}
-              onChange={(e) => update("ort", e.target.value)}
-              className="rounded-lg border border-ink-300 px-3 py-2"
-            />
-            <div>
-              <DateInputDE
-                aria-label="Datum des Schreibens"
-                value={form.datum}
-                onChange={(iso) => update("datum", iso)}
-                className="w-full rounded-lg border border-ink-300 px-3 py-2"
-              />
-            </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Ort (für Datumszeile)" htmlFor="lg-ort">
+              <input id="lg-ort" value={form.ort} onChange={(e) => update("ort", e.target.value)} className={inputClass} />
+            </Field>
+            <Field label="Datum des Schreibens" htmlFor="lg-datum">
+              <DateInputDE id="lg-datum" value={form.datum} onChange={(iso) => update("datum", iso)} className={inputClass} />
+            </Field>
           </div>
 
           {istFristlos ? (
-            <div>
-              <label className="block text-xs text-ink-600 mb-1">
-                Wichtiger Grund (optional, wird in Klammern ergänzt)
-              </label>
-              <input
-                placeholder="z. B. mehrfach ausbleibende Gehaltszahlung"
-                value={form.grundFristlos}
-                onChange={(e) => update("grundFristlos", e.target.value)}
-                className="w-full rounded-lg border border-ink-300 px-3 py-2"
-              />
-            </div>
+            <Field label="Wichtiger Grund" htmlFor="lg-grund" optional hint="Wird in Klammern im Schreiben ergänzt.">
+              <input id="lg-grund" placeholder="z. B. mehrfach ausbleibende Gehaltszahlung" value={form.grundFristlos} onChange={(e) => update("grundFristlos", e.target.value)} className={inputClass} />
+            </Field>
           ) : (
-            <div>
-              <label htmlFor="brief-termin" className="block text-xs text-ink-600 mb-1">
-                Kündigungstermin (TT.MM.JJJJ)
-              </label>
-              <DateInputDE
-                id="brief-termin"
-                value={form.kuendigungstermin}
-                onChange={(iso) => update("kuendigungstermin", iso)}
-                className="w-full rounded-lg border border-ink-300 px-3 py-2"
-              />
-              {!form.kuendigungstermin && !istVertrag && (
-                <p className="mt-1 text-xs text-ink-500">
-                  Noch nicht berechnet?{" "}
-                  <a href="/arbeitsrecht/kuendigungsfrist-rechner" className="text-accent-600 underline">
-                    Jetzt Frist berechnen
-                  </a>
-                </p>
-              )}
-              {!form.kuendigungstermin && istVertrag && (
-                <p className="mt-1 text-xs text-ink-500">
-                  Leer lassen, um zum nächstmöglichen Zeitpunkt zu kündigen.
-                </p>
-              )}
-            </div>
+            <Field
+              label="Kündigungstermin (TT.MM.JJJJ)"
+              htmlFor="brief-termin"
+              hint={
+                !form.kuendigungstermin ? (
+                  istVertrag ? (
+                    "Leer lassen, um zum nächstmöglichen Zeitpunkt zu kündigen."
+                  ) : (
+                    <>
+                      Noch nicht berechnet?{" "}
+                      <a href="/arbeitsrecht/kuendigungsfrist-rechner" className="font-medium text-accent-800 underline underline-offset-2">
+                        Jetzt Frist berechnen
+                      </a>
+                    </>
+                  )
+                ) : undefined
+              }
+            >
+              <DateInputDE id="brief-termin" value={form.kuendigungstermin} onChange={(iso) => update("kuendigungstermin", iso)} className={inputClass} />
+            </Field>
           )}
 
-          <label className="flex items-center gap-2 text-sm text-ink-700">
-            <input
-              type="checkbox"
-              checked={form.bestaetigungGewuenscht}
-              onChange={(e) => update("bestaetigungGewuenscht", e.target.checked)}
-            />
-            Schriftliche Empfangsbestätigung erbitten
-          </label>
-          {!istVertrag && (
-          <label className="flex items-center gap-2 text-sm text-ink-700">
-            <input
-              type="checkbox"
-              checked={form.zeugnisGewuenscht}
-              onChange={(e) => update("zeugnisGewuenscht", e.target.checked)}
-            />
-            Qualifiziertes Arbeitszeugnis &amp; Resturlaubsabgeltung erbitten
-          </label>
-          )}
-        </fieldset>
+          <div className="space-y-2.5">
+            <CheckRow checked={form.bestaetigungGewuenscht} onChange={(c) => update("bestaetigungGewuenscht", c)}>
+              Schriftliche Empfangsbestätigung erbitten
+            </CheckRow>
+            {!istVertrag && (
+              <CheckRow checked={form.zeugnisGewuenscht} onChange={(c) => update("zeugnisGewuenscht", c)}>
+                Qualifiziertes Arbeitszeugnis &amp; Resturlaubsabgeltung erbitten
+              </CheckRow>
+            )}
+          </div>
+        </FieldGroup>
       </form>
 
-      <div className="space-y-4 lg:sticky lg:top-6">
-        <div className="rounded-xl border border-ink-200 bg-white p-6 text-sm text-ink-600 min-h-[300px]">
-          <p className="font-medium text-ink-900 mb-2">Vorschau</p>
-          <p>{letterData.absenderName || "Ihr Name"}</p>
-          <p>{letterData.absenderStrasse || "Ihre Adresse"}</p>
+      <div className="space-y-5 lg:sticky lg:top-6">
+        <PaperPreview>
+          <p>{letterData.absenderName || <Placeholder>Ihr Name</Placeholder>}</p>
+          <p>{letterData.absenderStrasse || <Placeholder>Ihre Adresse</Placeholder>}</p>
           <p className="mb-4">{letterData.absenderPlzOrt}</p>
-          <p>{letterData.empfaengerFirma || (istVertrag ? "Anbieter" : "Arbeitgeber")}</p>
+          <p>{letterData.empfaengerFirma || <Placeholder>{istVertrag ? "Anbieter" : "Arbeitgeber"}</Placeholder>}</p>
           <p className="mb-4">{letterData.empfaengerStrasse}</p>
-          <p className="mb-4">
-            {letterData.ort || "Ort"}, den{" "}
-            {letterData.datum.toLocaleDateString("de-DE")}
+          <p className="mb-4 text-right">
+            {letterData.ort || <Placeholder>Ort</Placeholder>}, den {letterData.datum.toLocaleDateString("de-DE")}
           </p>
           {istVertrag ? (
             <p className="italic">
-              &bdquo;Hiermit kündige ich den zwischen uns bestehenden Vertrag
-              ordentlich und fristgerecht{" "}
-              {letterData.kuendigungstermin
-                ? `zum ${letterData.kuendigungstermin.toLocaleDateString("de-DE")}`
-                : "zum nächstmöglichen Zeitpunkt"}
+              &bdquo;Hiermit kündige ich den zwischen uns bestehenden Vertrag ordentlich und fristgerecht{" "}
+              {letterData.kuendigungstermin ? `zum ${letterData.kuendigungstermin.toLocaleDateString("de-DE")}` : "zum nächstmöglichen Zeitpunkt"}
               .&ldquo;
             </p>
           ) : istFristlos ? (
             <p className="italic">
-              &bdquo;Hiermit kündige ich mein Arbeitsverhältnis außerordentlich
-              und fristlos aus wichtigem Grund
-              {form.grundFristlos ? ` (${form.grundFristlos})` : ""} mit
-              sofortiger Wirkung.&ldquo;
+              &bdquo;Hiermit kündige ich mein Arbeitsverhältnis außerordentlich und fristlos aus wichtigem Grund
+              {form.grundFristlos ? ` (${form.grundFristlos})` : ""} mit sofortiger Wirkung.&ldquo;
             </p>
           ) : (
             <p className="italic">
-              &bdquo;Hiermit kündige ich mein Arbeitsverhältnis ordentlich und
-              fristgerecht zum{" "}
-              {letterData.kuendigungstermin
-                ? letterData.kuendigungstermin.toLocaleDateString("de-DE")
-                : "[Termin]"}
+              &bdquo;Hiermit kündige ich mein Arbeitsverhältnis ordentlich und fristgerecht zum{" "}
+              {letterData.kuendigungstermin ? letterData.kuendigungstermin.toLocaleDateString("de-DE") : "[Termin]"}
               .&ldquo;
             </p>
           )}
-        </div>
+        </PaperPreview>
 
         {istFristlos && (
-          <p className="text-xs text-amber-800 bg-amber-100 rounded-lg p-3">
-            Eine fristlose Kündigung ist rechtlich riskant, wenn der wichtige
-            Grund im Streitfall nicht anerkannt wird, und muss innerhalb von 2
-            Wochen ab Kenntnis des Grundes erklärt werden (§ 626 Abs. 2 BGB).
-            Nutzen Sie bei Unsicherheit den{" "}
-            <a href="/arbeitsrecht/kuendigungsfrist-rechner" className="underline">
+          <Callout tone="warning" title="Fristlose Kündigung: Vorsicht">
+            Sie ist rechtlich riskant, wenn der wichtige Grund im Streitfall nicht anerkannt wird, und muss innerhalb
+            von 2 Wochen ab Kenntnis des Grundes erklärt werden (§ 626 Abs. 2 BGB). Nutzen Sie bei Unsicherheit den{" "}
+            <a href="/arbeitsrecht/kuendigungsfrist-rechner" className="font-medium underline">
               Fristrechner
             </a>{" "}
             und lassen Sie sich anwaltlich beraten.
-          </p>
+          </Callout>
         )}
 
-        {requiredFilled ? (
+        <DownloadPanel
+          ready={Boolean(requiredFilled)}
+          filled={filledCount}
+          total={requiredChecks.length}
+          group={g}
+          disclaimer="Diese Seite bietet keine Rechtsberatung. Prüfen Sie insbesondere die Kündigungsfrist und lassen Sie sich bei Unsicherheiten anwaltlich beraten."
+        >
           <KuendigungsschreibenPdfButton data={letterData} />
-        ) : (
-          <p className="text-center text-sm text-ink-500">
-            Bitte füllen Sie alle Pflichtfelder aus, um das PDF herunterzuladen.
-          </p>
-        )}
-
-        <p className="text-xs text-ink-500">
-          Diese Seite bietet keine Rechtsberatung. Prüfen Sie insbesondere die
-          Kündigungsfrist und lassen Sie sich bei Unsicherheiten anwaltlich
-          beraten.
-        </p>
+        </DownloadPanel>
+        <LocalNote />
       </div>
     </div>
   );

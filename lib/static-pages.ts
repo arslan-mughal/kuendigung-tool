@@ -85,7 +85,7 @@ export const STATIC_PAGES: readonly StaticPageDef[] = [
       "Erstellen Sie kostenlos Ihre Mietkündigung als PDF — DIN 5008-Format, inklusive automatisch berechnetem Kündigungstermin nach § 573c BGB.",
   },
   {
-    path: "/wohnen/gewerbemietvertrag-kuendigen",
+    path: "/gewerbe/gewerbemietkuendigungsfrist-rechner",
     label: "Gewerbemietvertrag Kündigungsfrist Rechner",
     group: "tools",
     // Jahr wird beim Build gesetzt und mit jedem Deployment aktualisiert.
@@ -93,6 +93,24 @@ export const STATIC_PAGES: readonly StaticPageDef[] = [
     titleAbsolute: true,
     description:
       "Gewerbemietvertrag Kündigungsfrist Rechner: Kündigungstermin nach § 580a BGB berechnen – mit Quartalsende und 3-Werktage-Regel. Kostenlos, ohne Anmeldung.",
+  },
+  {
+    path: "/gewerbe",
+    label: "Gewerbemietvertrag kündigen (Übersicht)",
+    group: "guides",
+    title: "Gewerbemietvertrag kündigen: Fristen & Muster 2026",
+    titleAbsolute: true,
+    description:
+      "Gewerbemietvertrag kündigen: Quartalsfrist nach § 580a BGB, Stichtage, Form und typische Vertragsklauseln erklärt. Kostenlose Rechner und Muster – ohne Anmeldung.",
+  },
+  {
+    path: "/ueber-uns",
+    label: "Über uns",
+    group: "other",
+    title: "Über uns – kostenlose Kündigungstools im Browser",
+    titleAbsolute: true,
+    description:
+      "Wer hinter den kostenlosen Kündigungstools steht: Methodik nach BGB-Quellen, Datenschutz durch Browser-Verarbeitung und klare Grenzen. 100 % kostenlos.",
   },
   {
     path: "/arbeitsrecht/stundenlohn-rechner",

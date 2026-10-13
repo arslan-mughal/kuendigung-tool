@@ -5,8 +5,6 @@ import { getSiteSettings } from "@/lib/site-settings";
 import { serializeJsonLd } from "@/lib/json-ld";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import AdsRoot from "@/components/ads/AdsRoot";
-import { adsActive, getAdsConfig } from "@/lib/ads";
 
 /** GA measurement IDs look like G-XXXXXXXXXX; refuse anything else. */
 const GA_ID_PATTERN = /^[A-Za-z0-9-]{3,40}$/;
@@ -32,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FrontendLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [settings, adsConfig] = await Promise.all([getSiteSettings(), getAdsConfig()]);
+  const settings = await getSiteSettings();
   const gaId = GA_ID_PATTERN.test(settings.googleAnalyticsId)
     ? settings.googleAnalyticsId
     : null;
@@ -67,7 +65,6 @@ export default async function FrontendLayout({
           </Script>
         </>
       )}
-      <AdsRoot />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-ink-900 focus:px-4 focus:py-2 focus:text-white"
@@ -81,7 +78,6 @@ export default async function FrontendLayout({
           siteName={settings.siteName}
           tagline={settings.tagline}
           contactEmail={settings.contactEmail}
-          adsConsent={adsActive(adsConfig) && adsConfig.consentRequired}
         />
       </div>
     </>

@@ -7,6 +7,16 @@ import {
   formatEUR,
 } from "@/lib/stundenlohn";
 
+import Link from "next/link";
+import {
+  Field,
+  LocalNote,
+  ResultMeta,
+  ResultPanel,
+  ToolCard,
+  inputClass,
+} from "@/components/tool/form";
+
 export default function UeberstundenRechnerForm() {
   const searchParams = useSearchParams();
   const [stundenlohn, setStundenlohn] = useState(
@@ -23,66 +33,77 @@ export default function UeberstundenRechnerForm() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-ink-200 p-6 space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-ink-700 mb-1">
-            Ihr Bruttostundenlohn (EUR)
-          </label>
-          <input
-            type="number"
-            step="0.01"
-            value={stundenlohn}
-            onChange={(e) => setStundenlohn(e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2"
-          />
-          <p className="mt-1 text-xs text-ink-500">
-            Noch nicht bekannt?{" "}
-            <a href="/arbeitsrecht/stundenlohn-rechner" className="text-accent-700 underline">
-              Jetzt aus Monatsgehalt berechnen
-            </a>
-          </p>
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-ink-700 mb-1">
-            Anzahl Überstunden
-          </label>
-          <input
-            type="number"
-            step="0.5"
-            value={anzahlStunden}
-            onChange={(e) => setAnzahlStunden(e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-ink-700 mb-1">
-            Überstundenzuschlag (%, falls vertraglich vereinbart)
-          </label>
-          <input
-            type="number"
-            value={zuschlagProzent}
-            onChange={(e) => setZuschlagProzent(e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2"
-          />
-          <p className="mt-1 text-xs text-ink-500">
-            0, wenn Ihr Vertrag keinen Zuschlag vorsieht — ein Zuschlag ist
-            in Deutschland nicht gesetzlich vorgeschrieben.
-          </p>
-        </div>
-      </div>
+      <ToolCard
+        group="gehalt"
+        step={1}
+        title="Ihre Angaben"
+        description="Das Ergebnis aktualisiert sich bei jeder Eingabe."
+      >
+        <div className="space-y-5">
+          <Field
+            label="Ihr Bruttostundenlohn (EUR)"
+            htmlFor="ue-lohn"
+            hint={
+              <>
+                Noch nicht bekannt?{" "}
+                <Link href="/arbeitsrecht/stundenlohn-rechner" className="font-medium text-accent-800 underline underline-offset-2">
+                  Jetzt aus Monatsgehalt berechnen
+                </Link>
+              </>
+            }
+          >
+            <input
+              id="ue-lohn"
+              type="number"
+              inputMode="decimal"
+              min="0"
+              step="0.01"
+              value={stundenlohn}
+              onChange={(e) => setStundenlohn(e.target.value)}
+              className={inputClass}
+            />
+          </Field>
 
-      <div className="rounded-xl border border-accent-200 bg-accent-50 p-6 space-y-2">
-        <p className="text-sm text-ink-600">Vergütung für Ihre Überstunden</p>
-        <p className="text-3xl font-semibold text-accent-900">
-          {formatEUR(result.gesamt)}
-        </p>
-        {parseFloat(zuschlagProzent) > 0 && (
-          <p className="text-sm text-ink-700">
-            Grundvergütung {formatEUR(result.grundverguetung)} + Zuschlag{" "}
-            {formatEUR(result.zuschlag)}
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Anzahl Überstunden" htmlFor="ue-stunden">
+              <input
+                id="ue-stunden"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                step="0.5"
+                value={anzahlStunden}
+                onChange={(e) => setAnzahlStunden(e.target.value)}
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Überstundenzuschlag (%)" htmlFor="ue-zuschlag" optional>
+              <input
+                id="ue-zuschlag"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                value={zuschlagProzent}
+                onChange={(e) => setZuschlagProzent(e.target.value)}
+                className={inputClass}
+              />
+            </Field>
+          </div>
+          <p className="-mt-2 text-sm leading-snug text-ink-600">
+            0, wenn Ihr Vertrag keinen Zuschlag vorsieht — ein Zuschlag ist in Deutschland nicht gesetzlich
+            vorgeschrieben.
           </p>
+          <LocalNote />
+        </div>
+      </ToolCard>
+
+      <ResultPanel group="gehalt" label="Vergütung für Ihre Überstunden" value={formatEUR(result.gesamt)}>
+        {parseFloat(zuschlagProzent) > 0 && (
+          <ResultMeta>
+            Grundvergütung {formatEUR(result.grundverguetung)} + Zuschlag {formatEUR(result.zuschlag)}
+          </ResultMeta>
         )}
-      </div>
+      </ResultPanel>
     </div>
   );
 }

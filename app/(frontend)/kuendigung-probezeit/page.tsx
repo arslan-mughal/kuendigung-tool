@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import FaqSection from "@/components/FaqSection";
 import ToolCta from "@/components/ToolCta";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/kuendigung-probezeit");
   return buildPageMetadata("/kuendigung-probezeit", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Kündigung in der Probezeit 2026 – Frist & Ablauf",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Kündigung in der Probezeit: 2-Wochen-Frist, an jedem Tag kündbar, Form und Ablauf erklärt. Ratgeber für Arbeitnehmer – kostenlos, mit Rechtsgrundlage.",
     alternates: { canonical: "/kuendigung-probezeit" },
   });
 }
@@ -44,7 +53,7 @@ export default function KuendigungProbezeitPage() {
         Termin.
         </>
       }
-      aside={<ToolSidebar current="/kuendigung-probezeit" />}
+      path="/kuendigung-probezeit"
     >
       <div className="page-prose page-prose--flush">
       <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">

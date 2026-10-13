@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import { submitContact } from "./actions";
 import PageShell from "@/components/PageShell";
 import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/kontakt");
   return buildPageMetadata("/kontakt", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Kontakt – Ihre Nachricht an uns",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Fragen, Feedback oder Fehler gefunden? Schreiben Sie uns über das Formular. Hinweis: Wir bieten keine Rechtsberatung an, antworten aber persönlich.",
     alternates: { canonical: "/kontakt" },
   });
 }
@@ -33,12 +43,12 @@ export default async function KontaktPage({
       }
     >
       {params.sent && (
-        <p className="mb-4 rounded-lg bg-green-50 border border-green-200 text-green-800 px-4 py-3 text-sm">
+        <p className="mb-4 rounded-lg bg-accent-50 border border-accent-200 text-accent-900 px-4 py-3 text-sm">
           Danke — Ihre Nachricht ist angekommen.
         </p>
       )}
       {params.error && (
-        <p className="mb-4 rounded-lg bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm">
+        <p className="mb-4 rounded-lg bg-danger-50 border border-danger-300 text-danger-900 px-4 py-3 text-sm">
           Bitte füllen Sie alle Felder mit einer gültigen E-Mail-Adresse aus.
         </p>
       )}

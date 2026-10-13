@@ -8,6 +8,17 @@ import {
   formatEUR,
 } from "@/lib/stundenlohn";
 
+import {
+  Callout,
+  Field,
+  LocalNote,
+  NextStepLink,
+  RadioCards,
+  ResultPanel,
+  ToolCard,
+  inputClass,
+} from "@/components/tool/form";
+
 type Richtung = "monatToStunde" | "stundeToMonat";
 
 export default function StundenlohnRechnerForm() {
@@ -32,95 +43,82 @@ export default function StundenlohnRechnerForm() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-ink-200 p-6 space-y-4">
-        <div className="flex gap-4 text-sm">
-          <label className="flex items-center gap-2">
-            <input
-              type="radio"
-              checked={richtung === "monatToStunde"}
-              onChange={() => setRichtung("monatToStunde")}
-            />
-            Monatsgehalt → Stundenlohn
-          </label>
-          <label className="flex items-center gap-2">
-            <input
-              type="radio"
-              checked={richtung === "stundeToMonat"}
-              onChange={() => setRichtung("stundeToMonat")}
-            />
-            Stundenlohn → Monatsgehalt
-          </label>
-        </div>
-
-        {richtung === "monatToStunde" ? (
-          <div>
-            <label className="block text-sm font-medium text-ink-700 mb-1">
-              Bruttomonatsgehalt (EUR)
-            </label>
-            <input
-              type="number"
-              value={monatsgehalt}
-              onChange={(e) => setMonatsgehalt(e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-          </div>
-        ) : (
-          <div>
-            <label className="block text-sm font-medium text-ink-700 mb-1">
-              Bruttostundenlohn (EUR)
-            </label>
-            <input
-              type="number"
-              step="0.01"
-              value={stundenlohn}
-              onChange={(e) => setStundenlohn(e.target.value)}
-              className="w-full rounded-lg border border-ink-300 px-3 py-2"
-            />
-          </div>
-        )}
-
-        <div>
-          <label className="block text-sm font-medium text-ink-700 mb-1">
-            Wochenarbeitsstunden
-          </label>
-          <input
-            type="number"
-            value={wochenstunden}
-            onChange={(e) => setWochenstunden(e.target.value)}
-            className="w-full rounded-lg border border-ink-300 px-3 py-2"
+      <ToolCard
+        group="gehalt"
+        step={1}
+        title="Ihre Angaben"
+        description="Das Ergebnis aktualisiert sich bei jeder Eingabe."
+      >
+        <div className="space-y-5">
+          <RadioCards
+            name="richtung"
+            group="gehalt"
+            legend="Was möchten Sie berechnen?"
+            value={richtung}
+            onChange={setRichtung}
+            options={[
+              { value: "monatToStunde", label: "Monatsgehalt → Stundenlohn" },
+              { value: "stundeToMonat", label: "Stundenlohn → Monatsgehalt" },
+            ]}
           />
-        </div>
-      </div>
 
-      <div className="rounded-xl border border-accent-200 bg-accent-50 p-6 space-y-2">
-        {richtung === "monatToStunde" ? (
-          <>
-            <p className="text-sm text-ink-600">Ihr Bruttostundenlohn</p>
-            <p className="text-3xl font-semibold text-accent-900">
-              {formatEUR(ergebnisStundenlohn)}
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="text-sm text-ink-600">Ihr Bruttomonatsgehalt</p>
-            <p className="text-3xl font-semibold text-accent-900">
-              {formatEUR(ergebnisMonatsgehalt)}
-            </p>
-          </>
-        )}
+          <div className="grid gap-5 sm:grid-cols-2">
+            {richtung === "monatToStunde" ? (
+              <Field label="Bruttomonatsgehalt (EUR)" htmlFor="sl-monat">
+                <input
+                  id="sl-monat"
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  value={monatsgehalt}
+                  onChange={(e) => setMonatsgehalt(e.target.value)}
+                  className={inputClass}
+                />
+              </Field>
+            ) : (
+              <Field label="Bruttostundenlohn (EUR)" htmlFor="sl-stunde">
+                <input
+                  id="sl-stunde"
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  step="0.01"
+                  value={stundenlohn}
+                  onChange={(e) => setStundenlohn(e.target.value)}
+                  className={inputClass}
+                />
+              </Field>
+            )}
+
+            <Field label="Wochenarbeitsstunden" htmlFor="sl-wochenstunden">
+              <input
+                id="sl-wochenstunden"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                value={wochenstunden}
+                onChange={(e) => setWochenstunden(e.target.value)}
+                className={inputClass}
+              />
+            </Field>
+          </div>
+          <LocalNote />
+        </div>
+      </ToolCard>
+
+      <ResultPanel
+        group="gehalt"
+        label={richtung === "monatToStunde" ? "Ihr Bruttostundenlohn" : "Ihr Bruttomonatsgehalt"}
+        value={formatEUR(richtung === "monatToStunde" ? ergebnisStundenlohn : ergebnisMonatsgehalt)}
+      >
         {unterMindestlohn && (
-          <p className="text-xs text-red-800 bg-red-100 rounded-lg p-3">
-            Das liegt unter dem gesetzlichen Mindestlohn von aktuell{" "}
-            {formatEUR(AKTUELLER_MINDESTLOHN)} pro Stunde (MiLoG).
-          </p>
+          <Callout tone="danger" title="Unter dem gesetzlichen Mindestlohn">
+            Das liegt unter dem gesetzlichen Mindestlohn von aktuell {formatEUR(AKTUELLER_MINDESTLOHN)} pro Stunde
+            (MiLoG).
+          </Callout>
         )}
-        <a
-          href="/arbeitsrecht/ueberstunden-rechner"
-          className="inline-block mt-2 rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
-        >
-          Weiter zum Überstundenrechner
-        </a>
-      </div>
+        <NextStepLink href="/arbeitsrecht/ueberstunden-rechner">Weiter zum Überstundenrechner</NextStepLink>
+      </ResultPanel>
     </div>
   );
 }

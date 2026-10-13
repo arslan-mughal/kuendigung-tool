@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getStaticPageOverride } from "@/lib/static-page-settings";
 import { Suspense } from "react";
 import Link from "next/link";
 import MietkuendigungsschreibenForm from "@/components/MietkuendigungsschreibenForm";
 import FaqSection from "@/components/FaqSection";
 import { siteConfig } from "@/lib/site-config";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const override = await getStaticPageOverride("/wohnen/mietkuendigung-generator");
   return buildPageMetadata("/wohnen/mietkuendigung-generator", {
+    title: {
+      absolute:
+        override?.metaTitle?.trim() ||
+        "Mietkündigung erstellen – kostenlose Vorlage (PDF, 2026)",
+    },
+    description:
+      override?.metaDescription?.trim() ||
+      "Mietkündigung kostenlos erstellen: korrekte Frist nach § 573c BGB, DIN-5008-PDF sofort zum Ausdrucken. Ohne Anmeldung, 100 % in Ihrem Browser – kein Konto nötig.",
     alternates: { canonical: "/wohnen/mietkuendigung-generator" },
   });
 }
@@ -49,7 +58,7 @@ export default function MietkuendigungsschreibenGeneratorPage() {
         rechtssicher formatierte Mietkündigung als PDF herunter.
         </>
       }
-      aside={<ToolSidebar current="/wohnen/mietkuendigung-generator" />}
+      path="/wohnen/mietkuendigung-generator"
       tool={
       <Suspense fallback={<p className="text-ink-500">Lädt…</p>}>
         <MietkuendigungsschreibenForm />
@@ -71,7 +80,7 @@ export default function MietkuendigungsschreibenGeneratorPage() {
           </Link>{" "}
           — ein falsches Datum kann Ihre Kündigung um einen ganzen Monat
           verzögern. Für Geschäftsräume nutzen Sie stattdessen den{" "}
-          <Link href="/wohnen/gewerbemietvertrag-kuendigen" className="text-accent-700 underline">
+          <Link href="/gewerbe/gewerbemietkuendigungsfrist-rechner" className="text-accent-700 underline">
             Gewerbemietvertrag Kündigungsfrist Rechner
           </Link>
           , der Sie mit dem berechneten Termin zurück zu diesem Formular führt.

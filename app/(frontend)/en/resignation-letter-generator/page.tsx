@@ -5,7 +5,6 @@ import ResignationLetterForm from "@/components/en/ResignationLetterForm";
 import FaqSection from "@/components/FaqSection";
 import { siteConfig } from "@/lib/site-config";
 import PageShell from "@/components/PageShell";
-import ToolSidebar from "@/components/ToolSidebar";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/en/resignation-letter-generator", {
@@ -58,7 +57,7 @@ export default function ResignationLetterGeneratorPage() {
         resignation letter as a PDF.
         </>
       }
-      aside={<ToolSidebar current="/en/resignation-letter-generator" lang="en" />}
+      path="/en/resignation-letter-generator"
       tool={
       <Suspense fallback={<p className="text-ink-500">Loading…</p>}>
         <ResignationLetterForm />
