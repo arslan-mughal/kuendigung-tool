@@ -233,7 +233,7 @@ function ToolCard({
     >
       <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:col-start-1 sm:row-start-1 ${tone.icon}`}>{icon}</span>
       <span className="min-w-0 flex-1 sm:contents">
-        <span className="block font-semibold leading-snug text-ink-900 sm:col-start-2 sm:row-start-1 sm:flex sm:min-h-11 sm:items-center">{title}</span>
+        <span className="block font-semibold leading-snug text-ink-900 sm:col-start-2 sm:row-start-1 sm:flex sm:min-h-[2.75rem] sm:items-center">{title}</span>
         <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-ink-700 sm:col-span-2 sm:row-start-2 sm:mt-2 sm:line-clamp-none sm:self-start sm:leading-relaxed">{text}</span>
       </span>
       <ArrowRightIcon size={16} className="shrink-0 text-ink-500 sm:hidden" />
@@ -422,12 +422,12 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-linear-to-br from-accent-900 via-accent-800 to-accent-700 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-accent-900 via-accent-800 to-accent-700 text-white">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent-300/20 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-accent-400/20 blur-3xl" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.07] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)]"
+          className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:44px_44px]"
         />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-12 sm:pb-24 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-28 lg:pt-20">
@@ -436,7 +436,7 @@ export default async function HomePage() {
               <ScaleIcon size={16} className="mt-px shrink-0 text-accent-300 sm:mt-0" />
               <span>Kostenlose Werkzeuge für Kündigungen nach deutschem Recht</span>
             </p>
-            <h1 className="mb-5 font-serif text-[2rem] font-bold leading-[1.12] text-white text-balance wrap-break-words hyphens-auto sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mb-5 font-serif text-[2rem] font-bold leading-[1.12] text-white text-balance break-words hyphens-auto sm:text-5xl lg:text-[3.4rem]">
               Kündigungsfrist berechnen und Kündigungsschreiben erstellen
             </h1>
             <p className="mb-4 max-w-xl text-lg leading-relaxed text-accent-50">
@@ -514,7 +514,7 @@ export default async function HomePage() {
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-100 text-accent-800">
                 {item.icon}
               </span>
-              <span className="flex min-h-11 items-center text-[15px] font-semibold leading-snug text-ink-900 sm:text-base">{item.title}</span>
+              <span className="flex min-h-[2.75rem] items-center text-[15px] font-semibold leading-snug text-ink-900 sm:text-base">{item.title}</span>
               <span className="col-span-2 mt-2 block text-[13px] leading-snug text-ink-700 sm:text-sm">{item.text}</span>
             </li>
           ))}
@@ -758,7 +758,7 @@ export default async function HomePage() {
               const num = "bg-accent-100 text-accent-900";
               return (
                 <li key={f.titel} className={`rounded-2xl border border-t-4 border-ink-200 bg-white p-5 shadow-sm sm:p-6 ${accent}`}>
-                  <div className="mb-2 flex items-center gap-3 sm:min-h-14">
+                  <div className="mb-2 flex items-center gap-3 sm:min-h-[3.5rem]">
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-serif text-lg font-bold ${num}`}>{i + 1}</span>
                     <h3 className="text-lg font-semibold leading-snug text-ink-900">{f.titel}</h3>
                   </div>
@@ -773,7 +773,7 @@ export default async function HomePage() {
         <section
           id="vertrauen"
           aria-labelledby="vertrauen-heading"
-          className="scroll-mt-20 overflow-hidden rounded-3xl bg-linear-to-br from-accent-900 to-accent-800 p-5 text-white sm:p-10"
+          className="scroll-mt-20 overflow-hidden rounded-3xl bg-gradient-to-br from-accent-900 to-accent-800 p-5 text-white sm:p-10"
         >
           <div className="mb-8 max-w-3xl">
             <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-accent-300">Quellen &amp; Qualität</p>
@@ -814,7 +814,7 @@ export default async function HomePage() {
                   {pillar.icon}
                 </span>
                 <div className="sm:contents">
-                  <h3 className="mb-1.5 font-semibold leading-snug text-white sm:col-start-2 sm:row-start-1 sm:mb-0 sm:flex sm:min-h-11 sm:items-center">{pillar.title}</h3>
+                  <h3 className="mb-1.5 font-semibold leading-snug text-white sm:col-start-2 sm:row-start-1 sm:mb-0 sm:flex sm:min-h-[2.75rem] sm:items-center">{pillar.title}</h3>
                   <p className="text-sm leading-relaxed text-accent-50 sm:col-span-2 sm:row-start-2 sm:mt-2">{pillar.text}</p>
                 </div>
               </li>
@@ -881,10 +881,10 @@ export default async function HomePage() {
                       width={640}
                       height={335}
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="aspect-2/1 w-full object-cover md:aspect-[1.91/1]"
+                      className="aspect-[2/1] w-full object-cover md:aspect-[1.91/1]"
                     />
                   ) : (
-                    <div aria-hidden="true" className="hidden aspect-[1.91/1] w-full items-center justify-center bg-linear-to-br from-accent-100 to-accent-50 text-accent-800 md:flex">
+                    <div aria-hidden="true" className="hidden aspect-[1.91/1] w-full items-center justify-center bg-gradient-to-br from-accent-100 to-accent-50 text-accent-800 md:flex">
                       <BookIcon size={36} className="" />
                     </div>
                   )}
@@ -915,7 +915,7 @@ export default async function HomePage() {
         {/* Abschluss */}
         <section
           aria-labelledby="cta-heading"
-          className="rounded-3xl bg-linear-to-br from-accent-700 via-accent-800 to-accent-900 px-6 py-10 text-center text-white sm:px-10 sm:py-14"
+          className="rounded-3xl bg-gradient-to-br from-accent-700 via-accent-800 to-accent-900 px-6 py-10 text-center text-white sm:px-10 sm:py-14"
         >
           <h2 id="cta-heading" className="mb-3 font-serif text-2xl font-bold text-white sm:text-3xl">
             Bereit für Ihre Kündigung?

@@ -1,45 +1,43 @@
 # MeinKündigungsschreiben
 
-> Free tools for ending a German employment contract, rental agreement, or
-> calculating pay, correctly under German law. No signup, no cost. German
-> content is primary; a subset is also available in English for
-> non-German-speaking residents of Germany.
+> Kostenlose Werkzeuge und Ratgeber für Kündigungen nach deutschem Recht: Kündigungsfristen berechnen und Kündigungsschreiben als PDF erstellen — für Arbeitsvertrag, Mietwohnung und Gewerbemietvertrag.
+> Alle Rechner und Generatoren laufen vollständig im Browser. Eingegebene Daten werden nicht an einen Server übertragen oder gespeichert. Keine Anmeldung, keine Kosten.
+> Grundlage sind die Gesetze selbst: § 622 BGB (Kündigungsfristen im Arbeitsverhältnis), § 573c BGB (Mietkündigungsfrist), § 580a BGB (Gewerbemiete), § 623 BGB (Schriftform), § 626 BGB (fristlose Kündigung), § 20/§ 22 BBiG (Berufsausbildung) und das Mindestlohngesetz. Jedes Ergebnis nennt seine Rechtsgrundlage.
+> Die Inhalte bilden die gesetzliche Regel für den Standardfall ab und ersetzen keine Rechtsberatung. Alle Angaben ohne Gewähr. Stand: Oktober 2026.
 
-MeinKündigungsschreiben provides calculators and document generators
-grounded in specific German statutes — § 622 BGB (employment notice
-periods), § 573c BGB (rental notice periods), § 626 BGB (immediate
-termination for cause), § 20/§ 22 BBiG (apprenticeship termination), and
-the Mindestlohngesetz (statutory minimum wage). Every result states its
-legal basis. This site does not provide legal advice and does not replace
-consultation with a lawyer for an individual case.
+## Werkzeuge (Rechner & Generatoren)
 
-## Employment (Arbeitsvertrag)
+- [Kündigungsfrist berechnen](https://www.meinkuendigungsschreiben.de/arbeitsrecht/kuendigungsfrist-rechner): Kündigungsfrist nach § 622 BGB — Standardfall, Probezeit, Auszubildende (BBiG) und fristlose Kündigung (§ 626 BGB, inklusive 2-Wochen-Frist nach § 626 Abs. 2 BGB).
+- [Kündigungsschreiben erstellen](https://www.meinkuendigungsschreiben.de/arbeitsrecht/kuendigungsschreiben-generator): Formal korrektes Kündigungsschreiben als PDF zum Ausdrucken (DIN 5008), mit Bitte um Eingangsbestätigung. Form: schriftlich mit Originalunterschrift (§ 623 BGB).
+- [Aufhebungsvertrag erstellen](https://www.meinkuendigungsschreiben.de/arbeitsrecht/aufhebungsvertrag-generator): Entwurf für eine einvernehmliche Beendigung des Arbeitsverhältnisses. Erklärt das Sperrzeit-Risiko beim Arbeitslosengeld nach § 159 SGB III.
+- [Mietkündigungsfrist berechnen](https://www.meinkuendigungsschreiben.de/wohnen/mietkuendigung-rechner): Kündigungsfrist für Mieter nach § 573c BGB, inklusive der 3-Werktage-Regel (Zugang bis zum 3. Werktag des Monats). Mieterfrist: 3 Monate, schriftlich (§ 568 BGB).
+- [Mietkündigung erstellen](https://www.meinkuendigungsschreiben.de/wohnen/mietkuendigung-generator): Kündigung der Mietwohnung als PDF, mit vorgeschlagenem Übergabetermin.
+- [Gewerbemietvertrag Kündigungsfrist Rechner](https://www.meinkuendigungsschreiben.de/gewerbe/gewerbemietkuendigungsfrist-rechner): Kündigungsfrist für Geschäftsräume nach § 580a Abs. 2 BGB. Stichtag: 3. Werktag des Quartals, Vertragsende zum Ende des nächsten Quartals. Vorlaufzeit: ca. 6 bis 9 Monate. Hinweis: § 580a BGB ist abdingbar — die meisten Gewerbemietverträge enthalten eigene Fristen, die vorgehen.
+- [Stundenlohn berechnen](https://www.meinkuendigungsschreiben.de/arbeitsrecht/stundenlohn-rechner): Monatsgehalt in Stundenlohn umrechnen und zurück, mit Vergleich zum gesetzlichen Mindestlohn.
+- [Überstunden berechnen](https://www.meinkuendigungsschreiben.de/arbeitsrecht/ueberstunden-rechner): Vergütung für geleistete Überstunden ermitteln. Hinweis: In Deutschland gibt es keine allgemeine gesetzliche Überstundenzuschlagspflicht.
 
-- [Kündigungsfristrechner](https://www.meinkuendigungsschreiben.de/arbeitsrecht/kuendigungsfrist-rechner): Notice period calculator under § 622 BGB — covers the standard case, probation, apprenticeships (BBiG), and immediate termination (§ 626 BGB, including the 2-week Erklärungsfrist).
-- [Kündigungsschreiben-Generator](https://www.meinkuendigungsschreiben.de/arbeitsrecht/kuendigungsschreiben-generator): Generates a DIN 5008-formatted resignation letter as a PDF.
-- [Aufhebungsvertrag-Generator](https://www.meinkuendigungsschreiben.de/arbeitsrecht/aufhebungsvertrag-generator): Draft for a mutual termination agreement; explains the Sperrzeit (unemployment-benefit waiting period) risk under § 159 SGB III.
+## Ratgeber & Muster
 
-## Rental (Miete)
+- [Kündigungsschreiben Muster](https://www.meinkuendigungsschreiben.de/arbeitsrecht/kuendigungsschreiben-muster): Was ein Kündigungsschreiben rechtlich braucht, inklusive der Schriftform nach § 623 BGB.
+- [Kündigung in der Probezeit](https://www.meinkuendigungsschreiben.de/kuendigung-probezeit): 2 Wochen Frist nach § 622 Abs. 3 BGB, Kündigung zu jedem Kalendertag möglich, maximal 6 Monate Probezeit.
+- [Kündigungsfrist beim Minijob](https://www.meinkuendigungsschreiben.de/kuendigung-minijob): Fristen und Besonderheiten bei der Kündigung eines Minijobs.
+- [Fristlose Kündigung als Arbeitnehmer](https://www.meinkuendigungsschreiben.de/fristlose-kuendigung): Wichtiger Grund nach § 626 BGB, Kündigung binnen 2 Wochen ab Kenntnis.
+- [Aufhebungsvertrag: Worauf Sie achten sollten](https://www.meinkuendigungsschreiben.de/aufhebungsvertrag-muster): Chancen und Risiken eines Aufhebungsvertrags, inklusive Sperrzeit beim Arbeitslosengeld.
+- [Mietkündigung Muster](https://www.meinkuendigungsschreiben.de/wohnen/mietkuendigung-muster): Was in eine Mietkündigung wirklich rein muss.
 
-- [Mietkündigungsfristrechner](https://www.meinkuendigungsschreiben.de/wohnen/mietkuendigung-rechner): Tenant-side rental notice period calculator under § 573c BGB, including the "3rd Werktag of the month" cutoff rule.
-- [Mietkündigungsschreiben-Generator](https://www.meinkuendigungsschreiben.de/wohnen/mietkuendigung-generator): Generates a formal rental termination letter as a PDF.
-- [Gewerbemietvertrag Kündigungsfrist Rechner](https://www.meinkuendigungsschreiben.de/wohnen/gewerbemietvertrag-kuendigen): Commercial lease (Geschäftsräume) notice period calculator under § 580a Abs. 2 BGB — the 3rd-working-day-of-the-quarter cutoff, effective at the end of the following quarter. Notes that this is dispositive law: most commercial leases override it with their own term/notice clauses.
+## Blog
 
-## Salary (Gehalt)
-
-- [Stundenlohnrechner](https://www.meinkuendigungsschreiben.de/arbeitsrecht/stundenlohn-rechner): Converts monthly salary to hourly wage and back, with a statutory minimum wage comparison.
-- [Überstundenrechner](https://www.meinkuendigungsschreiben.de/arbeitsrecht/ueberstunden-rechner): Calculates overtime pay; explains that Germany has no general statutory overtime premium.
-
-## Guides (Ratgeber)
-
-- [Kündigungsschreiben Muster](https://www.meinkuendigungsschreiben.de/arbeitsrecht/kuendigungsschreiben-muster): What a resignation letter legally requires, including the § 623 BGB written-form rule.
-- [Kündigung in der Probezeit](https://www.meinkuendigungsschreiben.de/kuendigung-probezeit)
-- [Kündigungsfrist beim Minijob](https://www.meinkuendigungsschreiben.de/kuendigung-minijob)
-- [Fristlose Kündigung](https://www.meinkuendigungsschreiben.de/fristlose-kuendigung)
-- [Aufhebungsvertrag](https://www.meinkuendigungsschreiben.de/aufhebungsvertrag-muster)
-- [Mietkündigung Muster](https://www.meinkuendigungsschreiben.de/wohnen/mietkuendigung-muster)
+- [Ratgeber-Blog](https://www.meinkuendigungsschreiben.de/blog): Ratgeber-Artikel zu Fristen, Formen und Sonderfällen bei Kündigungen.
+- [Gewerbemietvertrag: Kündigungsfrist](https://www.meinkuendigungsschreiben.de/blog/gewerbemietvertrag-kuendigungsfrist): Ratgeber zur Kündigungsfrist bei Gewerbemietverträgen nach § 580a BGB.
 
 ## English
 
-- [Notice Period Calculator](https://www.meinkuendigungsschreiben.de/en/notice-period-calculator): English-language interface for the § 622 BGB calculator above. The generated resignation letter itself is in German, since it must be sent to a German employer.
-- [Resignation Letter Generator](https://www.meinkuendigungsschreiben.de/en/resignation-letter-generator)
+- [Notice Period Calculator](https://www.meinkuendigungsschreiben.de/en/notice-period-calculator): English-language interface for the § 622 BGB calculator above.
+- [Resignation Letter Generator](https://www.meinkuendigungsschreiben.de/en/resignation-letter-generator): English-language interface for the resignation letter generator. The generated letter itself is in German, since it must be sent to a German employer.
+
+## Über die Seite
+
+- [Über uns](https://www.meinkuendigungsschreiben.de/ueber-uns): Quellen, Methodik und Grenzen der Werkzeuge.
+- [Kontakt](https://www.meinkuendigungsschreiben.de/kontakt): Kontaktformular.
+- [Impressum](https://www.meinkuendigungsschreiben.de/impressum): Angaben gemäß § 5 DDG.
+- [Datenschutz](https://www.meinkuendigungsschreiben.de/datenschutz): Datenschutzerklärung nach Art. 13 DSGVO.
