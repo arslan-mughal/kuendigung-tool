@@ -157,11 +157,11 @@ export default function UeberUnsPage() {
 
       <p className="mt-10 text-sm text-ink-600">
         Zuletzt aktualisiert: Oktober 2026 · Verantwortlich für den Inhalt:{" "}
-        [PLATZHALTER: Name / Betreiber wie im{" "}
+        Muhammad Arslan Bashir (siehe{" "}
         <Link href="/impressum" className="underline">
           Impressum
         </Link>
-        ]
+        )
       </p>
     </PageShell>
   );

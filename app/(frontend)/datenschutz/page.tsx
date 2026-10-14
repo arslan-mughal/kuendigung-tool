@@ -13,24 +13,21 @@ export default function DatenschutzPage() {
   return (
     <PageShell adScope="none" title="Datenschutzerklärung" aside={<LegalAside current="/datenschutz" />}>
       <div className="prose prose-slate max-w-none prose-a:text-accent-700">
-      <p className="text-sm text-warn-900 bg-warn-50 border border-warn-300 rounded-lg p-4 mb-6">
-        ⚠️ Vorlage nach Art. 13 DSGVO — vor dem Launch alle [PLATZHALTER]
-        mit den tatsächlichen Angaben füllen und um jeden Dienst ergänzen,
-        der tatsächlich eingesetzt wird (z. B. Google Analytics, AdSense,
-        Cookie-Consent). Kein Ersatz für eine rechtliche Prüfung.
-      </p>
-
       <h2 className="font-semibold mt-6 mb-2">1. Verantwortlicher</h2>
       <p>
         Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO)
         ist:
       </p>
       <p>
-        [PLATZHALTER: Name bzw. Firmenname — wie im Impressum]
+        Muhammad Arslan Bashir
         <br />
-        [PLATZHALTER: Anschrift — wie im Impressum]
+        House P-23, St. 6, Saani Road, Ruldo Chowk
         <br />
-        E-Mail: [PLATZHALTER: E-Mail-Adresse]
+        Gul Raheem Town, Faisalabad 38000
+        <br />
+        Punjab, Pakistan
+        <br />
+        E-Mail: info@meinkuendigungsschreiben.de
       </p>
 
       <h2 className="font-semibold mt-6 mb-2">2. Hosting und Server-Logfiles</h2>
@@ -61,14 +58,12 @@ export default function DatenschutzPage() {
         EU-Kommission vor; die Übertragung stützt sich auf einen
         Auftragsverarbeitungsvertrag (Data Processing Addendum) mit den
         EU-Standardvertragsklauseln gemäß Art. 46 Abs. 2 lit. c DSGVO.
-        [PLATZHALTER: Prüfen und ggf. anpassen, sobald ein anderer
-        Hosting-Anbieter oder CDN eingesetzt wird.]
       </p>
       <p>
-        <strong>Speicherdauer:</strong> Logfiles werden [PLATZHALTER:
-        Speicherdauer angeben, z. B. „für 30 Tage“] gespeichert und danach
-        automatisch gelöscht, sofern keine längere Aufbewahrung zur Abwehr
-        oder Verfolgung von Angriffen erforderlich ist.
+        <strong>Speicherdauer:</strong> Logfiles werden für maximal 7 Tage
+        gespeichert und danach automatisch gelöscht, sofern keine längere
+        Aufbewahrung zur Abwehr oder Verfolgung von Angriffen erforderlich
+        ist.
       </p>
 
       <h2 className="font-semibold mt-6 mb-2">
@@ -100,26 +95,23 @@ export default function DatenschutzPage() {
         f DSGVO (berechtigtes Interesse an der Bearbeitung von Anfragen).
       </p>
       <p>
-        <strong>Speicherdauer:</strong> Die Nachrichten werden
-        [PLATZHALTER: Speicherdauer angeben, z. B. „bis zum Abschluss der
-        Bearbeitung Ihrer Anfrage und danach für 12 Monate“] aufbewahrt und
-        anschließend gelöscht, sofern keine gesetzlichen
-        Aufbewahrungspflichten entgegenstehen. [PLATZHALTER: E-Mail-Dienst
-        für den Versand benennen, z. B. Resend, inkl. Auftragsverarbeitung.]
+        <strong>Speicherdauer:</strong> Die Nachrichten werden bis zum
+        Abschluss der Bearbeitung Ihrer Anfrage und danach für 12 Monate
+        aufbewahrt und anschließend gelöscht, sofern keine gesetzlichen
+        Aufbewahrungspflichten entgegenstehen. Die Nachrichten werden an
+        das E-Mail-Postfach des Betreibers bei Namecheap, Inc. übermittelt.
       </p>
 
       <h2 className="font-semibold mt-6 mb-2">
-        5. Cookies, Analyse und Werbung — nur falls eingesetzt
+        5. Cookies, Analyse und Werbung
       </h2>
       <p>
-        [PLATZHALTER: Diesen Abschnitt nur ausfüllen, wenn tatsächlich
-        Dienste wie Google Analytics, Google AdSense oder vergleichbare
-        Analyse-/Werbedienste eingebunden sind. Dann jeweils benennen:
-        Anbieter mit Anschrift, Zweck, Rechtsgrundlage (in der Regel Art. 6
-        Abs. 1 lit. a DSGVO / Einwilligung über ein Consent-Banner),
-        Speicherdauer, Drittlandtransfer (USA) und Widerspruchs- bzw.
-        Widerrufsmöglichkeit. Solange keine solchen Dienste aktiv sind,
-        diesen Abschnitt entfernen.]
+        Auf den öffentlichen Seiten dieser Website werden keine Cookies zu
+        Analyse- oder Werbezwecken eingesetzt und keine Analyse- oder
+        Werbedienste wie Google Analytics oder Google AdSense verwendet.
+        Sollten solche Dienste künftig eingesetzt werden, wird diese
+        Erklärung entsprechend ergänzt und — soweit erforderlich — eine
+        Einwilligung eingeholt.
       </p>
 
       <h2 className="font-semibold mt-6 mb-2">6. Empfänger von Daten</h2>

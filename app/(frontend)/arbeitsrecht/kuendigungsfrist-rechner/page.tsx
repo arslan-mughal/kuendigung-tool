@@ -229,8 +229,7 @@ export default function KuendigungsfristrechnerPage() {
       Rechtsberatung. Alle Angaben ohne Gewähr; Rechtsstand Oktober 2026.
       </p>
       <p className="mt-2 text-sm text-ink-600">
-        Zuletzt geprüft: Oktober 2026 · Redaktion: [PLATZHALTER: Name,
-      Qualifikation]
+        Zuletzt geprüft: Oktober 2026 · Redaktion: Muhammad Arslan Bashir
       </p>
     </PageShell>
   );

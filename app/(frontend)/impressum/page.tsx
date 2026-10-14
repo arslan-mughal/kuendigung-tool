@@ -13,54 +13,30 @@ export default function ImpressumPage() {
   return (
     <PageShell adScope="none" title="Impressum" aside={<LegalAside current="/impressum" />}>
       <div className="prose prose-slate max-w-none prose-a:text-accent-700">
-      <p className="text-sm text-warn-900 bg-warn-50 border border-warn-300 rounded-lg p-4 mb-6">
-        ⚠️ Vorlage — vor dem Launch alle [PLATZHALTER] mit den echten
-        Angaben ersetzen. Ein unvollständiges Impressum ist einer der
-        häufigsten Abmahngründe für deutsche Websites. Im Zweifel einen
-        Impressums-Generator nutzen oder anwaltlich prüfen lassen.
-      </p>
-
       <h2 className="font-semibold mt-6 mb-2">Angaben gemäß § 5 DDG</h2>
       <p>
-        [PLATZHALTER: Vor- und Nachname bzw. Firmenname]
+        Muhammad Arslan Bashir
         <br />
-        [PLATZHALTER: Straße und Hausnummer]
+        House P-23, St. 6, Saani Road, Ruldo Chowk
         <br />
-        [PLATZHALTER: PLZ und Ort]
+        Gul Raheem Town, Faisalabad 38000
         <br />
-        [PLATZHALTER: Land]
-      </p>
-      <p>
-        [PLATZHALTER: Bei juristischen Personen — Vertretungsberechtigte/r,
-        z. B. Geschäftsführer/in: Name]
-        <br />
-        [PLATZHALTER: Bei eingetragenen Unternehmen — Registergericht und
-        Registernummer, z. B. Amtsgericht Musterstadt, HRB 12345]
+        Punjab, Pakistan
       </p>
 
       <h2 className="font-semibold mt-6 mb-2">Kontakt</h2>
       <p>
-        Telefon: [PLATZHALTER: Telefonnummer]
+        Telefon: +92-331-3456721
         <br />
-        E-Mail: [PLATZHALTER: E-Mail-Adresse]
-      </p>
-
-      <h2 className="font-semibold mt-6 mb-2">
-        Umsatzsteuer-ID
-      </h2>
-      <p>
-        Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:
-        [PLATZHALTER: USt-IdNr. — falls keine erteilt wurde, diesen Abschnitt
-        entfernen]
+        E-Mail: info@meinkuendigungsschreiben.de
       </p>
 
       <h2 className="font-semibold mt-6 mb-2">
         Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
       </h2>
       <p>
-        [PLATZHALTER: Name und Anschrift der für redaktionelle Inhalte
-        (Blog) verantwortlichen Person — kann mit den Angaben oben
-        identisch sein]
+        Muhammad Arslan Bashir, House P-23, St. 6, Saani Road, Ruldo
+        Chowk, Gul Raheem Town, Faisalabad 38000, Punjab, Pakistan
       </p>
 
       <h2 className="font-semibold mt-6 mb-2">EU-Streitschlichtung</h2>
