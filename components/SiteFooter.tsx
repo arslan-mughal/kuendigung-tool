@@ -256,12 +256,12 @@ export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
         {/* Vertrauens-Badges: das Alleinstellungsmerkmal gegenüber kostenpflichtigen Versanddiensten */}
         <ul
           aria-label={locale === "en" ? "Our promise" : "Unser Versprechen"}
-          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-ink-700 pt-6 md:mt-10"
+          className="mt-8 grid grid-cols-3 items-start gap-x-2 gap-y-3 border-t border-ink-700 pt-6 md:mt-10 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-2.5"
         >
           {t.badges.map((b) => (
-            <li key={b.text} className="flex items-center gap-2 text-sm font-semibold text-ink-100">
+            <li key={b.text} className="flex min-w-0 flex-col items-center gap-1.5 text-center text-[11.5px] font-semibold leading-snug text-ink-100 md:flex-row md:text-left md:text-sm">
               {badgeIcon(b.icon)}
-              {b.text}
+              <span>{b.text}</span>
             </li>
           ))}
         </ul>

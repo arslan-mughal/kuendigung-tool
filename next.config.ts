@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Don't advertise the framework in the Server/X-Powered-By header.
   poweredByHeader: false,
+  // Strip console.* from the production client bundle (less JS to parse).
+  compiler: {
+    removeConsole: true,
+  },
 
   async headers() {
     // Global security headers for the public site. The frontend loads

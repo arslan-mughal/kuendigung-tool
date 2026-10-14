@@ -304,15 +304,7 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
             </Link>
           </div>
 
-          {/* CTA, Tablet und Mobil: immer sichtbar, ohne das Menü zu öffnen */}
-          <Link
-            href={t.ctaHref}
-            className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-accent-700 px-3.5 text-[15px] font-bold text-white shadow-sm transition-colors hover:bg-accent-800 lg:hidden ${focusRing}`}
-          >
-            <span className="hidden min-[420px]:inline">{t.cta}</span>
-            <span className="min-[420px]:hidden">{t.ctaShort}</span>
-            <ArrowRightIcon size={15} />
-          </Link>
+          {/* Kein Header-CTA auf Mobilgeräten (bewusst entfernt): Der Zugang zu den Werkzeugen läuft über das Menü bzw. die Startseiten-CTAs. */}
 
           {/* Menü-Button, Tablet und Mobil */}
           <button
