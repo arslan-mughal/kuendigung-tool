@@ -14,11 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: {
       absolute:
         override?.metaTitle?.trim() ||
-        "Mietkündigungsfrist berechnen (§ 573c BGB) – kostenlos",
+        "3 Monate Kündigungsfrist Rechner Wohnung – kostenlos",
     },
     description:
       override?.metaDescription?.trim() ||
-      "Kündigungsfrist für Ihre Mietwohnung nach § 573c BGB berechnen: 3-Monats-Frist und 3-Werktage-Regel exakt ermitteln. Kostenlos, ohne Anmeldung, sofort im Browser.",
+      "Kündigungsfrist für Ihre Mietwohnung berechnen: 3-Monats-Frist nach § 573c BGB mit 3-Werktage-Regel exakt ermitteln. Kostenloser Rechner, ohne Anmeldung.",
     alternates: { canonical: "/wohnen/mietkuendigung-rechner" },
   });
 }
@@ -26,16 +26,38 @@ export async function generateMetadata(): Promise<Metadata> {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Mietkündigungsfristrechner",
+  name: "3 Monate Kündigungsfrist Rechner Wohnung",
   url: `${siteConfig.url}/wohnen/mietkuendigung-rechner`,
   applicationCategory: "UtilityApplication",
   operatingSystem: "Any (Web-Browser)",
   offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   description:
-    "Berechnet die gesetzliche Kündigungsfrist für Mieter nach § 573c BGB.",
+    "Berechnet die Kündigungsfrist für Mietwohnungen nach § 573c BGB: 3 Monate für Mieter, gestaffelte Fristen für Vermieter – inklusive Tabelle und 3-Werktage-Regel.",
 };
 
+const fristenTabelle: Array<[string, string, string, string]> = [
+  ["Mieter", "beliebig – auch nach 20 Jahren", "3 Monate", "zum Monatsende"],
+  ["Vermieter", "bis 5 Jahre", "3 Monate", "zum Monatsende"],
+  ["Vermieter", "5 bis 8 Jahre", "6 Monate", "zum Monatsende"],
+  ["Vermieter", "ab 8 Jahre", "9 Monate", "zum Monatsende"],
+];
+
 const faq = [
+  {
+    frage: "Wie lang ist die Kündigungsfrist als Mieter nach 20 Jahren?",
+    antwort:
+      "Unverändert 3 Monate zum Monatsende — die Wohndauer ändert an Ihrer Kündigungsfrist als Mieter nichts, auch nicht nach 20 Jahren. Für den Vermieter gilt nach 20 Jahren dagegen die längste Staffel: 9 Monate (§ 573c Abs. 1 S. 2 BGB). Vorsicht vor zwei verbreiteten Irrtümern: Eine „12-Monats-Frist nach 10 Jahren“ gibt es im geltenden Recht nicht (sie galt nur für einzelne Altverträge von vor 2001). Und die 9-Monats-Staffel betrifft ausschließlich die Vermieterkündigung — als Mieter kündigen Sie auch nach 20 Jahren mit 3 Monaten.",
+  },
+  {
+    frage: "Zählt der Samstag als Werktag bei der 3-Werktage-Regel?",
+    antwort:
+      "Ja. Samstage zählen als Werktag, nur Sonntage und gesetzliche Feiertage nicht. Fällt der 3. Werktag auf einen Sonntag oder Feiertag, verschiebt sich der Stichtag auf den nächsten Werktag. Der Rechner oben berücksichtigt Wochenenden und Feiertage automatisch.",
+  },
+  {
+    frage: "Kann der Vermieter die Wohnung ohne Grund kündigen?",
+    antwort:
+      "Nein. Anders als der Mieter braucht der Vermieter für eine ordentliche Kündigung ein berechtigtes Interesse nach § 573 BGB — typischerweise Eigenbedarf oder die Hinderung einer angemessenen wirtschaftlichen Verwertung. Eine grundlose ordentliche Kündigung ist unwirksam; als Mieter können Sie ihr innerhalb der Fristen widersprechen.",
+  },
   {
     frage: "Warum reicht die reine Kalenderrechnung hier nicht aus?",
     antwort:
@@ -56,12 +78,12 @@ const faq = [
 export default function MietkuendigungsfristrechnerPage() {
   return (
     <PageShell
-      title="Mietkündigungsfrist berechnen"
+      title="3 Monate Kündigungsfrist Rechner für die Wohnung"
       lead={
         <>
           Ermitteln Sie Ihren frühestmöglichen Kündigungstermin für Ihre
-        Wohnung nach § 573c BGB — inklusive korrekter Berücksichtigung
-        von Wochenenden und gesetzlichen Feiertagen.
+          Mietwohnung nach § 573c BGB — 3-Monats-Frist inklusive korrekter
+          Berücksichtigung von Wochenenden und gesetzlichen Feiertagen.
         </>
       }
       path="/wohnen/mietkuendigung-rechner"
@@ -97,6 +119,84 @@ export default function MietkuendigungsfristrechnerPage() {
           </Link>
           .
         </p>
+
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Kündigungsfrist Wohnung: Tabelle für Mieter und Vermieter
+        </h2>
+        <p>
+          Die gesetzliche Kündigungsfrist für Wohnraum steht in § 573c
+          BGB. Für Mieter ist sie immer gleich, für Vermieter ist sie
+          nach der Wohndauer gestaffelt:
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-ink-200">
+          <table className="w-full text-left text-sm">
+            <caption className="sr-only">
+              Kündigungsfristen für Mietwohnungen nach § 573c BGB: Mieter und Vermieter
+            </caption>
+            <thead className="bg-ink-50">
+              <tr>
+                <th scope="col" className="px-4 py-2 font-semibold">
+                  Kündigung durch
+                </th>
+                <th scope="col" className="px-4 py-2 font-semibold">
+                  Wohndauer
+                </th>
+                <th scope="col" className="px-4 py-2 font-semibold">
+                  Kündigungsfrist
+                </th>
+                <th scope="col" className="px-4 py-2 font-semibold">
+                  Wirksam zum
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {fristenTabelle.map(([wer, dauer, frist, termin]) => (
+                <tr key={`${wer}-${dauer}`} className="border-t border-ink-200">
+                  <td className="px-4 py-2 font-medium">{wer}</td>
+                  <td className="px-4 py-2">{dauer}</td>
+                  <td className="px-4 py-2">{frist}</td>
+                  <td className="px-4 py-2">{termin}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-ink-600">
+          Maßgeblich ist jeweils der Zugang der Kündigung spätestens am
+          3. Werktag des Monats (§ 573c Abs. 1 S. 1 BGB); Samstage zählen
+          als Werktag. Die Kündigung bedarf der Schriftform (§ 568 BGB).
+        </p>
+
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Kündigungsfrist Wohnung für Mieter
+        </h2>
+        <p>
+          Als Mieter kündigen Sie <strong>immer mit 3 Monaten zum
+          Monatsende</strong> — unabhängig davon, ob Sie ein Jahr oder
+          20 Jahre in der Wohnung leben. Die Wohndauer verlängert Ihre
+          Frist nicht. Achten Sie nur auf den Stichtag: Ihre schriftliche
+          Kündigung muss spätestens am 3. Werktag eines Monats beim
+          Vermieter zugehen. Den fertigen Brief erstellen Sie mit unserem{" "}
+          <Link href="/wohnen/mietkuendigung-generator" className="text-accent-700 underline">
+            kostenlosen Mietkündigung-Generator
+          </Link>
+          .
+        </p>
+
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Kündigungsfrist Wohnung für Vermieter
+        </h2>
+        <p>
+          Für den Vermieter ist die ordentliche Kündigungsfrist{" "}
+          <strong>gestaffelt</strong> (§ 573c Abs. 1 S. 2 BGB): Bis zu
+          5 Jahre Wohndauer beträgt sie 3 Monate, von 5 bis 8 Jahren
+          6 Monate und ab 8 Jahren 9 Monate — nach 20 Jahren kündigt der
+          Vermieter also mit 9 Monaten Frist. Anders als der Mieter
+          braucht der Vermieter zusätzlich einen Kündigungsgrund
+          (§ 573 BGB), etwa Eigenbedarf. Sonderregeln gelten unter
+          anderem bei einer Zweizimmerwohnung im selbst bewohnten Haus
+          des Vermieters (§ 573a BGB).
+        </p>
       </div>
 
       <div className="mt-8">
@@ -108,6 +208,14 @@ export default function MietkuendigungsfristrechnerPage() {
       </div>
 
       <FaqSection items={faq} />
+
+      <p className="mt-10 text-sm text-ink-600">
+        <strong>Hinweis:</strong> Diese Informationen ersetzen keine
+        Rechtsberatung. Alle Angaben ohne Gewähr; Rechtsstand Oktober 2026.
+      </p>
+      <p className="mt-2 text-sm text-ink-600">
+        Zuletzt geprüft: Oktober 2026 · Redaktion: Muhammad Arslan Bashir
+      </p>
     </PageShell>
   );
 }

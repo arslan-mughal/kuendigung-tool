@@ -48,9 +48,9 @@ export const STATIC_PAGES: readonly StaticPageDef[] = [
     path: "/arbeitsrecht/kuendigungsfrist-rechner",
     label: "Kündigungsfrist berechnen",
     group: "tools",
-    title: "Kündigungsfrist berechnen (§ 622 BGB) — kostenlos",
+    title: "Kündigungsfrist berechnen Arbeitnehmer kostenlos",
     description:
-      "Kostenloser Kündigungsfristrechner für Arbeitnehmer: Ermitteln Sie in Sekunden Ihren frühestmöglichen Kündigungstermin nach § 622 BGB — auch für Probezeit, Ausbildung und fristlose Kündigung.",
+      "Kündigungsfrist als Arbeitnehmer kostenlos berechnen: Ihr frühestmöglicher Kündigungstermin nach § 622 BGB — auch Probezeit, Ausbildung, fristlose Kündigung.",
   },
   {
     path: "/arbeitsrecht/kuendigungsschreiben-generator",
@@ -72,9 +72,9 @@ export const STATIC_PAGES: readonly StaticPageDef[] = [
     path: "/wohnen/mietkuendigung-rechner",
     label: "Mietkündigungsfrist berechnen",
     group: "tools",
-    title: "Mietkündigungsfrist berechnen (§ 573c BGB) — kostenlos",
+    title: "3 Monate Kündigungsfrist Rechner Wohnung – kostenlos",
     description:
-      "Kostenloser Rechner für die Kündigungsfrist bei Wohnraummiete: ermitteln Sie in Sekunden Ihren frühestmöglichen Kündigungstermin nach § 573c BGB inklusive 3-Werktage-Regel.",
+      "Kündigungsfrist für Ihre Mietwohnung berechnen: 3-Monats-Frist nach § 573c BGB mit 3-Werktage-Regel exakt ermitteln. Kostenloser Rechner, ohne Anmeldung.",
   },
   {
     path: "/wohnen/mietkuendigung-generator",

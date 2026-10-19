@@ -14,11 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: {
       absolute:
         override?.metaTitle?.trim() ||
-        "Kündigungsfrist berechnen (§ 622 BGB) – kostenlos 2026",
+        "Kündigungsfrist berechnen Arbeitnehmer kostenlos",
     },
     description:
       override?.metaDescription?.trim() ||
-      "Ihre Kündigungsfrist nach § 622 BGB berechnen: frühestmöglicher Termin für Arbeitnehmer – auch Probezeit, Ausbildung und fristlose Kündigung. Kostenlos, sofort.",
+      "Kündigungsfrist als Arbeitnehmer kostenlos berechnen: Ihr frühestmöglicher Kündigungstermin nach § 622 BGB – auch Probezeit, Ausbildung, fristlose Kündigung.",
     alternates: {
       canonical: "/arbeitsrecht/kuendigungsfrist-rechner",
       languages: {
@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Kündigungsfristrechner",
+  name: "Kündigungsfrist berechnen Arbeitnehmer – kostenloser Rechner",
   url: `${siteConfig.url}/arbeitsrecht/kuendigungsfrist-rechner`,
   applicationCategory: "UtilityApplication",
   operatingSystem: "Any (Web-Browser)",
@@ -52,6 +52,11 @@ const arbeitgeberStaffel: Array<[string, string]> = [
 ];
 
 const faq = [
+  {
+    frage: "Verlängert sich meine Kündigungsfrist als Arbeitnehmer mit der Betriebszugehörigkeit?",
+    antwort:
+      "Nein. Die gestaffelten Fristen des § 622 Abs. 2 BGB — bis zu sieben Monate zum Monatsende — gelten nur für Kündigungen durch den Arbeitgeber. Als Arbeitnehmer kündigen Sie grundsätzlich mit vier Wochen zum 15. oder zum Monatsende, egal wie lange Sie schon dabei sind. Längere Fristen können sich allerdings aus Ihrem Arbeits- oder Tarifvertrag ergeben; prüfen Sie das vorab.",
+  },
   {
     frage: "Gilt dieser Rechner auch für die Kündigung meiner Mietwohnung?",
     antwort:
@@ -77,7 +82,7 @@ const faq = [
 export default function KuendigungsfristrechnerPage() {
   return (
     <PageShell
-      title="Kündigungsfrist berechnen (§ 622 BGB)"
+      title="Kündigungsfrist als Arbeitnehmer kostenlos berechnen"
       lead={
         <>
           Ermitteln Sie in wenigen Sekunden, zu welchem Datum Sie Ihr
