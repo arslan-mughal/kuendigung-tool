@@ -280,7 +280,7 @@ export default function SiteFooter({ siteName, tagline, contactEmail }: Props) {
             ))}
           </ul>
           <div className="mt-2 flex items-center justify-between gap-3 border-t border-ink-700 pt-4 md:order-1 md:mt-0 md:border-0 md:pt-0">
-            <p>
+            <p suppressHydrationWarning>
               © {new Date().getFullYear()} {siteName}
             </p>
             <p className="md:hidden">{t.made}</p>

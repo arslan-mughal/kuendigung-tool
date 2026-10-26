@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   berechneMietkuendigungsfrist,
   formatDateDE,
@@ -27,7 +27,12 @@ interface Props {
 }
 
 export default function MietfristRechnerForm({ onResult, hideCallToAction }: Props) {
-  const [kuendigungsDatum, setKuendigungsDatum] = useState(todayISO());
+  const [kuendigungsDatum, setKuendigungsDatum] = useState("");
+  // Heutiges Datum erst nach dem Mount setzen — vermeidet Hydration-Abweichungen
+  // zwischen Server- und Browser-Zeitzone.
+  useEffect(() => {
+    setKuendigungsDatum(todayISO());
+  }, []);
   const [submitted, setSubmitted] = useState(false);
 
   const result = useMemo(() => {

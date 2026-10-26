@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import type { Kuendigungsart } from "@/lib/kuendigungsfrist";
@@ -44,7 +44,7 @@ export default function ResignationLetterForm() {
     empfaengerStrasse: "",
     empfaengerPlzOrt: "",
     ort: "",
-    datum: todayISO(),
+    datum: "",
     kuendigungstermin: terminationDate,
     kuendigungsart: terminationTypeParam,
     grundFristlos: "",
@@ -56,6 +56,12 @@ export default function ResignationLetterForm() {
     field: keyof typeof form,
     value: string | boolean | Kuendigungsart
   ) => setForm((f) => ({ ...f, [field]: value }));
+
+  // Heutiges Datum erst nach dem Mount setzen — vermeidet Hydration-Abweichungen
+  // zwischen Server- und Browser-Zeitzone.
+  useEffect(() => {
+    setForm((f) => (f.datum ? f : { ...f, datum: todayISO() }));
+  }, []);
 
   const isImmediate = form.kuendigungsart === "fristlos";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import type { Kuendigungsart } from "@/lib/kuendigungsfrist";
@@ -67,13 +67,19 @@ export default function LetterGeneratorForm({
     empfaengerPlzOrt: defaultRecipient?.postalCodeCity ?? "",
     vertragsnummer: "",
     ort: "",
-    datum: todayISO(),
+    datum: "",
     kuendigungstermin,
     kuendigungsart: kuendigungsartParam,
     grundFristlos: "",
     bestaetigungGewuenscht: true,
     zeugnisGewuenscht: true,
   });
+
+  // Heutiges Datum erst nach dem Mount setzen — vermeidet Hydration-Abweichungen
+  // zwischen Server- und Browser-Zeitzone. Die Vorschau zeigt bis dahin "[Datum]".
+  useEffect(() => {
+    setForm((f) => (f.datum ? f : { ...f, datum: todayISO() }));
+  }, []);
 
   const update = (
     field: keyof typeof form,
@@ -229,7 +235,7 @@ export default function LetterGeneratorForm({
           <p>{letterData.empfaengerFirma || <Placeholder>{istVertrag ? "Anbieter" : "Arbeitgeber"}</Placeholder>}</p>
           <p className="mb-4">{letterData.empfaengerStrasse}</p>
           <p className="mb-4 text-right">
-            {letterData.ort || <Placeholder>Ort</Placeholder>}, den {letterData.datum.toLocaleDateString("de-DE")}
+            {letterData.ort || <Placeholder>Ort</Placeholder>}, den {form.datum ? letterData.datum.toLocaleDateString("de-DE") : "[Datum]"}
           </p>
           {istVertrag ? (
             <p className="italic">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   berechneKuendigungsfrist,
   formatDateDE,
@@ -55,9 +55,14 @@ export default function FristRechnerForm({ onResult, hideCallToAction }: Props) 
     kuendigungsart: "ordentlich",
     inProbezeit: false,
     tarifvertrag: false,
-    kuendigungsDatum: todayISO(),
+    kuendigungsDatum: "",
     kenntnisDatum: "",
   });
+  // Heutiges Datum erst nach dem Mount setzen — vermeidet Hydration-Abweichungen
+  // zwischen Server- und Browser-Zeitzone.
+  useEffect(() => {
+    setValues((v) => (v.kuendigungsDatum ? v : { ...v, kuendigungsDatum: todayISO() }));
+  }, []);
   const [submitted, setSubmitted] = useState(false);
 
   const istFristlos = values.kuendigungsart === "fristlos";

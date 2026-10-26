@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   berechneKuendigungsfrist,
   type Kuendigungsart,
@@ -46,9 +46,14 @@ export default function NoticePeriodCalculatorForm() {
     terminationType: "ordentlich",
     inProbation: false,
     collectiveAgreement: false,
-    terminationDate: todayISO(),
+    terminationDate: "",
     knowledgeDate: "",
   });
+  // Heutiges Datum erst nach dem Mount setzen — vermeidet Hydration-Abweichungen
+  // zwischen Server- und Browser-Zeitzone.
+  useEffect(() => {
+    setValues((v) => (v.terminationDate ? v : { ...v, terminationDate: todayISO() }));
+  }, []);
   const [submitted, setSubmitted] = useState(false);
 
   const isImmediate = values.terminationType === "fristlos";

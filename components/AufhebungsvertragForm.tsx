@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import type { AufhebungsvertragData } from "@/lib/pdf/AufhebungsvertragDocument";
 import { parseISODate, todayISO } from "@/lib/date-de";
@@ -38,8 +38,14 @@ export default function AufhebungsvertragForm() {
     abfindungBetrag: "",
     zeugnisGewuenscht: true,
     ort: "",
-    datum: todayISO(),
+    datum: "",
   });
+
+  // Heutiges Datum erst nach dem Mount setzen — vermeidet Hydration-Abweichungen
+  // zwischen Server- und Browser-Zeitzone.
+  useEffect(() => {
+    setForm((f) => (f.datum ? f : { ...f, datum: todayISO() }));
+  }, []);
 
   const update = (field: keyof typeof form, value: string | boolean) =>
     setForm((f) => ({ ...f, [field]: value }));

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import type { MietkuendigungLetterData } from "@/lib/pdf/MietkuendigungsschreibenDocument";
@@ -42,7 +42,7 @@ export default function MietkuendigungsschreibenForm() {
     vermieterPlzOrt: "",
     mietobjektAdresse: "",
     ort: "",
-    datum: todayISO(),
+    datum: "",
     kuendigungstermin,
     bestaetigungGewuenscht: true,
     uebergabeterminVorschlag: true,
@@ -50,6 +50,12 @@ export default function MietkuendigungsschreibenForm() {
 
   const update = (field: keyof typeof form, value: string | boolean) =>
     setForm((f) => ({ ...f, [field]: value }));
+
+  // Heutiges Datum erst nach dem Mount setzen — vermeidet Hydration-Abweichungen
+  // zwischen Server- und Browser-Zeitzone.
+  useEffect(() => {
+    setForm((f) => (f.datum ? f : { ...f, datum: todayISO() }));
+  }, []);
 
   const requiredFilled =
     form.absenderName &&
