@@ -226,6 +226,11 @@ export default function GewerbemietkuendigungsfristRechnerPage() {
 
       <div className="mt-8 space-y-4">
         <ToolCta
+          href="/blog/gewerbemietvertrag-kuendigungsfrist"
+          title="Vertiefung: Fristen, Beispiele & Textform-Regeln"
+          description="Ausführlicher Ratgeber mit Beispielen mit Datum, Werktag-Regeln und den häufigsten Fehlern bei der Kündigung von Gewerberaum."
+        />
+        <ToolCta
           href="/gewerbe"
           title="Gewerbemietrecht im Überblick"
           description="Quartalsfrist, Form und typische Vertragsklauseln beim Gewerbemietvertrag erklärt."
