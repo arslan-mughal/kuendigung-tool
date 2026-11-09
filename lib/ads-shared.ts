@@ -86,12 +86,25 @@ export function adsActive(config: AdsConfig): boolean {
 /** Text of /ads.txt, or null if there is nothing to publish. */
 export function buildAdsTxt(config: AdsConfig): string | null {
   const lines: string[] = [];
+  const seen = new Set<string>();
+  // Normalise for dedupe only: case, comma spacing and runs of whitespace.
+  // The live site served the Google publisher line twice (2026-11-09) because
+  // the same line was also pasted into adsTxtExtra in the admin panel.
+  // Dedupe here so a pasted duplicate can never reach /ads.txt again,
+  // whatever the stored admin value holds.
+  const pushUnique = (line: string) => {
+    const key = line.toLowerCase().replace(/\s*,\s*/g, ",").replace(/\s+/g, " ").trim();
+    if (key && !seen.has(key)) {
+      seen.add(key);
+      lines.push(line);
+    }
+  };
   if (PUBLISHER_ID_RE.test(config.publisherId)) {
-    lines.push(`google.com, ${config.publisherId.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0`);
+    pushUnique(`google.com, ${config.publisherId.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0`);
   }
   for (const raw of config.adsTxtExtra.split("\n")) {
     const line = raw.replace(/[^\x20-\x7E]/g, "").trim();
-    if (line) lines.push(line);
+    if (line) pushUnique(line);
   }
   return lines.length > 0 ? `${lines.join("\n")}\n` : null;
 }
