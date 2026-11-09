@@ -348,6 +348,93 @@ async function loadLatestPosts() {
   }
 }
 
+/**
+ * "Beliebte Ratgeber": the 4 posts with the most Google impressions
+ * (GSC, 28 days to 7 Nov 2026 — Gewerbe 503, Stundenlohn 261,
+ * Minijob 188, Kfz 183), in that order. They have fallen out of
+ * "Neu im Ratgeber" (newest 3 only) and had 0 homepage links, so this
+ * section gives them a permanent homepage link. Slugs are fixed here;
+ * titles/excerpts/images still come from the database, so admin edits
+ * (e.g. the 2026-11-09 title rewrites) show up automatically.
+ * A missing/unpublished slug is simply skipped; an empty result hides
+ * the section instead of rendering broken cards.
+ */
+const POPULAR_POST_SLUGS = [
+  "gewerbemietvertrag-kuendigungsfrist",
+  "stundenlohn-berechnen-formel-und-rechner-fuer-monatslohn",
+  "kuendigungsfrist-minijob",
+  "kfz-versicherung-kuendigen-stichtag",
+];
+
+async function loadPopularPosts() {
+  try {
+    const found = await prisma.blogPost.findMany({
+      where: { published: true, noindex: false, slug: { in: POPULAR_POST_SLUGS } },
+      select: {
+        slug: true,
+        title: true,
+        metaDescription: true,
+        excerpt: true,
+        featuredImage: true,
+        featuredImageAlt: true,
+        createdAt: true,
+      },
+    });
+    return POPULAR_POST_SLUGS.flatMap((slug) => found.filter((post) => post.slug === slug));
+  } catch (error) {
+    console.error("[HomePage] could not load popular blog posts", error);
+    return [];
+  }
+}
+
+interface BlogTeaser {
+  slug: string;
+  title: string;
+  metaDescription: string | null;
+  excerpt: string | null;
+  featuredImage: string | null;
+  featuredImageAlt: string | null;
+  createdAt: Date;
+}
+
+/** Blog card shared by "Neu im Ratgeber" and "Beliebte Ratgeber". */
+function BlogPostCard({ post }: { post: BlogTeaser }) {
+  return (
+    <Link
+      href={`/blog/${post.slug}`}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-accent-600 hover:shadow-md"
+    >
+      {post.featuredImage ? (
+        <SmartImage
+          src={post.featuredImage}
+          alt={post.featuredImageAlt || post.title}
+          width={640}
+          height={335}
+          sizes="(max-width: 768px) 100vw, 33vw"
+          className="aspect-[2/1] w-full object-cover md:aspect-[1.91/1]"
+        />
+      ) : (
+        <div aria-hidden="true" className="hidden aspect-[1.91/1] w-full items-center justify-center bg-gradient-to-br from-accent-100 to-accent-50 text-accent-800 md:flex">
+          <BookIcon size={36} className="" />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-5">
+        <time dateTime={post.createdAt.toISOString()} className="text-xs font-medium text-ink-600">
+          {formatDateDE(post.createdAt)}
+        </time>
+        <h3 className="mt-1.5 font-serif text-lg font-bold leading-snug text-ink-900 group-hover:text-accent-800">{post.title}</h3>
+        {post.excerpt || post.metaDescription ? (
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-700">{post.excerpt || post.metaDescription}</p>
+        ) : null}
+        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-800">
+          Weiterlesen
+          <ArrowRightIcon size={14} />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
 /* ------------------------------- page ------------------------------- */
 
 const trust = [
@@ -367,6 +454,7 @@ const quickStart = [
 
 export default async function HomePage() {
   const posts = await loadLatestPosts();
+  const popularPosts = await loadPopularPosts();
 
   const pageUrl = `${siteConfig.url}/`;
   const reviewed = editorial.lastReviewed && !Number.isNaN(Date.parse(editorial.lastReviewed)) ? new Date(editorial.lastReviewed) : null;
@@ -869,39 +957,30 @@ export default async function HomePage() {
             </div>
             <div className="grid gap-3 md:grid-cols-3 md:gap-5">
               {posts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-accent-600 hover:shadow-md"
-                >
-                  {post.featuredImage ? (
-                    <SmartImage
-                      src={post.featuredImage}
-                      alt={post.featuredImageAlt || post.title}
-                      width={640}
-                      height={335}
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="aspect-[2/1] w-full object-cover md:aspect-[1.91/1]"
-                    />
-                  ) : (
-                    <div aria-hidden="true" className="hidden aspect-[1.91/1] w-full items-center justify-center bg-gradient-to-br from-accent-100 to-accent-50 text-accent-800 md:flex">
-                      <BookIcon size={36} className="" />
-                    </div>
-                  )}
-                  <div className="flex flex-1 flex-col p-5">
-                    <time dateTime={post.createdAt.toISOString()} className="text-xs font-medium text-ink-600">
-                      {formatDateDE(post.createdAt)}
-                    </time>
-                    <h3 className="mt-1.5 font-serif text-lg font-bold leading-snug text-ink-900 group-hover:text-accent-800">{post.title}</h3>
-                    {post.excerpt || post.metaDescription ? (
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-700">{post.excerpt || post.metaDescription}</p>
-                    ) : null}
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-800">
-                      Weiterlesen
-                      <ArrowRightIcon size={14} />
-                    </span>
-                  </div>
-                </Link>
+                <BlogPostCard key={post.slug} post={post} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {/* Beliebte Ratgeber — top-impression posts, permanent homepage links */}
+        {popularPosts.length > 0 ? (
+          <section id="beliebte-ratgeber" aria-labelledby="beliebte-ratgeber-heading" className="scroll-mt-20">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <SectionHeading
+                id="beliebte-ratgeber-heading"
+                eyebrow="Ratgeber-Blog"
+                title="Beliebte Ratgeber"
+                lead="Diese vier Ratgeber werden bei Google am häufigsten angezeigt."
+              />
+              <Link href="/blog" className="mb-8 inline-flex min-h-11 items-center gap-2 font-semibold text-accent-800 underline underline-offset-2 hover:text-accent-900">
+                Alle Beiträge
+                <ArrowRightIcon size={16} />
+              </Link>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
+              {popularPosts.map((post) => (
+                <BlogPostCard key={post.slug} post={post} />
               ))}
             </div>
           </section>
