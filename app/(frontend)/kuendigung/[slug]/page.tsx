@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/PageShell";
+import ToolCta from "@/components/ToolCta";
 import { prisma } from "@/lib/prisma";
 import { getPageSetting, isValidSlug } from "@/lib/page-settings";
 import { getSiteSettings } from "@/lib/site-settings";
@@ -90,7 +91,17 @@ export default async function KuendigungPage({ params }: Props) {
       )}
 
       <PageShell title={heading}>
-        {/* Page-specific content (calculator, guide text, ...) goes here. */}
+        {/* Lead the reader to the tool: provider pages have no guide text
+            of their own, so without this they would be a dead end. The
+            generator itself takes no provider parameter, so the link is
+            generic on purpose — no provider name is interpolated here. */}
+        <div className="mb-8">
+          <ToolCta
+            href="/arbeitsrecht/kuendigungsschreiben-generator"
+            title="Kündigungsschreiben erstellen"
+            description="Erstellen Sie Ihr Kündigungsschreiben kostenlos als PDF — mit Ihrem Kündigungstermin, ohne Anmeldung."
+          />
+        </div>
 
         {faq && (
           <section aria-labelledby="faq-heading" className="mt-2">
