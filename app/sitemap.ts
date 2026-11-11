@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/arbeitsrecht/stundenlohn-rechner",
     "/arbeitsrecht/ueberstunden-rechner",
     "/arbeitsrecht/kuendigungsschreiben-muster",
+    "/kuendigung",
     "/kuendigung-probezeit",
     "/kuendigung-minijob",
     "/fristlose-kuendigung",

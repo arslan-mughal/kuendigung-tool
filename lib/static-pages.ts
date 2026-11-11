@@ -98,10 +98,10 @@ export const STATIC_PAGES: readonly StaticPageDef[] = [
     path: "/gewerbe",
     label: "Gewerbemietvertrag kündigen (Übersicht)",
     group: "guides",
-    title: "Gewerbemietvertrag kündigen: Fristen & Muster 2026",
+    title: "Gewerbemietvertrag kündigen: Fristen & Muster",
     titleAbsolute: true,
     description:
-      "Gewerbemietvertrag kündigen: Quartalsfrist nach § 580a BGB, Stichtage, Form und typische Vertragsklauseln erklärt. Kostenlose Rechner und Muster – ohne Anmeldung.",
+      "Gewerbemietvertrag kündigen: Quartalsfrist nach § 580a BGB, Stichtage, Form und Klauseln erklärt. Kostenlose Rechner und Muster – ohne Anmeldung.",
   },
   {
     path: "/ueber-uns",
@@ -135,6 +135,14 @@ export const STATIC_PAGES: readonly StaticPageDef[] = [
     title: "Kündigungsschreiben Muster — was rein muss (kostenlose Vorlage)",
     description:
       "Kündigungsschreiben Muster für Arbeitnehmer: Aufbau, Pflichtangaben und die Schriftform-Regel, die viele übersehen. Kostenlose Vorlage als PDF.",
+  },
+  {
+    path: "/kuendigung",
+    label: "Anbieter kündigen (Übersicht)",
+    group: "guides",
+    title: "Anbieter kündigen: Adressen, Fristen & Online-Kündigung",
+    description:
+      "Alle Anbieter auf einen Blick: Kündigungsadressen und Websites für Mobilfunk, Internet und Streaming — mit Fristen und Online-Kündigungsweg auf der jeweiligen Anbieterseite.",
   },
   {
     path: "/kuendigung-probezeit",

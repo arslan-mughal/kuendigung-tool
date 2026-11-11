@@ -1,0 +1,151 @@
+/**
+ * Static directory data for the /kuendigung index page.
+ *
+ * The provider guide pages themselves live in the PageSetting table (admin);
+ * this file only holds the per-provider metadata the index shows — postal
+ * cancellation address and the provider's own website. Addresses are the
+ * ones verified from official sources during the provider batches
+ * (pilot 2026-11-09, internet 2026-11-10, streaming 2026-11-12).
+ *
+ * Rules for this file:
+ * - `address: null` means the provider publishes NO postal cancellation
+ *   address (all streaming providers) — the index says so instead of
+ *   inventing one. Never substitute a HQ address.
+ * - The Vodafone mobile address is third-party-reported (no address on
+ *   vodafone.de itself); the 1&1 address is the company address, because
+ *   1&1 publishes no dedicated cancellation address. Both caveats are
+ *   spelled out on the respective guide pages and in the index footnote.
+ * - When a new provider page is added, add one entry here; the index only
+ *   lists entries whose /kuendigung/<slug> page exists in the admin.
+ */
+
+export type ProviderCategory = "Mobilfunk" | "Internet" | "Streaming";
+
+export interface ProviderDirectoryEntry {
+  slug: string;
+  name: string;
+  category: ProviderCategory;
+  /** Postal cancellation address; null = none published (online only). */
+  address: string | null;
+  /** Provider's own website. */
+  website: string;
+}
+
+export const PROVIDER_CATEGORIES: readonly ProviderCategory[] = [
+  "Mobilfunk",
+  "Internet",
+  "Streaming",
+];
+
+export const PROVIDER_DIRECTORY: readonly ProviderDirectoryEntry[] = [
+  // --- Mobilfunk (pilot, 2026-11-09) ---
+  {
+    slug: "telekom",
+    name: "Telekom",
+    category: "Mobilfunk",
+    address: "Telekom Deutschland GmbH, Kundenservice, 53171 Bonn",
+    website: "https://www.telekom.de",
+  },
+  {
+    slug: "vodafone",
+    name: "Vodafone",
+    category: "Mobilfunk",
+    address: "Vodafone GmbH, Kundenbetreuung, 40875 Ratingen",
+    website: "https://www.vodafone.de",
+  },
+  {
+    slug: "o2",
+    name: "O2",
+    category: "Mobilfunk",
+    address: "Telefónica Germany GmbH & Co. OHG, Kundenbetreuung, 90345 Nürnberg",
+    website: "https://www.o2online.de",
+  },
+  {
+    slug: "1und1",
+    name: "1&1",
+    category: "Mobilfunk",
+    address: "1&1 Telecom GmbH, Elgendorfer Str. 57, 56410 Montabaur",
+    website: "https://www.1und1.de",
+  },
+  {
+    slug: "congstar",
+    name: "Congstar",
+    category: "Mobilfunk",
+    address: "congstar GmbH, Postfach 1165, 61466 Kronberg",
+    website: "https://www.congstar.de",
+  },
+  // --- Internet (batch 2, 2026-11-12) ---
+  {
+    slug: "vodafone-kabel",
+    name: "Vodafone Kabel",
+    category: "Internet",
+    address:
+      "Vodafone Deutschland GmbH, Betastraße 6–8, 85774 Unterföhring (andere Bundesländer); Vodafone West GmbH, Ferdinand-Braun-Platz 1, 40549 Düsseldorf (Baden-Württemberg, Nordrhein-Westfalen, Hessen)",
+    website: "https://www.vodafone.de",
+  },
+  {
+    slug: "o2-dsl",
+    name: "O2 DSL",
+    category: "Internet",
+    address: "Telefónica Germany GmbH & Co. OHG, Kundenbetreuung, 90345 Nürnberg",
+    website: "https://www.o2online.de",
+  },
+  {
+    slug: "deutsche-glasfaser",
+    name: "Deutsche Glasfaser",
+    category: "Internet",
+    address: "Deutsche Glasfaser Holding GmbH, Am Kuhm 31, 46325 Borken",
+    website: "https://www.deutsche-glasfaser.de",
+  },
+  {
+    slug: "pyur",
+    name: "PYUR",
+    category: "Internet",
+    address: "Tele Columbus AG, Postfach 11 06 08, 10836 Berlin",
+    website: "https://www.pyur.com",
+  },
+  {
+    slug: "netcologne",
+    name: "NetCologne",
+    category: "Internet",
+    address:
+      "NetCologne Gesellschaft für Telekommunikation mbH, Kundenservice, Am Coloneum 9, 50829 Köln",
+    website: "https://www.netcologne.de",
+  },
+  // --- Streaming (batch 3, 2026-11-12) — no postal address, online only ---
+  {
+    slug: "netflix",
+    name: "Netflix",
+    category: "Streaming",
+    address: null,
+    website: "https://www.netflix.com",
+  },
+  {
+    slug: "disney-plus",
+    name: "Disney+",
+    category: "Streaming",
+    address: null,
+    website: "https://www.disneyplus.com",
+  },
+  {
+    slug: "prime-video",
+    name: "Prime Video",
+    category: "Streaming",
+    address: null,
+    website: "https://www.amazon.de",
+  },
+  {
+    slug: "dazn",
+    name: "DAZN",
+    category: "Streaming",
+    address: null,
+    website: "https://www.dazn.com",
+  },
+  {
+    slug: "wow",
+    name: "WOW",
+    category: "Streaming",
+    address: null,
+    website: "https://www.wowtv.de",
+  },
+];

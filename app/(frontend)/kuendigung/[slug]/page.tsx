@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/PageShell";
 import ToolCta from "@/components/ToolCta";
@@ -151,6 +152,12 @@ export default async function KuendigungPage({ params }: Props) {
             </div>
           </section>
         )}
+
+        <p className="mt-10 text-sm text-ink-500">
+          <Link href="/kuendigung" className="font-semibold text-accent-700 hover:underline">
+            Alle Anbieter im Überblick
+          </Link>
+        </p>
       </PageShell>
     </>
   );
