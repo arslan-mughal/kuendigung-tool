@@ -27,6 +27,8 @@ export interface PageSettingData {
   metaTitle: string;
   metaDescription: string;
   h1Heading: string;
+  /** Direct link to the provider's own online cancellation, or null. */
+  onlineCancelUrl: string | null;
   /** Raw JSON column; run it through parseFaqSchema() before use. */
   schemaFaqJson: unknown;
 }
@@ -45,6 +47,7 @@ function loadPageSetting(slug: string): Promise<PageSettingData | null> {
           metaTitle: true,
           metaDescription: true,
           h1Heading: true,
+          onlineCancelUrl: true,
           schemaFaqJson: true,
         },
       }),

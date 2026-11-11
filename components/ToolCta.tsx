@@ -6,14 +6,18 @@ export default function ToolCta({
   href,
   title,
   description,
+  external = false,
 }: {
   href: string;
   title: string;
   description: string;
+  /** Externer Link: öffnet in einem neuen Tab (noopener). */
+  external?: boolean;
 }) {
   return (
     <Link
       href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className="group flex items-center gap-4 rounded-2xl border border-accent-200 bg-gradient-to-br from-accent-50 to-white p-5 shadow-sm transition-colors hover:border-accent-600"
     >
       <span className="min-w-0 flex-1">

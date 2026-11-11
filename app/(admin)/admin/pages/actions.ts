@@ -13,6 +13,7 @@ export type PageSettingField =
   | "metaTitle"
   | "metaDescription"
   | "h1Heading"
+  | "onlineCancelUrl"
   | "schemaFaqJson";
 
 export type PageSettingFormState = {
@@ -26,6 +27,7 @@ const LIMITS = {
   metaTitle: 120,
   metaDescription: 320,
   h1Heading: 200,
+  onlineCancelUrl: 500,
 } as const;
 
 function readText(formData: FormData, key: string): string {
@@ -52,6 +54,7 @@ export async function savePageSetting(
   const metaTitle = readText(formData, "metaTitle");
   const metaDescription = readText(formData, "metaDescription");
   const h1Heading = readText(formData, "h1Heading");
+  const onlineCancelUrl = readText(formData, "onlineCancelUrl");
   const faqValue = formData.get("schemaFaqJson");
   const faqRaw = typeof faqValue === "string" ? faqValue : "";
 
@@ -75,6 +78,26 @@ export async function savePageSetting(
     }
   }
 
+  // Optional field: empty = no online-cancel card (SQL NULL). Otherwise it
+  // must be a valid https URL — the card links straight to the provider.
+  let onlineCancelUrlValue: string | null = null;
+  if (onlineCancelUrl.length > LIMITS.onlineCancelUrl) {
+    fieldErrors.onlineCancelUrl = `Maximal ${LIMITS.onlineCancelUrl} Zeichen.`;
+  } else if (onlineCancelUrl) {
+    let parsed: URL | null = null;
+    try {
+      parsed = new URL(onlineCancelUrl);
+    } catch {
+      fieldErrors.onlineCancelUrl =
+        "Bitte eine gültige URL angeben (z. B. https://www.netflix.com/cancelplan).";
+    }
+    if (parsed && parsed.protocol !== "https:") {
+      fieldErrors.onlineCancelUrl = "Bitte eine https-URL angeben.";
+    } else if (parsed) {
+      onlineCancelUrlValue = onlineCancelUrl;
+    }
+  }
+
   const faq = parseFaqInput(faqRaw);
   if (!faq.ok) fieldErrors.schemaFaqJson = faq.error;
 
@@ -94,8 +117,8 @@ export async function savePageSetting(
   try {
     await prisma.pageSetting.upsert({
       where: { slug },
-      create: { slug, pageName, metaTitle, metaDescription, h1Heading, schemaFaqJson },
-      update: { pageName, metaTitle, metaDescription, h1Heading, schemaFaqJson },
+      create: { slug, pageName, metaTitle, metaDescription, h1Heading, onlineCancelUrl: onlineCancelUrlValue, schemaFaqJson },
+      update: { pageName, metaTitle, metaDescription, h1Heading, onlineCancelUrl: onlineCancelUrlValue, schemaFaqJson },
     });
   } catch (error) {
     console.error("[savePageSetting] database write failed", error);

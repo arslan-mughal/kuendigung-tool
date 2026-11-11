@@ -91,11 +91,24 @@ export default async function KuendigungPage({ params }: Props) {
       )}
 
       <PageShell title={heading}>
-        {/* Lead the reader to the tool: provider pages have no guide text
-            of their own, so without this they would be a dead end. The
-            generator itself takes no provider parameter, so the link is
-            generic on purpose — no provider name is interpolated here. */}
-        <div className="mb-8">
+        {/* Lead action: if the provider has its own online cancellation,
+            link there first (opens in a new tab). Streaming providers have
+            no postal cancellation address, so this is their lead action.
+            The generator card stays below it: a written cancellation in
+            Textform is still legally valid (BGB § 309 Nr. 13), and it keeps
+            the tool one click away. Pages without an online URL (all
+            mobile/internet providers) show only the generator card, as
+            before. The generator itself takes no provider parameter, so its
+            link is generic on purpose — no provider name is interpolated. */}
+        <div className="mb-8 space-y-4">
+          {page.onlineCancelUrl ? (
+            <ToolCta
+              href={page.onlineCancelUrl}
+              external
+              title={`Direkt bei ${page.pageName} kündigen`}
+              description="Kündigen Sie direkt beim Anbieter — online im Kundenkonto, ohne Brief."
+            />
+          ) : null}
           <ToolCta
             href="/arbeitsrecht/kuendigungsschreiben-generator"
             title="Kündigungsschreiben erstellen"

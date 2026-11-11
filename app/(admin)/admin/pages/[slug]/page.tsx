@@ -25,6 +25,7 @@ export default async function AdminPageEditPage({
         metaTitle: true,
         metaDescription: true,
         h1Heading: true,
+        onlineCancelUrl: true,
         schemaFaqJson: true,
       },
     });

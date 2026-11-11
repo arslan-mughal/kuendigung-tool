@@ -25,6 +25,8 @@ export interface PageSettingInitialData {
   metaTitle: string;
   metaDescription: string;
   h1Heading: string;
+  /** Direct link to the provider's own online cancellation, or null. */
+  onlineCancelUrl: string | null;
   /** Raw JSON column: a FAQPage object, or null. */
   schemaFaqJson: unknown;
 }
@@ -155,6 +157,7 @@ export default function AdminPageForm({ initialData, action }: AdminPageFormProp
   const [metaTitle, setMetaTitle] = useState(initialData?.metaTitle ?? "");
   const [metaDescription, setMetaDescription] = useState(initialData?.metaDescription ?? "");
   const [h1Heading, setH1Heading] = useState(initialData?.h1Heading ?? "");
+  const [onlineCancelUrl, setOnlineCancelUrl] = useState(initialData?.onlineCancelUrl ?? "");
   const [faqText, setFaqText] = useState(() => faqToEditorText(initialData?.schemaFaqJson));
 
   // Slug is read-only for existing pages, and also right after a successful
@@ -308,6 +311,29 @@ export default function AdminPageForm({ initialData, action }: AdminPageFormProp
               className={INPUT_CLASS}
             />
             <LengthMeter length={metaDescription.length} min={120} max={160} hardMax={320} />
+          </Field>
+
+          <Field
+            id="onlineCancelUrl"
+            label="Online-Kündigung (optional)"
+            error={errorFor("onlineCancelUrl")}
+            hint="Direkter Link zur Online-Kündigung beim Anbieter, z. B. https://www.netflix.com/cancelplan. Leer lassen, wenn es keinen gibt — dann zeigt die Seite nur den Generator-Link. Für Streaming-Anbieter ist das die Hauptaktion, weil es keine Kündigungsadresse per Post gibt."
+          >
+            <input
+              id="onlineCancelUrl"
+              name="onlineCancelUrl"
+              type="url"
+              maxLength={500}
+              value={onlineCancelUrl}
+              onChange={(e) => setOnlineCancelUrl(e.target.value)}
+              placeholder="https://…"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              aria-invalid={errorFor("onlineCancelUrl") ? true : undefined}
+              aria-describedby={ids("onlineCancelUrl", "onlineCancelUrl", true)}
+              className={INPUT_CLASS}
+            />
           </Field>
         </div>
       </Card>

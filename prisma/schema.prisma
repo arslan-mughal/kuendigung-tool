@@ -166,6 +166,12 @@ model PageSetting {
   metaTitle       String
   metaDescription String
   h1Heading       String
+  /// Optional: direct link to the provider's own online cancellation
+  /// (e.g. https://www.netflix.com/cancelplan). When set, the public page
+  /// shows an "Online kündigen" card first; otherwise only the generator
+  /// card is shown. Streaming providers have no postal cancellation
+  /// address, so this is their lead action.
+  onlineCancelUrl String?
   /// Complete schema.org FAQPage object (validated on save, re-validated
   /// before it is ever rendered).
   schemaFaqJson   Json?
