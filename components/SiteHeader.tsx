@@ -64,7 +64,7 @@ const copy = {
     ctaHref: "/arbeitsrecht/kuendigungsschreiben-generator",
     blog: "Blog",
     blogHref: "/blog",
-    providers: "Anbieter kündigen",
+    providers: "Anbieter",
     providersHref: "/kuendigung",
     contact: "Kontakt",
     language: "Sprache",
@@ -226,7 +226,11 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
 
   return (
     <>
-      {/* Vertrauensleiste, nur auf Desktop */}
+      {/* Vertrauensleiste mit Sprachumschalter, nur auf Desktop.
+          Der Schalter sitzt hier (dunkle Leiste), damit die Hauptnavigation
+          Platz für alle Einträge hat — vorher war die Leiste zu eng und
+          "Anbieter kündigen" ist in zwei Zeilen umgebrochen. Auf Tablet
+          und Mobil liegt der Schalter weiterhin im Menü-Drawer. */}
       <div className="hidden bg-accent-900 text-[12.5px] text-accent-100 lg:block">
         <div className="mx-auto flex h-9 max-w-6xl items-center justify-between px-4">
           <ul className="flex items-center gap-6">
@@ -237,9 +241,38 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
               </li>
             ))}
           </ul>
-          <Link href="/kontakt" className="font-semibold text-accent-100 hover:text-white hover:underline">
-            {t.contact}
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/kontakt" className="font-semibold text-accent-100 hover:text-white hover:underline">
+              {t.contact}
+            </Link>
+            <span aria-hidden="true" className="h-4 w-px bg-white/25" />
+            <div
+              role="group"
+              aria-label={t.language}
+              className="flex items-center gap-0.5 rounded-lg border border-white/20 bg-white/10 p-[2px]"
+            >
+              <Link
+                href={deHref}
+                lang="de"
+                aria-current={locale === "de" ? "true" : undefined}
+                className={`flex h-6 w-[34px] items-center justify-center rounded-md text-[12px] font-bold transition-colors ${
+                  locale === "de" ? "bg-white text-accent-900" : "text-accent-100 hover:text-white"
+                }`}
+              >
+                DE
+              </Link>
+              <Link
+                href={enHref}
+                lang="en"
+                aria-current={locale === "en" ? "true" : undefined}
+                className={`flex h-6 w-[34px] items-center justify-center rounded-md text-[12px] font-bold transition-colors ${
+                  locale === "en" ? "bg-white text-accent-900" : "text-accent-100 hover:text-white"
+                }`}
+              >
+                EN
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -267,7 +300,7 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
                   aria-expanded={isOpen}
                   aria-controls="mega-menu"
                   onClick={() => setOpenMenu(isOpen ? null : cat.key)}
-                  className={`flex h-11 items-center gap-2 rounded-xl px-3.5 text-[15px] transition-colors ${focusRing} ${
+                  className={`flex h-11 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-[15px] transition-colors ${focusRing} ${
                     isOpen
                       ? "bg-accent-50 font-bold text-accent-800"
                       : isCurrent
@@ -284,7 +317,7 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
             {t.blog && (
               <Link
                 href={t.blogHref}
-                className={`flex h-11 items-center gap-2 rounded-xl px-3.5 text-[15px] font-semibold text-ink-700 transition-colors hover:bg-ink-50 ${focusRing}`}
+                className={`flex h-11 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-[15px] font-semibold text-ink-700 transition-colors hover:bg-ink-50 ${focusRing}`}
               >
                 <BlogIcon size={18} />
                 {t.blog}
@@ -297,7 +330,7 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
             {t.providers && (
               <Link
                 href={t.providersHref}
-                className={`flex h-11 items-center gap-2 rounded-xl px-3.5 text-[15px] font-semibold text-ink-700 transition-colors hover:bg-ink-50 ${focusRing}`}
+                className={`flex h-11 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-[15px] font-semibold text-ink-700 transition-colors hover:bg-ink-50 ${focusRing}`}
               >
                 <BookIcon size={18} />
                 {t.providers}
@@ -306,22 +339,6 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
           </nav>
 
           <div className="flex-1" />
-
-          {/* Sprache, Desktop */}
-          <div
-            role="group"
-            aria-label={t.language}
-            className="hidden items-center gap-0.5 rounded-xl border border-ink-200 bg-paper p-[3px] lg:flex"
-          >
-            <Link href={deHref} lang="de" aria-current={locale === "de" ? "true" : undefined} className={`h-8 w-[38px] ${langLinkBase} ${locale === "de" ? langOn : langOff}`}>
-              DE
-            </Link>
-            <Link href={enHref} lang="en" aria-current={locale === "en" ? "true" : undefined} className={`h-8 w-[38px] ${langLinkBase} ${locale === "en" ? langOn : langOff}`}>
-              EN
-            </Link>
-          </div>
-
-          {/* Kein Header-CTA auf Mobilgeräten (bewusst entfernt): Der Zugang zu den Werkzeugen läuft über das Menü bzw. die Startseiten-CTAs. */}
 
           {/* Menü-Button, Tablet und Mobil */}
           <button
