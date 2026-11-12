@@ -19,7 +19,7 @@
  *   lists entries whose /kuendigung/<slug> page exists in the admin.
  */
 
-export type ProviderCategory = "Mobilfunk" | "Internet" | "Streaming";
+export type ProviderCategory = "Mobilfunk" | "Internet" | "Streaming" | "Fitness";
 
 export interface ProviderDirectoryEntry {
   slug: string;
@@ -35,6 +35,7 @@ export const PROVIDER_CATEGORIES: readonly ProviderCategory[] = [
   "Mobilfunk",
   "Internet",
   "Streaming",
+  "Fitness",
 ];
 
 export const PROVIDER_DIRECTORY: readonly ProviderDirectoryEntry[] = [
@@ -147,5 +148,45 @@ export const PROVIDER_DIRECTORY: readonly ProviderDirectoryEntry[] = [
     category: "Streaming",
     address: null,
     website: "https://www.wowtv.de",
+  },
+  // --- Fitness (batch 4, 2026-11-12) ---
+  // McFit / John Reed addresses are third-party-sourced only (no German AGB
+  // read directly); FitX, Clever Fit and Fitness First publish no central
+  // postal cancellation address — cancellation runs via the app, the online
+  // process or the member's own studio/home club.
+  {
+    slug: "mcfit",
+    name: "McFit",
+    category: "Fitness",
+    address: "RSG Group, Tannenberg 4, Schlüsselfeld",
+    website: "https://www.mcfit.com",
+  },
+  {
+    slug: "fitx",
+    name: "FitX",
+    category: "Fitness",
+    address: null,
+    website: "https://www.fitx.de",
+  },
+  {
+    slug: "clever-fit",
+    name: "Clever Fit",
+    category: "Fitness",
+    address: null,
+    website: "https://www.clever-fit.com",
+  },
+  {
+    slug: "fitness-first",
+    name: "Fitness First",
+    category: "Fitness",
+    address: null,
+    website: "https://www.fitnessfirst.de",
+  },
+  {
+    slug: "john-reed",
+    name: "John Reed Fitness",
+    category: "Fitness",
+    address: "RSG Group, Tannenberg 4, Schlüsselfeld",
+    website: "https://www.johnreed.fitness",
   },
 ];

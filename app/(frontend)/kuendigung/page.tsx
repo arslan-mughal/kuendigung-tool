@@ -86,7 +86,9 @@ export default async function KuendigungIndexPage() {
         Hinweis: Die Vodafone-Adresse (Mobilfunk) ist auf vodafone.de selbst nicht
         veröffentlicht und wird in Ratgebern genannt; bei 1&1 ist die
         Unternehmensadresse angegeben, weil 1&1 keine gesonderte Kündigungsadresse
-        veröffentlicht. Die ausführlichen Fristen und der genaue Kündigungsweg stehen
+        veröffentlicht. Die Adressen von McFit und John Reed Fitness sind ebenfalls
+        in Ratgebern genannt — eine deutsche AGB konnte nicht direkt eingesehen
+        werden. Die ausführlichen Fristen und der genaue Kündigungsweg stehen
         jeweils auf der Anbieterseite. Alle Angaben ohne Gewähr — maßgeblich sind Ihr
         Vertrag und die aktuellen Bedingungen des Anbieters.
       </p>
