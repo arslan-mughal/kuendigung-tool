@@ -8,6 +8,7 @@ import { getPageSetting, isValidSlug } from "@/lib/page-settings";
 import { getSiteSettings } from "@/lib/site-settings";
 import { parseFaqSchema } from "@/lib/faq-schema";
 import { serializeJsonLd } from "@/lib/json-ld";
+import { PROVIDER_GUIDES } from "@/lib/provider-guides";
 
 type Params = { slug: string };
 type Props = { params: Promise<Params> };
@@ -116,6 +117,20 @@ export default async function KuendigungPage({ params }: Props) {
             description="Erstellen Sie Ihr Kündigungsschreiben kostenlos als PDF — mit Ihrem Kündigungstermin, ohne Anmeldung."
           />
         </div>
+
+        {/* Guide prose, rendered above the FAQs when the provider has one.
+            The pages were H1 + FAQs only — thin content AdSense reviewers
+            flag as low value. Texts live in lib/provider-guides.ts, keyed
+            by slug; pages without an entry render exactly as before. */}
+        {PROVIDER_GUIDES[slug] ? (
+          <section aria-label="Kündigung im Überblick" className="mb-8 space-y-4">
+            {PROVIDER_GUIDES[slug].map((paragraph, i) => (
+              <p key={i} className="leading-relaxed text-ink-600">
+                {paragraph}
+              </p>
+            ))}
+          </section>
+        ) : null}
 
         {faq && (
           <section aria-labelledby="faq-heading" className="mt-2">
