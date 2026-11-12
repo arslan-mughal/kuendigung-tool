@@ -986,6 +986,48 @@ export default async function HomePage() {
           </section>
         ) : null}
 
+        {/* Anbieterverzeichnis — Einstieg auf /kuendigung: die 8 bekanntesten
+            Anbieter als Karten, der Rest über "Alle 20 Anbieter im Überblick".
+            Alle Links sind live (20 Anbieterseiten, Stand 12. Nov 2026). */}
+        <section id="anbieter" aria-labelledby="anbieter-heading" className="scroll-mt-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading
+              id="anbieter-heading"
+              eyebrow="Anbieterverzeichnis"
+              title="Anbieter kündigen"
+              lead="Fristen, Kündigungsadresse und Vorlage für 20 Anbieter — Mobilfunk, Internet, Streaming und Fitness."
+            />
+            <Link href="/kuendigung" className="mb-8 inline-flex min-h-11 items-center gap-2 font-semibold text-accent-800 underline underline-offset-2 hover:text-accent-900">
+              Alle 20 Anbieter im Überblick
+              <ArrowRightIcon size={16} />
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: "/kuendigung/telekom", name: "Telekom", cat: "Mobilfunk" },
+              { href: "/kuendigung/vodafone", name: "Vodafone", cat: "Mobilfunk" },
+              { href: "/kuendigung/o2", name: "O2", cat: "Mobilfunk" },
+              { href: "/kuendigung/1und1", name: "1&1", cat: "Mobilfunk" },
+              { href: "/kuendigung/netflix", name: "Netflix", cat: "Streaming" },
+              { href: "/kuendigung/dazn", name: "DAZN", cat: "Streaming" },
+              { href: "/kuendigung/mcfit", name: "McFit", cat: "Fitness" },
+              { href: "/kuendigung/deutsche-glasfaser", name: "Deutsche Glasfaser", cat: "Internet" },
+            ].map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                className="group flex min-h-[68px] items-center gap-3 rounded-2xl border border-ink-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold leading-snug text-ink-900">{p.name}</span>
+                  <span className="mt-0.5 block text-sm text-ink-600">{p.cat}</span>
+                </span>
+                <ArrowRightIcon size={16} className="shrink-0 text-ink-500 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* FAQ */}
         <div id="fragen" className="scroll-mt-20 [&>section]:mt-0">
           <FaqSection items={faq} />

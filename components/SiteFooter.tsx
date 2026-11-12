@@ -64,6 +64,7 @@ const groupsDe: FooterGroupData[] = [
       { href: "/arbeitsrecht/stundenlohn-rechner", label: "Stundenlohnrechner" },
       { href: "/arbeitsrecht/ueberstunden-rechner", label: "Überstundenrechner" },
       { href: "/kuendigung-minijob", label: "Kündigung beim Minijob" },
+      { href: "/kuendigung", label: "Alle Anbieter im Überblick" },
       { href: "/blog", label: "Ratgeber-Blog" },
     ],
   },

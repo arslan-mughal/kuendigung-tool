@@ -64,6 +64,8 @@ const copy = {
     ctaHref: "/arbeitsrecht/kuendigungsschreiben-generator",
     blog: "Blog",
     blogHref: "/blog",
+    providers: "Anbieter kündigen",
+    providersHref: "/kuendigung",
     contact: "Kontakt",
     language: "Sprache",
     current: "Aktuell",
@@ -83,6 +85,8 @@ const copy = {
     ctaHref: "/en/resignation-letter-generator",
     blog: "",
     blogHref: "",
+    providers: "",
+    providersHref: "",
     contact: "Contact",
     language: "Language",
     current: "Current",
@@ -286,6 +290,19 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
                 {t.blog}
               </Link>
             )}
+            {/* Anbieterverzeichnis: Top-Level-Link wie der Blog — das Verzeichnis
+                spannt alle Kategorien (Mobilfunk, Internet, Streaming, Fitness),
+                deshalb gehört es nicht in ein einzelnes Mega-Menü. Nur auf
+                Deutsch: Die Anbieterseiten gibt es nur auf Deutsch. */}
+            {t.providers && (
+              <Link
+                href={t.providersHref}
+                className={`flex h-11 items-center gap-2 rounded-xl px-3.5 text-[15px] font-semibold text-ink-700 transition-colors hover:bg-ink-50 ${focusRing}`}
+              >
+                <BookIcon size={18} />
+                {t.providers}
+              </Link>
+            )}
           </nav>
 
           <div className="flex-1" />
@@ -471,6 +488,18 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
                   <BlogIcon size={19} className="text-accent-700" />
                 </span>
                 <span className="flex-1 text-base font-bold">{t.blog}</span>
+                <ArrowRightIcon size={16} className="text-ink-500" />
+              </Link>
+            )}
+            {t.providers && (
+              <Link
+                href={t.providersHref}
+                className={`flex min-h-[60px] items-center gap-3 rounded-2xl border border-ink-200 bg-white pl-3 pr-3.5 text-ink-900 ${focusRing}`}
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-accent-50">
+                  <BookIcon size={19} className="text-accent-700" />
+                </span>
+                <span className="flex-1 text-base font-bold">{t.providers}</span>
                 <ArrowRightIcon size={16} className="text-ink-500" />
               </Link>
             )}
