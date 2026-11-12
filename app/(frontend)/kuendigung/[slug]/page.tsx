@@ -9,6 +9,7 @@ import { getSiteSettings } from "@/lib/site-settings";
 import { parseFaqSchema } from "@/lib/faq-schema";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { PROVIDER_GUIDES } from "@/lib/provider-guides";
+import { PROVIDER_DIRECTORY } from "@/lib/providers";
 
 type Params = { slug: string };
 type Props = { params: Promise<Params> };
@@ -83,6 +84,13 @@ export default async function KuendigungPage({ params }: Props) {
   // Re-validated and rebuilt from whitelisted fields; null if malformed.
   const faq = parseFaqSchema(page.schemaFaqJson);
 
+  // Fakten für die rechte Seitenleiste ("Auf einen Blick") aus dem
+  // statischen Verzeichnis — Adresse und Website sind dort gepflegt.
+  const directoryEntry = PROVIDER_DIRECTORY.find((entry) => entry.slug === slug);
+  const sameCategory = PROVIDER_DIRECTORY.filter(
+    (entry) => entry.category === directoryEntry?.category && entry.slug !== slug
+  ).slice(0, 5);
+
   return (
     <>
       {faq && (
@@ -92,7 +100,86 @@ export default async function KuendigungPage({ params }: Props) {
         />
       )}
 
-      <PageShell title={heading}>
+      <PageShell
+        title={heading}
+        aside={
+          <>
+            {/* Rechte Spalte: Die Lesespalte bleibt schmal (lesbar), die
+                freie Breite rechts füllt eine Faktenbox statt Leerraum. */}
+            <div className="rounded-2xl border border-ink-200 bg-white p-5">
+              <h2 className="mb-4 font-serif text-lg font-bold text-ink-900">Auf einen Blick</h2>
+              <dl className="space-y-3 text-sm">
+                <div>
+                  <dt className="font-semibold text-ink-900">Kündigungsadresse</dt>
+                  <dd className="mt-0.5 leading-relaxed text-ink-600">
+                    {directoryEntry?.address ??
+                      "Keine Kündigungsadresse per Post veröffentlicht — Kündigung nur online im Kundenkonto."}
+                  </dd>
+                </div>
+                {directoryEntry?.website && (
+                  <div>
+                    <dt className="font-semibold text-ink-900">Website</dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={directoryEntry.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-accent-700 hover:underline"
+                      >
+                        {directoryEntry.website.replace(/^https?:\/\/(www\.)?/, "")}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+                {page.onlineCancelUrl && (
+                  <div>
+                    <dt className="font-semibold text-ink-900">Online-Kündigung</dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={page.onlineCancelUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-accent-700 hover:underline"
+                      >
+                        Direkt beim Anbieter kündigen
+                      </a>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              <Link
+                href="/arbeitsrecht/kuendigungsschreiben-generator"
+                className="mt-5 flex min-h-12 items-center justify-center rounded-xl bg-accent-700 px-4 font-semibold text-white transition-colors hover:bg-accent-800"
+              >
+                Kündigungsschreiben erstellen
+              </Link>
+            </div>
+            {sameCategory.length > 0 && (
+              <div className="rounded-2xl border border-ink-200 bg-white p-5">
+                <h2 className="mb-3 font-serif text-lg font-bold text-ink-900">Weitere Anbieter</h2>
+                <ul className="space-y-2">
+                  {sameCategory.map((entry) => (
+                    <li key={entry.slug}>
+                      <Link
+                        href={`/kuendigung/${entry.slug}`}
+                        className="text-sm font-semibold text-accent-700 hover:underline"
+                      >
+                        {entry.name} kündigen
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/kuendigung"
+                  className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-700 hover:underline"
+                >
+                  Alle Anbieter im Überblick
+                </Link>
+              </div>
+            )}
+          </>
+        }
+      >
         {/* Lead action: if the provider has its own online cancellation,
             link there first (opens in a new tab). Streaming providers have
             no postal cancellation address, so this is their lead action.

@@ -34,6 +34,7 @@ export default async function KuendigungIndexPage() {
     <PageShell
       title="Kündigung: alle Anbieter auf einen Blick"
       eyebrow="Anbieterverzeichnis"
+      contentWide
       lead="Fristen, Kündigungsadressen und Websites aller Anbieter, für die es hier eine Kündigungsanleitung gibt — Mobilfunk, Internet und Streaming. Klicken Sie auf einen Anbieter für die ausführliche Anleitung mit allen Fristen und dem Online-Kündigungsweg."
     >
       <div className="mb-10">
@@ -50,11 +51,14 @@ export default async function KuendigungIndexPage() {
         return (
           <section key={category} className="mb-10">
             <h2 className="mb-4 font-serif text-2xl font-bold text-ink-900">{category}</h2>
-            <ul className="space-y-3">
+            {/* Kartenraster statt einspaltiger Liste: Das Verzeichnis nutzt
+                die volle Containerbreite, statt in der schmalen Lesespalte
+                zu stehen. */}
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {items.map((entry) => (
                 <li
                   key={entry.slug}
-                  className="rounded-xl border border-ink-200 bg-white p-5"
+                  className="flex flex-col rounded-xl border border-ink-200 bg-white p-5"
                 >
                   <Link
                     href={`/kuendigung/${entry.slug}`}
@@ -70,7 +74,7 @@ export default async function KuendigungIndexPage() {
                     href={entry.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent-700 hover:underline"
+                    className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-accent-700 hover:underline"
                   >
                     Website
                     <ArrowRightIcon size={14} />
@@ -82,7 +86,7 @@ export default async function KuendigungIndexPage() {
         );
       })}
 
-      <p className="text-sm leading-relaxed text-ink-500">
+      <p className="max-w-3xl text-sm leading-relaxed text-ink-500">
         Hinweis: Die Vodafone-Adresse (Mobilfunk) ist auf vodafone.de selbst nicht
         veröffentlicht und wird in Ratgebern genannt; bei 1&1 ist die
         Unternehmensadresse angegeben, weil 1&1 keine gesonderte Kündigungsadresse

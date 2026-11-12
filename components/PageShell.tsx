@@ -24,6 +24,13 @@ interface Props {
   /** Werkzeug (Formular/Rechner) in der "Bühne" unter dem Kopfbereich. */
   tool?: ReactNode;
   /**
+   * Inhalt über die volle Containerbreite (z. B. Verzeichnisse mit
+   * Kartenraster), statt der schmalen Lesespalte (max-w-3xl). Die
+   * Lesespalte bleibt der Standard: Lange Fließtext-Zeilen über die
+   * volle Breite wären schlechter lesbar.
+   */
+  contentWide?: boolean;
+  /**
    * "wide": Werkzeug über die volle Breite (Formular mit Vorschau).
    * "column": Werkzeug in der Inhaltsspalte neben der Seitenleiste (Rechner).
    */
@@ -59,6 +66,7 @@ export default function PageShell({
   aside,
   tool,
   toolLayout = "wide",
+  contentWide = false,
   children,
   adScope = "tools",
   showSources,
@@ -230,6 +238,11 @@ export default function PageShell({
             <aside className="space-y-5 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-1">
               {sidebar}
             </aside>
+          </div>
+        ) : contentWide ? (
+          <div className="min-w-0">
+            {toolBlock && toolLayout === "column" && <div className="mb-6">{toolBlock}</div>}
+            {content}
           </div>
         ) : (
           <div className="max-w-3xl">
