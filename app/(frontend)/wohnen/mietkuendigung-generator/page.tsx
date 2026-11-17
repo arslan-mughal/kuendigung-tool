@@ -46,6 +46,21 @@ const faq = [
     antwort:
       "Dann müssen beide Mieter das Kündigungsschreiben unterschreiben. Eine Kündigung nur einer Person reicht rechtlich nicht aus.",
   },
+  {
+    frage: "Wie lang ist die Kündigungsfrist als Mieter?",
+    antwort:
+      "Immer 3 Monate zum Monatsende (§ 573c BGB) — unabhängig davon, ob Sie ein Jahr oder 20 Jahre in der Wohnung leben. Die Wohndauer verlängert Ihre Frist nicht. Für den Vermieter ist die Frist dagegen gestaffelt: 3 Monate bis 5 Jahre Wohndauer, 6 Monate von 5 bis 8 Jahren, 9 Monate ab 8 Jahren.",
+  },
+  {
+    frage: "Bis wann muss die Kündigung beim Vermieter sein?",
+    antwort:
+      "Spätestens am 3. Werktag des Monats — Samstage zählen als Werktag, nur Sonn- und Feiertage nicht. Geht die Kündigung später zu, verschiebt sich der Kündigungstermin um einen ganzen Monat. Der Unterschied zwischen dem 3. und 4. Werktag kann Sie also einen kompletten Monat Miete kosten.",
+  },
+  {
+    frage: "Kann der Vermieter die Wohnung ohne Grund kündigen?",
+    antwort:
+      "Nein. Anders als der Mieter braucht der Vermieter für eine ordentliche Kündigung ein berechtigtes Interesse nach § 573 BGB — typischerweise Eigenbedarf oder die Hinderung einer angemessenen wirtschaftlichen Verwertung. Eine grundlose ordentliche Kündigung ist unwirksam.",
+  },
 ];
 
 export default function MietkuendigungsschreibenGeneratorPage() {
@@ -84,6 +99,40 @@ export default function MietkuendigungsschreibenGeneratorPage() {
             Gewerbemietvertrag Kündigungsfrist Rechner
           </Link>
           , der Sie mit dem berechneten Termin zurück zu diesem Formular führt.
+        </p>
+
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Die Kündigungsfrist als Mieter
+        </h2>
+        <p>
+          Als Mieter kündigen Sie immer mit 3 Monaten zum Monatsende
+          (§ 573c BGB) — egal, ob Sie ein Jahr oder 20 Jahre in der
+          Wohnung leben. Entscheidend ist nicht das Datum, an dem Sie
+          den Brief schreiben, sondern der Zugang beim Vermieter: Die
+          Kündigung muss spätestens am 3. Werktag eines Monats zugehen,
+          damit sie zum Ende des übernächsten Monats wirkt. Samstage
+          zählen dabei als Werktag, nur Sonn- und Feiertage nicht. Geht
+          die Kündigung erst am 4. Werktag zu, verschiebt sich der
+          Termin um einen ganzen Monat — versenden Sie den Brief also
+          lieber ein paar Tage früher und bewahren Sie den
+          Versandnachweis auf.
+        </p>
+
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Schriftform und Unterschriften
+        </h2>
+        <p>
+          Eine Mietkündigung braucht die Schriftform (§ 568 BGB): Der
+          Brief muss ausgedruckt und eigenhändig unterschrieben sein —
+          eine Kündigung per E-Mail, WhatsApp oder SMS ist unwirksam.
+          Stehen zwei Personen im Mietvertrag, müssen beide
+          unterschreiben; eine Kündigung nur einer Person reicht
+          rechtlich nicht aus. Schicken Sie das Schreiben am besten per
+          Einwurf-Einschreiben, damit Sie den Zugang nachweisen können,
+          und bewahren Sie eine Kopie mit dem Einlieferungsbeleg auf.
+          Der Generator erzeugt ein formal korrektes Schreiben im
+          DIN-5008-Format — Sie müssen es nur noch ausdrucken,
+          unterschreiben und versenden.
         </p>
       </div>
 

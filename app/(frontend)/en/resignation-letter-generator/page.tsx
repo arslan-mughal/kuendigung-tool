@@ -45,6 +45,16 @@ const faq = [
     antwort:
       "No. Ordinary resignation by an employee doesn't require a reason under German law, so the generator doesn't ask for one.",
   },
+  {
+    frage: "How long is the statutory notice period in Germany?",
+    antwort:
+      "Under § 622 BGB the statutory minimum is 4 weeks to the 15th or the end of a calendar month. During the probation period (Probezeit) it is usually 2 weeks. Your contract may set a longer period — check it before you pick a date, or use the Notice Period Calculator to work it out.",
+  },
+  {
+    frage: "What about my remaining vacation days?",
+    antwort:
+      "Take them during your notice period if you can — that is the default under German law. Only vacation you cannot take before your last day is paid out (Abgeltung). Agree the plan with your employer early so no days are lost.",
+  },
 ];
 
 export default function ResignationLetterGeneratorPage() {
@@ -78,6 +88,37 @@ export default function ResignationLetterGeneratorPage() {
             Notice Period Calculator
           </a>{" "}
           first — its result links straight back into this form.
+        </p>
+
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Your notice period in Germany
+        </h2>
+        <p>
+          The statutory minimum notice period for employees is 4 weeks
+          to the 15th or the end of a calendar month (§ 622 BGB). During
+          your probation period (Probezeit) it is usually 2 weeks. Your
+          contract or collective agreement (Tarifvertrag) may set a
+          longer period — and the longer period is the one that counts.
+          The date in your letter must match that period exactly: a
+          termination date one day too early is invalid, and your
+          employer can reject it. If you are unsure, calculate the date
+          first and let the result flow into this form.
+        </p>
+
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          What happens after you hand it in
+        </h2>
+        <p>
+          Print the letter, sign it by hand and give the original to
+          your employer — or send it by registered post
+          (Einschreiben) so you can prove it arrived. Email alone is
+          not legally valid for a German termination. Your employer
+          should confirm receipt in writing; keep that confirmation.
+          Remaining vacation (Resturlaub) is normally taken during the
+          notice period, and only days you cannot take are paid out.
+          You also have a right to a written reference letter
+          (Arbeitszeugnis) — ask for it in good time, ideally in the
+          resignation letter itself or soon after.
         </p>
       </div>
 

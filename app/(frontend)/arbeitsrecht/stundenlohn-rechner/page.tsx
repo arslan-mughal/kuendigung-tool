@@ -48,6 +48,16 @@ const faq = [
     antwort:
       "13,90 Euro brutto pro Stunde seit dem 1. Januar 2026, mit einer weiteren Erhöhung auf 14,60 Euro zum 1. Januar 2027 (Fünfte Mindestlohnanpassungsverordnung).",
   },
+  {
+    frage: "Wie rechne ich vom Stundenlohn zurück zum Monatsgehalt?",
+    antwort:
+      "Stundenlohn mal Wochenstunden mal 4,33. Beispiel: 20 Euro Stundenlohn bei 40 Stunden pro Woche ergibt 20 × 40 × 4,33 = 3.464 Euro Monatsgehalt (brutto).",
+  },
+  {
+    frage: "Warum 4,33 Wochen und nicht einfach 4?",
+    antwort:
+      "Weil ein Monat im Schnitt 4,33 Wochen hat (52 Wochen geteilt durch 12 Monate). Wer einfach durch 4 teilt, überschätzt seinen Stundenlohn um rund 8 Prozent — bei 3.000 Euro Monatsgehalt wären das über 1,40 Euro pro Stunde zu viel.",
+  },
 ];
 
 export default function StundenlohnrechnerPage() {
@@ -78,6 +88,38 @@ export default function StundenlohnrechnerPage() {
           Ein Monat hat nicht exakt 4 Wochen — im Schnitt sind es 4,33
           (52 Wochen geteilt durch 12 Monate). Wer einfach durch 4 teilt,
           überschätzt seinen Stundenlohn um rund 8 %.
+        </p>
+
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Die Formel mit Beispiel
+        </h2>
+        <p>
+          Die Formel lautet: Monatsgehalt geteilt durch (Wochenstunden
+          × 4,33). Beispiel: 3.000 Euro Monatsgehalt bei einer
+          40-Stunden-Woche ergibt 3.000 / (40 × 4,33) = 3.000 / 173,2 ≈
+          17,32 Euro Stundenlohn (brutto). Umgekehrt gilt: Stundenlohn
+          × Wochenstunden × 4,33 = Monatsgehalt — 20 Euro Stundenlohn
+          bei 40 Stunden pro Woche sind also 3.464 Euro Monatsgehalt.
+          Beide Richtungen rechnet der Rechner oben automatisch; die
+          4,33 steckt in beiden Formeln, damit Monats- und Stundenlohn
+          immer zusammenpassen.
+        </p>
+
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Mindestlohn-Vergleich: brutto gegen brutto
+        </h2>
+        <p>
+          Der gesetzliche Mindestlohn ist ein Bruttostundenlohn —
+          13,90 Euro seit dem 1. Januar 2026, mit einer weiteren
+          Erhöhung auf 14,60 Euro zum 1. Januar 2027. Der Vergleich mit
+          dem Rechnerergebnis funktioniert deshalb nur brutto gegen
+          brutto: Liegt Ihr errechneter Stundenlohn unter dem
+          Mindestlohn, stimmt etwas nicht — entweder ist die
+          Wochenstundenzahl zu hoch angesetzt oder das Gehalt zu
+          niedrig. Beachten Sie, dass der Rechner mit dem
+          vertraglichen Bruttogehalt rechnet; Zuschläge, Boni und
+          Überstundenvergütung sind darin nicht enthalten und müssen
+          getrennt betrachtet werden.
         </p>
       </div>
 
