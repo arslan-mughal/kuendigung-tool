@@ -15,11 +15,14 @@
  *   vodafone.de itself); the 1&1 address is the company address, because
  *   1&1 publishes no dedicated cancellation address. Both caveats are
  *   spelled out on the respective guide pages and in the index footnote.
+ * - Allianz / AXA addresses are third-party- / second-hand-sourced too
+ *   (see the guide pages); ERGO's is officially verified from ergo.de,
+ *   DEVK's from DEVK's own May 2026 PDF.
  * - When a new provider page is added, add one entry here; the index only
  *   lists entries whose /kuendigung/<slug> page exists in the admin.
  */
 
-export type ProviderCategory = "Mobilfunk" | "Internet" | "Streaming" | "Fitness";
+export type ProviderCategory = "Mobilfunk" | "Internet" | "Streaming" | "Fitness" | "Versicherung";
 
 export interface ProviderDirectoryEntry {
   slug: string;
@@ -36,6 +39,7 @@ export const PROVIDER_CATEGORIES: readonly ProviderCategory[] = [
   "Internet",
   "Streaming",
   "Fitness",
+  "Versicherung",
 ];
 
 export const PROVIDER_DIRECTORY: readonly ProviderDirectoryEntry[] = [
@@ -188,5 +192,45 @@ export const PROVIDER_DIRECTORY: readonly ProviderDirectoryEntry[] = [
     category: "Fitness",
     address: "RSG Group, Tannenberg 4, Schlüsselfeld",
     website: "https://www.johnreed.fitness",
+  },
+  // --- Versicherung (batch 5, 2026-11-14) ---
+  // Allianz / AXA addresses are third-party- / second-hand-sourced only
+  // (flagged on the guide pages and in the index footnote); ERGO's is
+  // officially verified from ergo.de, DEVK's from DEVK's own May 2026 PDF.
+  {
+    slug: "allianz",
+    name: "Allianz",
+    category: "Versicherung",
+    address: "Allianz Versicherungs-AG, Kundenbetreuung, Postfach 10900 Berlin",
+    website: "https://www.allianz.de",
+  },
+  {
+    slug: "huk-coburg",
+    name: "HUK-COBURG",
+    category: "Versicherung",
+    address:
+      "HUK-COBURG-Allgemeine Versicherung AG, Kontakt-Center, Postanschrift 96444 Coburg",
+    website: "https://www.huk-coburg.de",
+  },
+  {
+    slug: "axa",
+    name: "AXA",
+    category: "Versicherung",
+    address: "AXA Versicherung AG, Colonia-Allee 10–20, 51067 Köln",
+    website: "https://www.axa.de",
+  },
+  {
+    slug: "ergo",
+    name: "ERGO",
+    category: "Versicherung",
+    address: "ERGO Versicherung AG, ERGO-Platz 1, 40477 Düsseldorf",
+    website: "https://www.ergo.de",
+  },
+  {
+    slug: "devk",
+    name: "DEVK",
+    category: "Versicherung",
+    address: "DEVK Allgemeine Versicherungs-AG, Riehler Straße 190, 50735 Köln",
+    website: "https://www.devk.de",
   },
 ];
