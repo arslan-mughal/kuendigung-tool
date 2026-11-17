@@ -35,7 +35,7 @@ export default async function KuendigungIndexPage() {
       title="Kündigung: alle Anbieter auf einen Blick"
       eyebrow="Anbieterverzeichnis"
       contentWide
-      lead="Fristen, Kündigungsadressen und Websites aller Anbieter, für die es hier eine Kündigungsanleitung gibt — Mobilfunk, Internet, Streaming, Fitness und Versicherung. Klicken Sie auf einen Anbieter für die ausführliche Anleitung mit allen Fristen und dem Online-Kündigungsweg."
+      lead="Fristen, Kündigungsadressen und Websites aller Anbieter, für die es hier eine Kündigungsanleitung gibt — Mobilfunk, Internet, Streaming, Fitness, Versicherung und Energie. Klicken Sie auf einen Anbieter für die ausführliche Anleitung mit allen Fristen und dem Online-Kündigungsweg."
     >
       <div className="mb-10">
         <ToolCta
@@ -94,7 +94,11 @@ export default async function KuendigungIndexPage() {
         in Ratgebern genannt — eine deutsche AGB konnte nicht direkt eingesehen
         werden. Die Allianz-Adresse (Postfach 10900 Berlin) ist ebenfalls nur in
         Ratgebern genannt, die AXA-Adresse stammt aus zweiter Hand — bei beiden
-        entscheidet der eigene Versicherungsschein. Die ausführlichen Fristen und
+        entscheidet der eigene Versicherungsschein. Die Adressen von E.ON und EWE
+        sind ebenfalls nur in Ratgebern beziehungsweise Kontaktverzeichnissen
+        genannt; die Vattenfall-Adresse ist die Firmenadresse — eine eigene
+        Kündigungs-Postadresse wurde nicht verifiziert. Bei allen
+        Energie-Anbietern entscheidet der eigene Vertrag. Die ausführlichen Fristen und
         der genaue Kündigungsweg stehen jeweils auf der Anbieterseite. Alle Angaben
         ohne Gewähr — maßgeblich sind Ihr Vertrag und die aktuellen Bedingungen des
         Anbieters.

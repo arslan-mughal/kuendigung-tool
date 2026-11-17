@@ -987,18 +987,18 @@ export default async function HomePage() {
         ) : null}
 
         {/* Anbieterverzeichnis — Einstieg auf /kuendigung: die 8 bekanntesten
-            Anbieter als Karten, der Rest über "Alle 25 Anbieter im Überblick".
-            Alle Links sind live (25 Anbieterseiten, Stand 14. Nov 2026). */}
+            Anbieter als Karten, der Rest über "Alle 30 Anbieter im Überblick".
+            Alle Links sind live (30 Anbieterseiten, Stand 17. Nov 2026). */}
         <section id="anbieter" aria-labelledby="anbieter-heading" className="scroll-mt-20">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
               id="anbieter-heading"
               eyebrow="Anbieterverzeichnis"
               title="Anbieter kündigen"
-              lead="Fristen, Kündigungsadresse und Vorlage für 25 Anbieter — Mobilfunk, Internet, Streaming, Fitness und Versicherung."
+              lead="Fristen, Kündigungsadresse und Vorlage für 30 Anbieter — Mobilfunk, Internet, Streaming, Fitness, Versicherung und Energie."
             />
             <Link href="/kuendigung" className="mb-8 inline-flex min-h-11 items-center gap-2 font-semibold text-accent-800 underline underline-offset-2 hover:text-accent-900">
-              Alle 25 Anbieter im Überblick
+              Alle 30 Anbieter im Überblick
               <ArrowRightIcon size={16} />
             </Link>
           </div>

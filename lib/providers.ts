@@ -18,11 +18,21 @@
  * - Allianz / AXA addresses are third-party- / second-hand-sourced too
  *   (see the guide pages); ERGO's is officially verified from ergo.de,
  *   DEVK's from DEVK's own May 2026 PDF.
+ * - E.ON / EWE addresses are third-party-sourced too (see the guide
+ *   pages and the index footnote); Vattenfall's is the company HQ
+ *   address — no dedicated cancellation postal address was verified;
+ *   EnBW's is officially verified from its own § 41 EnWG sheet.
  * - When a new provider page is added, add one entry here; the index only
  *   lists entries whose /kuendigung/<slug> page exists in the admin.
  */
 
-export type ProviderCategory = "Mobilfunk" | "Internet" | "Streaming" | "Fitness" | "Versicherung";
+export type ProviderCategory =
+  | "Mobilfunk"
+  | "Internet"
+  | "Streaming"
+  | "Fitness"
+  | "Versicherung"
+  | "Energie";
 
 export interface ProviderDirectoryEntry {
   slug: string;
@@ -40,6 +50,7 @@ export const PROVIDER_CATEGORIES: readonly ProviderCategory[] = [
   "Streaming",
   "Fitness",
   "Versicherung",
+  "Energie",
 ];
 
 export const PROVIDER_DIRECTORY: readonly ProviderDirectoryEntry[] = [
@@ -232,5 +243,46 @@ export const PROVIDER_DIRECTORY: readonly ProviderDirectoryEntry[] = [
     category: "Versicherung",
     address: "DEVK Allgemeine Versicherungs-AG, Riehler Straße 190, 50735 Köln",
     website: "https://www.devk.de",
+  },
+  // --- Energie (batch 6, 2026-11-17) ---
+  // E.ON / EWE addresses are third-party-sourced only (flagged on the
+  // guide pages and in the index footnote); Vattenfall's is the company
+  // HQ address — no dedicated cancellation postal address was verified;
+  // EnBW's is officially verified from its own § 41 EnWG sheet;
+  // LichtBlick's from the Lobbyregister + its own Kontaktdatenblatt.
+  {
+    slug: "e-on",
+    name: "E.ON",
+    category: "Energie",
+    address: "E.ON Energie Deutschland GmbH, Arnulfstraße 203, 80634 München",
+    website: "https://www.eon.de",
+  },
+  {
+    slug: "vattenfall",
+    name: "Vattenfall",
+    category: "Energie",
+    address: "Vattenfall GmbH, Hildegard-Knef-Platz 2, 10829 Berlin",
+    website: "https://www.vattenfall.de",
+  },
+  {
+    slug: "enbw",
+    name: "EnBW",
+    category: "Energie",
+    address: "EnBW Energie Baden-Württemberg AG, Durlacher Allee 93, 76131 Karlsruhe",
+    website: "https://www.enbw.com",
+  },
+  {
+    slug: "ewe",
+    name: "EWE",
+    category: "Energie",
+    address: "EWE VERTRIEB GmbH, Cloppenburger Straße 310, 26133 Oldenburg",
+    website: "https://www.ewe.de",
+  },
+  {
+    slug: "lichtblick",
+    name: "LichtBlick",
+    category: "Energie",
+    address: "LichtBlick SE, Klostertor 1, 20097 Hamburg",
+    website: "https://www.lichtblick.de",
   },
 ];
