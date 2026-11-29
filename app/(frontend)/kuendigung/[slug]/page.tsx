@@ -9,6 +9,7 @@ import { getSiteSettings } from "@/lib/site-settings";
 import { parseFaqSchema } from "@/lib/faq-schema";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { PROVIDER_GUIDES } from "@/lib/provider-guides";
+import { PROVIDER_DEEP_CONTENT, type DeepSection } from "@/lib/provider-deep-content";
 import { PROVIDER_DIRECTORY } from "@/lib/providers";
 
 type Params = { slug: string };
@@ -90,6 +91,12 @@ export default async function KuendigungPage({ params }: Props) {
   const sameCategory = PROVIDER_DIRECTORY.filter(
     (entry) => entry.category === directoryEntry?.category && entry.slug !== slug
   ).slice(0, 5);
+
+  // Deep content replaces the generic guide prose for pages that have an
+  // entry in lib/provider-deep-content.ts (EnBW is the model page, 28 Nov
+  // 2026). Pages without one keep the generic guide prose as before.
+  const deepContent = PROVIDER_DEEP_CONTENT[slug];
+  const guideProse = deepContent ? null : PROVIDER_GUIDES[slug];
 
   return (
     <>
@@ -205,13 +212,29 @@ export default async function KuendigungPage({ params }: Props) {
           />
         </div>
 
-        {/* Guide prose, rendered above the FAQs when the provider has one.
-            The pages were H1 + FAQs only — thin content AdSense reviewers
-            flag as low value. Texts live in lib/provider-guides.ts, keyed
-            by slug; pages without an entry render exactly as before. */}
-        {PROVIDER_GUIDES[slug] ? (
+        {/* Deep content (provider-specific sections) OR the generic guide
+            prose, rendered above the FAQs. The pages were H1 + FAQs only —
+            thin content AdSense reviewers flag as low value; the generic
+            guide prose (lib/provider-guides.ts) was the first fix. Deep
+            content (lib/provider-deep-content.ts) is the second: pages
+            with an entry render their own sections instead, pages without
+            one render the generic prose exactly as before. */}
+        {deepContent ? (
+          <div className="mb-8 space-y-8">
+            <section aria-label="Kündigung im Überblick" className="space-y-4">
+              {deepContent.lead.map((paragraph, i) => (
+                <p key={i} className="leading-relaxed text-ink-600">
+                  {paragraph}
+                </p>
+              ))}
+            </section>
+            {deepContent.sections.map((section, i) => (
+              <DeepSectionBlock key={i} section={section} />
+            ))}
+          </div>
+        ) : guideProse ? (
           <section aria-label="Kündigung im Überblick" className="mb-8 space-y-4">
-            {PROVIDER_GUIDES[slug].map((paragraph, i) => (
+            {guideProse.map((paragraph, i) => (
               <p key={i} className="leading-relaxed text-ink-600">
                 {paragraph}
               </p>
@@ -263,4 +286,130 @@ export default async function KuendigungPage({ params }: Props) {
       </PageShell>
     </>
   );
+}
+
+// Renders one deep-content section (lib/provider-deep-content.ts). Section
+// types are generic — only the content is per-provider — so later pages
+// reuse this renderer unchanged.
+function DeepSectionBlock({ section }: { section: DeepSection }) {
+  switch (section.kind) {
+    case "callout":
+      return (
+        <section
+          aria-label={section.heading}
+          className="rounded-2xl border border-accent-200 bg-accent-50 p-5"
+        >
+          <h2 className="mb-3 font-serif text-xl font-bold text-ink-900">
+            {section.heading}
+          </h2>
+          <p className="leading-relaxed text-ink-600">{section.body}</p>
+        </section>
+      );
+    case "table":
+      return (
+        <section aria-label={section.heading}>
+          <h2 className="mb-4 font-serif text-2xl font-bold text-ink-900">
+            {section.heading}
+          </h2>
+          {section.intro ? (
+            <p className="mb-4 leading-relaxed text-ink-600">{section.intro}</p>
+          ) : null}
+          <div className="overflow-x-auto rounded-2xl border border-ink-200 bg-white">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-ink-200">
+                  {section.headers.map((header, i) => (
+                    <th key={i} className="px-4 py-3 font-semibold text-ink-900">
+                      {header}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {section.rows.map((row, i) => (
+                  <tr key={i} className={i > 0 ? "border-t border-ink-200" : undefined}>
+                    {row.map((cell, j) => (
+                      <td
+                        key={j}
+                        className={
+                          j === 0
+                            ? "px-4 py-3 font-semibold text-ink-900"
+                            : "px-4 py-3 text-ink-600"
+                        }
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {section.footnote ? (
+            <p className="mt-3 text-sm text-ink-500">{section.footnote}</p>
+          ) : null}
+        </section>
+      );
+    case "steps":
+      return (
+        <section aria-label={section.heading}>
+          <h2 className="mb-4 font-serif text-2xl font-bold text-ink-900">
+            {section.heading}
+          </h2>
+          {section.intro ? (
+            <p className="mb-5 leading-relaxed text-ink-600">{section.intro}</p>
+          ) : null}
+          <ol className="space-y-5">
+            {section.steps.map((step, i) => (
+              <li key={i} className="flex gap-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-700 text-sm font-bold text-white">
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="font-semibold text-ink-900">{step.title}</p>
+                  <p className="mt-1 leading-relaxed text-ink-600">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      );
+    case "mistakes":
+      return (
+        <section aria-label={section.heading}>
+          <h2 className="mb-4 font-serif text-2xl font-bold text-ink-900">
+            {section.heading}
+          </h2>
+          {section.intro ? (
+            <p className="mb-5 leading-relaxed text-ink-600">{section.intro}</p>
+          ) : null}
+          <ul className="space-y-5">
+            {section.items.map((item, i) => (
+              <li key={i}>
+                <p className="font-semibold text-ink-900">{item.title}</p>
+                <p className="mt-1 leading-relaxed text-ink-600">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    case "example":
+      return (
+        <section
+          aria-label={section.heading}
+          className="rounded-2xl border border-ink-200 bg-white p-5"
+        >
+          <h2 className="mb-4 font-serif text-xl font-bold text-ink-900">
+            {section.heading}
+          </h2>
+          <div className="space-y-3">
+            {section.paragraphs.map((paragraph, i) => (
+              <p key={i} className="leading-relaxed text-ink-600">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </section>
+      );
+  }
 }
