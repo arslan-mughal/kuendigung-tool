@@ -15,6 +15,7 @@ import {
   DocumentIcon,
   KeyIcon,
   LockIcon,
+  ShieldCheckIcon,
 } from "@/components/icons";
 import { enTools, guides, tools, type SiteLink, type ToolGroup } from "@/lib/tools";
 
@@ -66,6 +67,8 @@ const copy = {
     blogHref: "/blog",
     providers: "Anbieter",
     providersHref: "/kuendigung",
+    about: "Über uns",
+    aboutHref: "/ueber-uns",
     contact: "Kontakt",
     language: "Sprache",
     current: "Aktuell",
@@ -87,6 +90,8 @@ const copy = {
     blogHref: "",
     providers: "",
     providersHref: "",
+    about: "",
+    aboutHref: "",
     contact: "Contact",
     language: "Language",
     current: "Current",
@@ -336,6 +341,16 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
                 {t.providers}
               </Link>
             )}
+            {t.about && (
+              <Link
+                href={t.aboutHref}
+                aria-current={pathname === t.aboutHref ? "page" : undefined}
+                className={`flex h-11 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-[15px] font-semibold text-ink-700 transition-colors hover:bg-ink-50 ${focusRing} ${pathname === t.aboutHref ? "bg-accent-50 font-bold text-accent-800" : ""}`}
+              >
+                <ShieldCheckIcon size={18} />
+                {t.about}
+              </Link>
+            )}
           </nav>
 
           <div className="flex-1" />
@@ -517,6 +532,18 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
                   <BookIcon size={19} className="text-accent-700" />
                 </span>
                 <span className="flex-1 text-base font-bold">{t.providers}</span>
+                <ArrowRightIcon size={16} className="text-ink-500" />
+              </Link>
+            )}
+            {t.about && (
+              <Link
+                href={t.aboutHref}
+                className={`flex min-h-[60px] items-center gap-3 rounded-2xl border border-ink-200 bg-white pl-3 pr-3.5 text-ink-900 ${focusRing}`}
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-accent-50">
+                  <ShieldCheckIcon size={19} className="text-accent-700" />
+                </span>
+                <span className="flex-1 text-base font-bold">{t.about}</span>
                 <ArrowRightIcon size={16} className="text-ink-500" />
               </Link>
             )}
