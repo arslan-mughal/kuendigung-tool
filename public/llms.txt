@@ -3,7 +3,7 @@
 > Kostenlose Werkzeuge und Ratgeber für Kündigungen nach deutschem Recht: Kündigungsfristen berechnen und Kündigungsschreiben als PDF erstellen — für Arbeitsvertrag, Mietwohnung und Gewerbemietvertrag.
 > Alle Rechner und Generatoren laufen vollständig im Browser. Eingegebene Daten werden nicht an einen Server übertragen oder gespeichert. Keine Anmeldung, keine Kosten.
 > Grundlage sind die Gesetze selbst: § 622 BGB (Kündigungsfristen im Arbeitsverhältnis), § 573c BGB (Mietkündigungsfrist), § 580a BGB (Gewerbemiete), § 623 BGB (Schriftform), § 626 BGB (fristlose Kündigung), § 20/§ 22 BBiG (Berufsausbildung) und das Mindestlohngesetz. Jedes Ergebnis nennt seine Rechtsgrundlage.
-> Die Inhalte bilden die gesetzliche Regel für den Standardfall ab und ersetzen keine Rechtsberatung. Alle Angaben ohne Gewähr. Stand: Oktober 2026.
+> Die Inhalte bilden die gesetzliche Regel für den Standardfall ab und ersetzen keine Rechtsberatung. Alle Angaben ohne Gewähr. Stand: Dezember 2026.
 
 ## Werkzeuge (Rechner & Generatoren)
 
@@ -14,7 +14,11 @@
 - [Mietkündigung erstellen](https://www.meinkuendigungsschreiben.de/wohnen/mietkuendigung-generator): Kündigung der Mietwohnung als PDF, mit vorgeschlagenem Übergabetermin.
 - [Gewerbemietvertrag Kündigungsfrist Rechner](https://www.meinkuendigungsschreiben.de/gewerbe/gewerbemietkuendigungsfrist-rechner): Kündigungsfrist für Geschäftsräume nach § 580a Abs. 2 BGB. Stichtag: 3. Werktag des Quartals, Vertragsende zum Ende des nächsten Quartals. Vorlaufzeit: ca. 6 bis 9 Monate. Hinweis: § 580a BGB ist abdingbar — die meisten Gewerbemietverträge enthalten eigene Fristen, die vorgehen.
 - [Stundenlohn berechnen](https://www.meinkuendigungsschreiben.de/arbeitsrecht/stundenlohn-rechner): Monatsgehalt in Stundenlohn umrechnen und zurück, mit Vergleich zum gesetzlichen Mindestlohn.
-- [Überstunden berechnen](https://www.meinkuendigungsschreiben.de/arbeitsrecht/ueberstunden-rechner): Vergütung für geleistete Überstunden ermitteln. Hinweis: In Deutschland gibt es keine allgemeine gesetzliche Überstundenzuschlagspflicht.
+- [Überstunden auszahlen lassen](https://www.meinkuendigungsschreiben.de/arbeitsrecht/ueberstunden-rechner): Brutto-Vergütung für geleistete Überstunden berechnen. Hinweis: In Deutschland gibt es keine allgemeine gesetzliche Überstundenzuschlagspflicht.
+- [Abfindungsrechner](https://www.meinkuendigungsschreiben.de/arbeitsrecht/abfindungsrechner): Brutto-Orientierungswert nach der Faustformel 0,5 Monatsgehälter je Beschäftigungsjahr, mit Faktor-Vergleich und Steuerhinweisen. Kein automatischer Anspruch und kein Nettobetrag.
+- [Elternzeitrechner](https://www.meinkuendigungsschreiben.de/arbeitsrecht/elternzeitrechner): Beginn, Ende, Antragsfrist und Restanspruch nach §§ 15–16 BEEG planen.
+- [Resturlaubsrechner](https://www.meinkuendigungsschreiben.de/arbeitsrecht/resturlaubsrechner): Verbleibenden Urlaubsanspruch und Teilurlaub nach §§ 4–5 BUrlG berechnen.
+- [Urlaubsabgeltung Rechner](https://www.meinkuendigungsschreiben.de/arbeitsrecht/urlaubsabgeltung-rechner): Offene Urlaubstage nach dem Durchschnittsverdienst der letzten 13 Wochen in einen Bruttobetrag umrechnen (§§ 7, 11 BUrlG).
 
 ## Ratgeber & Muster
 
@@ -22,7 +26,9 @@
 - [Kündigung in der Probezeit](https://www.meinkuendigungsschreiben.de/kuendigung-probezeit): 2 Wochen Frist nach § 622 Abs. 3 BGB, Kündigung zu jedem Kalendertag möglich, maximal 6 Monate Probezeit.
 - [Kündigungsfrist beim Minijob](https://www.meinkuendigungsschreiben.de/kuendigung-minijob): Fristen und Besonderheiten bei der Kündigung eines Minijobs.
 - [Fristlose Kündigung als Arbeitnehmer](https://www.meinkuendigungsschreiben.de/fristlose-kuendigung): Wichtiger Grund nach § 626 BGB, Kündigung binnen 2 Wochen ab Kenntnis.
-- [Aufhebungsvertrag: Worauf Sie achten sollten](https://www.meinkuendigungsschreiben.de/aufhebungsvertrag-muster): Chancen und Risiken eines Aufhebungsvertrags, inklusive Sperrzeit beim Arbeitslosengeld.
+- [Aufhebungsvertrag Muster](https://www.meinkuendigungsschreiben.de/aufhebungsvertrag-muster): Aufbau und Checkliste für Arbeitnehmer, Abfindung, Arbeitslosengeld und Sperrzeit-Risiko.
+- [Fitnessstudio kündigen](https://www.meinkuendigungsschreiben.de/fitnessstudio-kuendigen): Allgemeine Fristen, Vorlage, Kündigungsbutton, Krankheit und Umzug.
+- [Handyvertrag kündigen](https://www.meinkuendigungsschreiben.de/handyvertrag-kuendigen): Mindestlaufzeit, Verlängerung, Preiserhöhung, Umzug und Rufnummernmitnahme nach dem TKG.
 - [Mietkündigung Muster](https://www.meinkuendigungsschreiben.de/wohnen/mietkuendigung-muster): Was in eine Mietkündigung wirklich rein muss.
 
 ## Blog

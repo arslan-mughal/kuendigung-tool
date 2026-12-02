@@ -8,7 +8,7 @@ function pick(list: SiteLink[], current: string, group: string, n: number): Site
   return [...others.filter((t) => t.group === group), ...others.filter((t) => t.group !== group)].slice(0, n);
 }
 
-const groupIcon = { arbeit: DocumentIcon, miete: KeyIcon, gehalt: CoinIcon } as const;
+const groupIcon = { arbeit: DocumentIcon, miete: KeyIcon, gehalt: CoinIcon, vertraege: BookIcon } as const;
 
 export default function ToolSidebar({ current, lang = "de" }: { current: string; lang?: "de" | "en" }) {
   const de = lang === "de";

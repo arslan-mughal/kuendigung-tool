@@ -97,7 +97,7 @@ export default function UeberstundenRechnerForm() {
         </div>
       </ToolCard>
 
-      <ResultPanel group="gehalt" label="Vergütung für Ihre Überstunden" value={formatEUR(result.gesamt)}>
+      <ResultPanel group="gehalt" label="Brutto-Vergütung für Ihre Überstunden" value={formatEUR(result.gesamt)}>
         {parseFloat(zuschlagProzent) > 0 && (
           <ResultMeta>
             Grundvergütung {formatEUR(result.grundverguetung)} + Zuschlag {formatEUR(result.zuschlag)}

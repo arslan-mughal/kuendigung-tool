@@ -41,6 +41,11 @@ const faq = [
       "Nein — dieser Generator erstellt eine Verhandlungsgrundlage. Ein Aufhebungsvertrag wird erst durch die Unterschrift beider Parteien wirksam, und Details wie Abfindungshöhe oder Freistellung werden meist noch verhandelt.",
   },
   {
+    frage: "Sollte die Abfindung im Entwurf stehen?",
+    antwort:
+      "Ja, wenn eine Abfindung vereinbart wird, gehören Bruttobetrag und Fälligkeit ausdrücklich in den Vertrag. Der Abfindungsrechner zeigt eine Verhandlungsorientierung, ersetzt aber keine Prüfung des Einzelfalls.",
+  },
+  {
     frage: "Was ist der größte Unterschied zur Kündigung?",
     antwort:
       "Ein Aufhebungsvertrag braucht die Zustimmung beider Seiten, während eine Kündigung einseitig erklärt wird. Dafür drohen beim Aufhebungsvertrag Nachteile beim Arbeitslosengeld (Sperrzeit), die eine ordentliche Kündigung nicht auslöst.",
@@ -77,9 +82,13 @@ export default function AufhebungsvertragGeneratorPage() {
           und anders als bei Verbraucherverträgen gibt es kein
           automatisches Widerrufsrecht. Ausführliches dazu in unserem{" "}
           <Link href="/aufhebungsvertrag-muster" className="text-accent-700 underline">
-            Aufhebungsvertrag-Ratgeber
+            Aufhebungsvertrag Muster
           </Link>
-          .
+          . Die Höhe einer möglichen Abfindung können Sie vorher im{" "}
+          <Link href="/arbeitsrecht/abfindungsrechner" className="text-accent-700 underline">
+            Abfindungsrechner
+          </Link>{" "}
+          als Brutto-Orientierungswert vergleichen.
         </p>
       </div>
 

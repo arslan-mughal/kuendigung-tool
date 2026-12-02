@@ -205,6 +205,15 @@ const TONES: Record<ToolGroup, Tone> = {
     link: "text-accent-800 hover:text-accent-900",
     bar: "bg-accent-600",
   },
+  vertraege: {
+    wrap: "border-accent-200 bg-accent-50",
+    chip: "bg-accent-700 text-white",
+    icon: "bg-accent-100 text-accent-800",
+    card: "hover:border-accent-600",
+    eyebrow: "text-accent-800",
+    link: "text-accent-800 hover:text-accent-900",
+    bar: "bg-accent-600",
+  },
 };
 
 /* ---------------------------- components ---------------------------- */
@@ -662,7 +671,10 @@ export default async function HomePage() {
               { href: "/kuendigung-probezeit", label: "Kündigung in der Probezeit" },
               { href: "/kuendigung-minijob", label: "Kündigungsfrist beim Minijob" },
               { href: "/fristlose-kuendigung", label: "Fristlose Kündigung als Arbeitnehmer" },
-              { href: "/aufhebungsvertrag-muster", label: "Aufhebungsvertrag: Worauf Sie achten sollten" },
+              { href: "/aufhebungsvertrag-muster", label: "Aufhebungsvertrag Muster: Abfindung und Arbeitslosengeld" },
+              { href: "/arbeitsrecht/abfindungsrechner", label: "Abfindungsrechner: Brutto-Faustformel" },
+              { href: "/arbeitsrecht/elternzeitrechner", label: "Elternzeitrechner: Ende und Antragsfrist" },
+              { href: "/arbeitsrecht/resturlaubsrechner", label: "Resturlaubsrechner: Anspruch und Teilurlaub" },
             ]}
           />
         </TopicSection>
@@ -736,10 +748,18 @@ export default async function HomePage() {
               />
               <ToolCard
                 href="/arbeitsrecht/ueberstunden-rechner"
-                title="Überstunden berechnen"
-                text="Die Vergütung für geleistete Überstunden ermitteln."
+                title="Überstunden auszahlen lassen"
+                text="Brutto-Vergütung für Überstunden berechnen, optional mit Zuschlag."
                 icon={<CoinIcon size={22} className="" />}
                 tone={TONES.gehalt}
+              />
+              <ToolCard
+                href="/arbeitsrecht/urlaubsabgeltung-rechner"
+                title="Urlaubsabgeltung Rechner"
+                text="Offene Urlaubstage nach dem Durchschnittsverdienst der letzten 13 Wochen in Brutto umrechnen."
+                icon={<CoinIcon size={22} className="" />}
+                tone={TONES.gehalt}
+                wide
               />
             </>
           }
@@ -1026,6 +1046,10 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
+          <p className="mt-5 text-sm leading-relaxed text-ink-700">
+            Allgemeine Anleitungen: <Link href="/fitnessstudio-kuendigen" className="font-semibold text-accent-800 underline underline-offset-2">Fitnessstudio kündigen</Link>
+            {" "}und <Link href="/handyvertrag-kuendigen" className="font-semibold text-accent-800 underline underline-offset-2">Handyvertrag kündigen</Link>.
+          </p>
         </section>
 
         {/* FAQ */}

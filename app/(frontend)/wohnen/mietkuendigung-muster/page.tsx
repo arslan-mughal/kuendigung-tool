@@ -38,6 +38,11 @@ const faq = [
       "Ja. Stehen mehrere Personen als Mieter im Mietvertrag (z. B. Ehepaare oder WGs), müssen grundsätzlich alle gemeinsam kündigen und das Schreiben unterschreiben — eine Kündigung nur einer Person reicht nicht aus.",
   },
   {
+    frage: "An wen muss die Mietkündigung adressiert werden?",
+    antwort:
+      "An alle Vermieter, die im Mietvertrag stehen, beziehungsweise an die bevollmächtigte Hausverwaltung. Stehen mehrere Mieter im Vertrag, müssen grundsätzlich alle gemeinsam kündigen und unterschreiben.",
+  },
+  {
     frage: "Muss ich einen Grund für die Kündigung angeben?",
     antwort:
       "Nein, für die ordentliche Kündigung durch den Mieter ist keine Begründung erforderlich.",
@@ -47,7 +52,7 @@ const faq = [
 export default function MietkuendigungMusterPage() {
   return (
     <PageShell
-      title="Mietkündigung Muster: Was wirklich rein muss"
+      title="Mietkündigung Muster"
       lead={
         <>
           Eine Mietkündigung ist inhaltlich einfach — die Fehler passieren
@@ -85,6 +90,40 @@ export default function MietkuendigungMusterPage() {
           </Link>
         .
       </p>
+
+      <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">
+        Mietkündigung Vorlage: Text zum Anpassen
+      </h2>
+      <blockquote>
+        <p>
+          Betreff: Kündigung des Mietverhältnisses für die Wohnung [Adresse,
+          Lage/Etage, ggf. Mietvertragsnummer]
+        </p>
+        <p>
+          Sehr geehrte Damen und Herren, hiermit kündige ich das oben genannte
+          Mietverhältnis fristgerecht zum [Datum], hilfsweise zum
+          nächstmöglichen Zeitpunkt. Bitte bestätigen Sie mir den Eingang
+          dieser Kündigung und das Beendigungsdatum schriftlich. Für die
+          Wohnungsübergabe schlage ich [Datum/Uhrzeit] vor. Mit freundlichen
+          Grüßen, [Name und eigenhändige Unterschrift aller Mieter]
+        </p>
+      </blockquote>
+      <p className="text-ink-700 mb-4">
+        Ersetzen Sie alle Platzhalter und prüfen Sie das Datum vorher mit dem
+        Rechner. Die Vorlage ersetzt nicht die Schriftform: Ausdrucken,
+        eigenhändig unterschreiben und den Zugang nachweisen.
+      </p>
+      <h2 className="text-lg font-semibold text-ink-900 mt-6 mb-2">
+        Checkliste vor dem Versand
+      </h2>
+      <ul>
+        <li>Alle Mieter und alle Vermieter korrekt benennen.</li>
+        <li>Wohnung und Mietvertrag eindeutig bezeichnen.</li>
+        <li>Beendigungsdatum und hilfsweise nächstmöglichen Zeitpunkt nennen.</li>
+        <li>Von allen Mietern eigenhändig unterschreiben lassen.</li>
+        <li>Zugang spätestens am 3. Werktag nachweisen.</li>
+        <li>Bestätigung und Übergabetermin schriftlich erbitten.</li>
+      </ul>
 
       <div className="space-y-4 my-8">
         <ToolCta

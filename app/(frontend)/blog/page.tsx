@@ -23,6 +23,9 @@ const shortcutHrefs = [
   "/wohnen/mietkuendigung-generator",
   "/gewerbe/gewerbemietkuendigungsfrist-rechner",
   "/arbeitsrecht/stundenlohn-rechner",
+  "/arbeitsrecht/abfindungsrechner",
+  "/arbeitsrecht/resturlaubsrechner",
+  "/arbeitsrecht/urlaubsabgeltung-rechner",
 ];
 
 export default async function BlogListPage() {

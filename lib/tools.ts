@@ -1,6 +1,6 @@
 /** Zentrale Liste der Werkzeuge und Ratgeber — speist die Seitenleiste (ToolSidebar). */
 
-export type ToolGroup = "arbeit" | "miete" | "gehalt";
+export type ToolGroup = "arbeit" | "miete" | "gehalt" | "vertraege";
 
 export interface SiteLink {
   href: string;
@@ -13,11 +13,15 @@ export const tools: SiteLink[] = [
   { href: "/arbeitsrecht/kuendigungsfrist-rechner", title: "Kündigungsfrist berechnen", text: "Frühestmöglicher Termin nach § 622 BGB", group: "arbeit" },
   { href: "/arbeitsrecht/kuendigungsschreiben-generator", title: "Kündigungsschreiben erstellen", text: "Formal korrektes PDF zum Ausdrucken", group: "arbeit" },
   { href: "/arbeitsrecht/aufhebungsvertrag-generator", title: "Aufhebungsvertrag erstellen", text: "Entwurf für eine einvernehmliche Beendigung", group: "arbeit" },
+  { href: "/arbeitsrecht/abfindungsrechner", title: "Abfindungsrechner", text: "Brutto-Abfindung mit Faktor vergleichen", group: "arbeit" },
+  { href: "/arbeitsrecht/elternzeitrechner", title: "Elternzeitrechner", text: "Beginn, Ende und Antragsfrist planen", group: "arbeit" },
+  { href: "/arbeitsrecht/resturlaubsrechner", title: "Resturlaubsrechner", text: "Verbleibenden Urlaubsanspruch berechnen", group: "arbeit" },
   { href: "/wohnen/mietkuendigung-rechner", title: "Mietkündigungsfrist berechnen", text: "3-Werktage-Regel nach § 573c BGB", group: "miete" },
   { href: "/wohnen/mietkuendigung-generator", title: "Mietkündigung erstellen", text: "Kündigung Ihrer Wohnung als PDF", group: "miete" },
   { href: "/gewerbe/gewerbemietkuendigungsfrist-rechner", title: "Gewerbemietvertrag Kündigungsfrist Rechner", text: "Quartalsfrist nach § 580a BGB", group: "miete" },
   { href: "/arbeitsrecht/stundenlohn-rechner", title: "Stundenlohn berechnen", text: "Monatsgehalt in Stundenlohn umrechnen", group: "gehalt" },
-  { href: "/arbeitsrecht/ueberstunden-rechner", title: "Überstunden berechnen", text: "Vergütung für Überstunden ermitteln", group: "gehalt" },
+  { href: "/arbeitsrecht/ueberstunden-rechner", title: "Überstunden auszahlen lassen", text: "Rechner für Vergütung und Zuschlag", group: "gehalt" },
+  { href: "/arbeitsrecht/urlaubsabgeltung-rechner", title: "Urlaubsabgeltung Rechner", text: "Offene Urlaubstage in Brutto umrechnen", group: "gehalt" },
 ];
 
 export const guides: SiteLink[] = [
@@ -25,8 +29,10 @@ export const guides: SiteLink[] = [
   { href: "/kuendigung-probezeit", title: "Kündigung in der Probezeit", text: "2 Wochen, jeder Tag möglich", group: "arbeit" },
   { href: "/kuendigung-minijob", title: "Kündigungsfrist beim Minijob", text: "Fristen und Besonderheiten", group: "arbeit" },
   { href: "/fristlose-kuendigung", title: "Fristlose Kündigung als Arbeitnehmer", text: "Wichtiger Grund und 2-Wochen-Frist", group: "arbeit" },
-  { href: "/aufhebungsvertrag-muster", title: "Aufhebungsvertrag: Worauf Sie achten sollten", text: "Chancen und Risiken", group: "arbeit" },
+  { href: "/aufhebungsvertrag-muster", title: "Aufhebungsvertrag Muster", text: "Abfindung, Arbeitslosengeld und Checkliste", group: "arbeit" },
   { href: "/wohnen/mietkuendigung-muster", title: "Mietkündigung Muster", text: "Was wirklich rein muss", group: "miete" },
+  { href: "/fitnessstudio-kuendigen", title: "Fitnessstudio kündigen", text: "Fristen, Vorlage und Sonderfälle", group: "vertraege" },
+  { href: "/handyvertrag-kuendigen", title: "Handyvertrag kündigen", text: "Mindestlaufzeit, Vorlage und Anbieterwechsel", group: "vertraege" },
   { href: "/blog", title: "Ratgeber-Blog", text: "Weitere Artikel zu Fristen und Formen", group: "miete" },
 ];
 
@@ -87,6 +93,46 @@ export const toolFacts: Record<string, Fact[]> = {
   "/fristlose-kuendigung": [
     { label: "Voraussetzung", value: "wichtiger Grund (§ 626 BGB)" },
     { label: "Frist", value: "binnen 2 Wochen ab Kenntnis" },
+  ],
+  "/arbeitsrecht/abfindungsrechner": [
+    { label: "Faustformel", value: "0,5 Monatsgehälter je Beschäftigungsjahr" },
+    { label: "Ergebnis", value: "brutto, kein automatischer Anspruch" },
+    { label: "§ 1a KSchG", value: "> 6 Monate zählen als volles Jahr" },
+  ],
+  "/arbeitsrecht/elternzeitrechner": [
+    { label: "Anspruch", value: "bis zu 36 Monate je Kind und Elternteil" },
+    { label: "Nach 3. Geburtstag", value: "höchstens 24 Monate übertragbar" },
+    { label: "Antragsfrist", value: "7 bzw. 13 Wochen vor Beginn" },
+  ],
+  "/arbeitsrecht/resturlaubsrechner": [
+    { label: "Teilurlaub", value: "1/12 je vollem Beschäftigungsmonat" },
+    { label: "Wartezeit", value: "6 Monate (§ 4 BUrlG)" },
+    { label: "Rundung", value: "ab 0,5 Tagen auf volle Tage" },
+  ],
+  "/arbeitsrecht/urlaubsabgeltung-rechner": [
+    { label: "Grundlage", value: "Durchschnittsverdienst der letzten 13 Wochen" },
+    { label: "Ergebnis", value: "brutto vor Steuer und Sozialabgaben" },
+    { label: "Voraussetzung", value: "Urlaub kann wegen Beendigung nicht genommen werden" },
+  ],
+  "/aufhebungsvertrag-muster": [
+    { label: "Form", value: "schriftlich mit Originalunterschriften (§ 623 BGB)" },
+    { label: "Arbeitslosengeld", value: "Sperrzeit bis zu 12 Wochen möglich" },
+    { label: "Abfindung", value: "kein automatischer Anspruch" },
+  ],
+  "/kuendigung-minijob": [
+    { label: "Grundfrist", value: "4 Wochen zum 15. oder Monatsende" },
+    { label: "Probezeit", value: "2 Wochen, wenn vereinbart" },
+    { label: "Form", value: "schriftlich (§ 623 BGB)" },
+  ],
+  "/fitnessstudio-kuendigen": [
+    { label: "Frist", value: "Vertrag und AGB entscheiden" },
+    { label: "Online-Vertrag", value: "Kündigungsbutton nach § 312k BGB prüfen" },
+    { label: "Wichtig", value: "Zugang und Endtermin bestätigen lassen" },
+  ],
+  "/handyvertrag-kuendigen": [
+    { label: "Mindestlaufzeit", value: "höchstens 24 Monate (§ 56 TKG)" },
+    { label: "Nach Verlängerung", value: "jederzeit mit 1 Monat kündbar" },
+    { label: "Nummer", value: "Portierung endet den Altvertrag nicht" },
   ],
 };
 

@@ -136,6 +136,22 @@ export default function MietkuendigungsschreibenGeneratorPage() {
         </p>
       </div>
 
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Mietkündigung: Vorlage richtig verwenden
+        </h2>
+        <p>
+          Die Vorlage ist nur der Text. Wirksam wird die Mietkündigung erst
+          durch Ausdruck, eigenhändige Unterschrift aller Mieter und
+          rechtzeitigen Zugang beim Vermieter. Wenn Sie den Wortlaut erst
+          prüfen möchten, finden Sie Aufbau und Checkliste im{" "}
+          <Link href="/wohnen/mietkuendigung-muster" className="text-accent-700 underline">
+            Mietkündigung Muster
+          </Link>
+          . Bei Zeitmietvertrag oder Kündigungsausschluss sollten Sie vor dem
+          Versand klären, ob eine ordentliche Kündigung zum gewünschten Datum
+          überhaupt möglich ist.
+        </p>
+
       <FaqSection items={faq} />
     </PageShell>
   );

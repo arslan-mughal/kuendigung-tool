@@ -37,6 +37,19 @@ export default async function KuendigungIndexPage() {
       contentWide
       lead="Fristen, Kündigungsadressen und Websites aller Anbieter, für die es hier eine Kündigungsanleitung gibt — Mobilfunk, Internet, Streaming, Fitness, Versicherung und Energie. Klicken Sie auf einen Anbieter für die ausführliche Anleitung mit allen Fristen und dem Online-Kündigungsweg."
     >
+      <div className="mb-6 grid gap-4 lg:grid-cols-2">
+        <ToolCta
+          href="/fitnessstudio-kuendigen"
+          title="Fitnessstudio kündigen"
+          description="Allgemeine Fristen, Vorlage, Kündigungsbutton und Sonderfälle vor der Anbieter-Anleitung prüfen."
+        />
+        <ToolCta
+          href="/handyvertrag-kuendigen"
+          title="Handyvertrag kündigen"
+          description="Mindestlaufzeit, Verlängerung, Preiserhöhung und Rufnummernmitnahme allgemein erklärt."
+        />
+      </div>
+
       <div className="mb-10">
         <ToolCta
           href="/arbeitsrecht/kuendigungsschreiben-generator"

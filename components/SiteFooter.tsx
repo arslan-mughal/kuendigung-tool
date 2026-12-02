@@ -43,6 +43,9 @@ const groupsDe: FooterGroupData[] = [
       { href: "/arbeitsrecht/aufhebungsvertrag-generator", label: "Aufhebungsvertrag" },
       { href: "/kuendigung-probezeit", label: "Kündigung in der Probezeit" },
       { href: "/fristlose-kuendigung", label: "Fristlose Kündigung" },
+      { href: "/arbeitsrecht/abfindungsrechner", label: "Abfindungsrechner" },
+      { href: "/arbeitsrecht/elternzeitrechner", label: "Elternzeitrechner" },
+      { href: "/kuendigung-minijob", label: "Kündigung beim Minijob" },
     ],
   },
   {
@@ -58,12 +61,15 @@ const groupsDe: FooterGroupData[] = [
   },
   {
     key: "gehalt",
-    label: "Gehalt und Ratgeber",
+    label: "Gehalt, Urlaub und Verträge",
     icon: CoinIcon,
     links: [
       { href: "/arbeitsrecht/stundenlohn-rechner", label: "Stundenlohnrechner" },
-      { href: "/arbeitsrecht/ueberstunden-rechner", label: "Überstundenrechner" },
-      { href: "/kuendigung-minijob", label: "Kündigung beim Minijob" },
+      { href: "/arbeitsrecht/ueberstunden-rechner", label: "Überstunden auszahlen" },
+      { href: "/arbeitsrecht/urlaubsabgeltung-rechner", label: "Urlaubsabgeltung Rechner" },
+      { href: "/arbeitsrecht/resturlaubsrechner", label: "Resturlaubsrechner" },
+      { href: "/fitnessstudio-kuendigen", label: "Fitnessstudio kündigen" },
+      { href: "/handyvertrag-kuendigen", label: "Handyvertrag kündigen" },
       { href: "/kuendigung", label: "Alle Anbieter im Überblick" },
       { href: "/blog", label: "Ratgeber-Blog" },
     ],

@@ -14,11 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: {
       absolute:
         override?.metaTitle?.trim() ||
-        "3 Monate Kündigungsfrist Rechner Wohnung – kostenlos",
+        "Kündigungsfrist Mietwohnung berechnen – 3 Monate & Stichtag",
     },
     description:
       override?.metaDescription?.trim() ||
-      "Kündigungsfrist für Ihre Mietwohnung berechnen: 3-Monats-Frist nach § 573c BGB mit 3-Werktage-Regel exakt ermitteln. Kostenloser Rechner, ohne Anmeldung.",
+      "Gesetzliche Kündigungsfrist der Mietwohnung berechnen: 3 Monate für Mieter nach § 573c BGB, 3-Werktage-Regel und Vermieter-Staffel. Kostenlos, ohne Anmeldung.",
     alternates: { canonical: "/wohnen/mietkuendigung-rechner" },
   });
 }
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "3 Monate Kündigungsfrist Rechner Wohnung",
+  name: "Kündigungsfrist Mietwohnung Rechner",
   url: `${siteConfig.url}/wohnen/mietkuendigung-rechner`,
   applicationCategory: "UtilityApplication",
   operatingSystem: "Any (Web-Browser)",
@@ -69,6 +69,11 @@ const faq = [
       "Ja — für Mieter bleibt die Frist unabhängig von der Wohndauer gleich. Nur beim Vermieter verlängert sie sich nach 5 und 8 Jahren.",
   },
   {
+    frage: "Was gilt bei Zeitmietvertrag oder Kündigungsausschluss?",
+    antwort:
+      "Dann kann die ordentliche Kündigung vor dem vereinbarten Zeitpunkt ausgeschlossen sein. Prüfen Sie Laufzeit, Kündigungsausschluss und die Wirksamkeit der Klausel, bevor Sie sich auf die gesetzliche 3-Monats-Frist verlassen.",
+  },
+  {
     frage: "Was, wenn meine Miete gerade erhöht wurde?",
     antwort:
       "Nach einer Mieterhöhung steht Ihnen unter Umständen ein Sonderkündigungsrecht mit kürzerer Frist zu (§ 561 BGB) — das bildet dieser Rechner aktuell nicht ab, prüfen Sie das im Einzelfall.",
@@ -78,12 +83,12 @@ const faq = [
 export default function MietkuendigungsfristrechnerPage() {
   return (
     <PageShell
-      title="3 Monate Kündigungsfrist Rechner für die Wohnung"
+      title="Kündigungsfrist Mietwohnung berechnen"
       lead={
         <>
-          Ermitteln Sie Ihren frühestmöglichen Kündigungstermin für Ihre
-          Mietwohnung nach § 573c BGB — 3-Monats-Frist inklusive korrekter
-          Berücksichtigung von Wochenenden und gesetzlichen Feiertagen.
+          Berechnen Sie die gesetzliche Kündigungsfrist Ihrer Mietwohnung
+          nach § 573c BGB — als Mieter 3 Monate, inklusive 3-Werktage-Regel,
+          Wochenenden und gesetzlichen Feiertagen.
         </>
       }
       path="/wohnen/mietkuendigung-rechner"
@@ -119,6 +124,30 @@ export default function MietkuendigungsfristrechnerPage() {
           </Link>
           .
         </p>
+
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Gesetzliche Kündigungsfrist Mietwohnung: Rechenbeispiel
+        </h2>
+        <p>
+          Im Januar 2026 ist Montag, der 5. Januar, der 3. Werktag: Der
+          1. Januar ist Feiertag, Freitag, der 2. Januar, ist der 1. Werktag
+          und Samstag, der 3. Januar, der 2. Werktag. Geht die schriftliche
+          Kündigung spätestens am 5. Januar beim Vermieter zu, endet das
+          Mietverhältnis am <strong>31. März 2026</strong>. Geht sie erst am
+          6. Januar zu, verschiebt sich das Ende auf den{" "}
+          <strong>30. April 2026</strong>. Entscheidend ist der Zugang, nicht
+          das Absendedatum.
+        </p>
+        <h2 className="text-lg font-semibold text-ink-900 pt-2">
+          Fehler, die einen Monat kosten
+        </h2>
+        <ul>
+          <li>Samstag nicht als Werktag zählen.</li>
+          <li>Per E-Mail statt schriftlich mit Originalunterschrift kündigen.</li>
+          <li>Nur ein Mieter unterschreibt, obwohl mehrere im Vertrag stehen.</li>
+          <li>Zeitmietvertrag oder Kündigungsausschluss im Vertrag übersehen.</li>
+          <li>Den Brief so spät senden, dass der Zugang erst nach dem 3. Werktag erfolgt.</li>
+        </ul>
 
         <h2 className="text-lg font-semibold text-ink-900 pt-2">
           Kündigungsfrist Wohnung: Tabelle für Mieter und Vermieter
